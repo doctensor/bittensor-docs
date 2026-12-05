@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attelier (SN126) | Bittensor Subnet Docs</title>
+<meta name="description" content="Video-inference subnet (ex-Poker44): GPU lane paused, API lane unpaid; all incentive burns on owner uid 0.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h18">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>126</span><div>
+<h1>Attelier <span class="muted">SN126</span></h1>
+<p class="tagline">Video-inference subnet (ex-Poker44): GPU lane paused, API lane unpaid; all incentive burns on owner uid 0.</p>
+<span class="st s-transitioning">transitioning</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>7.7<small>/day</small></b><span>last 7 d</span></li><li class="pl4"><b>2.0<small>/day</small></b><span>days 8-30</span></li><li class="pl3"><b>1.3<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>179</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>15</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-11</b><span>last commit</span></li><li class="pw"><b>none</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>generative video inference (permissioned GPU network)</dd>
+<dt>Status</dt><dd>As of 2026-11-29 no outside miner is paid: incentive is 100% on owner uid 0 (burned) since about 11-23 15:00Z. GPU lane paused; the API lane has two workers, nothing paid.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-11-29</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>video apps and a paid API (USD, TAO or SN126 Gamma billing) are live; the subnet is meant to be their compute layer.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>owner uid 0 (burned) holds 100% of incentive; outside workers lost pay about 15:00Z on 11-23 and none is paid today.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>API lane has 2 attested workers (one operator) and 1 eligible window (11-27); GPU lane has 71 empty windows in a row.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>2 commits since 11-26 (last 11-28) add a direct validator mode for a small CPU host; no release.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>price -22% and net flow -196 TAO in 30 days (-86 TAO on 11-29 alone); no outside miner is paid.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner (API worker in a Phala TDX VM) <span class="v2-barrier b-high">High barrier</span></h3><p>Resells a video API from a confidential CPU VM; paid per completed customer job, none so far.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-bad">Permissioned</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>No GPU: a Phala Intel TDX VM (tdx.small class) running the repo&#x27;s Rust worker</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Upstream video-API credits (Seedance first) and the Phala VM, even in empty hours</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>0.2 TAO registration burn (2026-11-29); team review and attestation</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Heavy: review, TDX attestation, sealed config, USD offers</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Runs a validator that checks the team&#x27;s signed allocation and sets weights in the same tempo; today that vector is all burn.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>None beyond a small CPU host: 1 vCPU, 512 MB (Docker, or Python 3.12 and OpenSSL 3)</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None: no API key, no GPU</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>0.2 TAO registration burn (2026-11-29) plus stake for a permit: threshold 1,000 TAO (chain)</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Clone the repo, run the install script, set wallet and hotkey; dry run first</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-29. Not financial advice.</span></div><p>No outside miner paid since 11-23; price -22% and net flow -196 TAO in 30 days, -86 TAO on 11-29. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Attelier is a generative-video company with apps and a paid API (its statements); the subnet is meant to be the compute behind them. Since 11-23 the GPU lane is paused for an API lane where confidential-VM workers resell a private video API. Outside pay ended then.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Both lanes need the team&#x27;s review. Active: a CPU worker in a Phala Intel TDX VM, with the miner&#x27;s own video-API key, posts signed price offers; the gateway sends each paid request to the best one. Paused: GPU workers.</p></div><div><h3>Validators</h3><p>Since 11-28 a direct validator checks the team&#x27;s signed hourly allocation and sets weights itself; the light copy of the primary&#x27;s weights remains. Today the allocation is 100% uid 0.</p></div><div><h3>Incentive</h3><p>API lane: only completed customer requests with a signed receipt earn; an empty hour burns the miner share on uid 0; the API budget reads 100% (0 on 11-27). GPU lane (paused): up to 5%.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-11-29, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-good">Open</span>Any permit holder (1,000 TAO threshold) can run it; since 11-28 it can verify the feed directly.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">73.6%</span>Owner uids hold 73.6% of emission (a floor): owner cut 18% and validator uid 74; the miner side burns on uid 0.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">1 uid</span><span class="v2-sx muted">top 5 hold 100% of incentive.</span> One uid has incentive: owner uid 0 (100%); the three outside workers lost pay on 11-23.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>All 8 validators put top weight on uid 0 (100%); the allocation they follow is all burn, so not independent.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-caution">Partial</span>Validator, accounting and a Rust worker are public; no repo licence (worker: Apache-2.0); the gateway is not.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner (API worker in a Phala TDX VM) <span class="v2-barrier b-high">High barrier</span></h3><p>Resells a video API from a confidential CPU VM; paid per completed customer job, none so far.</p><ul>
+<li>The gateway picks the best offer per request (quality, then price); an API key alone admits nobody.</li>
+<li>11-29: two attested workers (uids 242 and 35, one coldkey); one window with completed jobs (3 jobs, 11-27), none paid on chain.</li>
+<li>GPU lane (paused): needs a GPU (listed: RTX PRO 6000, 96 GB, 2 of 7 workers, all offline); a 5090 rents for about $0.85/h.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Runs a validator that checks the team&#x27;s signed allocation and sets weights in the same tempo; today that vector is all burn.</p><ul>
+<li>Direct mode (--role validator, since 11-28) verifies the signed feed and chain registry; no one-tempo copy lag.</li>
+<li>Light mode copies the primary&#x27;s finalized weights (one-tempo lag).</li>
+<li>Chain 11-29: 10 permits; 8 set weights, all 100% on uid 0.</li>
+</ul></section></div>
+<h2 id="sn-x0">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Active lane</td><td>Dashboard, README: API lane active (2 workers, budget 100%)</td><td>Chain: 100% on uid 0 since about 11-23 15:00Z; nobody outside paid</td><td>2026-11-29</td></tr><tr><td>Weights start</td><td>Chat 10-26: weights within about 48 hours</td><td>Chain: bursts from 10-30; paid 11-11 to 11-23 with gaps</td><td>2026-11-29</td></tr><tr><td>Repo link</td><td>Chain identity: attelierai/attelierai_subnet</td><td>Code: that URL is 404; the repo is attelierai/attelier_subnet</td><td>2026-11-29</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-29. Not financial advice.</span></div>
+<p class="v2-thesis">All incentive still burns on owner uid 0. The API lane gained a second worker and one eligible window, but nothing reached the chain; outflow sped up (-86 TAO in the last day).</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.003308 TAO per alpha</dd></div><div><dt>Pool</dt><dd>2,135 TAO, rank 100</dd></div><div><dt>Price, 30 days</dt><dd>-22%, 2026-10-30 to 2026-11-29; last 7 days -13.5%</dd></div><div><dt>Net flow, 30 days</dt><dd>-196 TAO, 2026-10-30 to 2026-11-29; last 7 days -138 TAO</dd></div><div><dt>Miner pay</dt><dd>No independent miner is paid (miner side burned)</dd></div><div><dt>Code activity</dt><dd>last commit 2026-11-28; 21 commits in 30 days; no releases</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-11-29: 0.004395 to 0.003308, -24.7%"><polyline points="5.0,19.3 12.4,19.1 16.1,20.9 31.0,22.8 38.4,21.5 42.1,21.9 45.8,22.2 49.5,22.6 56.9,23.9 64.4,24.3 68.1,23.3 71.8,25.1 75.5,25.0 79.2,25.1 82.9,14.7 90.3,5.0 94.0,19.6 97.7,20.2 101.5,25.2 108.9,20.3 116.3,19.5 120.0,19.0 123.7,23.1 127.4,10.5 131.1,8.0 134.8,16.7 138.5,14.2 142.3,20.4 146.0,23.5 149.7,25.5 153.4,25.7 157.1,26.4 160.8,27.3 164.5,25.4 168.2,25.9 171.9,26.3 175.6,28.2 179.4,26.4 183.1,28.4 186.8,28.6 190.5,30.3 194.2,25.9 197.9,30.8 201.6,35.0 205.3,36.5 209.0,35.5 212.7,36.8 216.5,39.0 220.2,39.2 223.9,40.7 227.6,41.6 231.3,42.8 235.0,51.0"/><circle cx="235.0" cy="51.0" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-24.7%</span> <span class="muted">0.004395 to 0.003308 TAO per alpha, 2026-09-28 to 2026-11-29</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-196 TAO</span> <span class="muted">2026-10-30 to 2026-11-29</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-22</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-23</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-27</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-29</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Team ships: 2 commits since 11-26; 2 attested API workers; API budget 100%.</li>
+<li>Apps and a paid API exist (team says).</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Zero outside pay: 71 empty GPU windows; 148 of 149 API windows burn.</li>
+<li>Net flow -196 TAO and price -22% in 30 days; 6 organic jobs in the week against 766 tests.</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Bullish: organic API jobs in sealed windows and an outside uid paid on chain, net flow above zero. Bearish: the primary staying burn-only, outflow that goes on.</p>
+<p class="muted">Since the last pass: Unchanged since 2026-11-27 (bearish): a second API worker and a first eligible window, but outflow sped up and nothing is paid.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 8 of 8</strong> among the subnets grouped as <em>media</em> (what they mainly sell). Pool and price as of 2026-11-29 to 2026-12-03, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>4</td><td><a href="/bittensor-docs/subnets/85.html">VidAIO</a> <span class="muted">SN85</span></td><td>10,472 TAO</td><td>0.003353</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>5</td><td><a href="/bittensor-docs/subnets/117.html">EveryFrame</a> <span class="muted">SN117</span></td><td>4,306 TAO</td><td>0.005104</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>6</td><td><a href="/bittensor-docs/subnets/69.html">Herald</a> <span class="muted">SN69</span></td><td>3,154 TAO</td><td>0.00412</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>7</td><td><a href="/bittensor-docs/subnets/115.html">MoirAI</a> <span class="muted">SN115</span></td><td>2,979 TAO</td><td>0.001836</td><td><span class="v2-barrier b-unknown">Unknown</span></td></tr><tr class="me" aria-current="true"><td>8</td><td>Attelier <span class="muted">SN126, this page</span></td><td>2,135 TAO</td><td>0.003308</td><td><span class="v2-barrier b-high">High</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-11-29</span> <span class="muted">(chain)</span> Chain: net outflow -86 TAO in 24 hours; price 0.003308, a new low since 09-28.</li>
+<li><span class="when">2026-11-28</span> <span class="muted">(repo)</span> Code: direct validator mode and a no-Docker runner added (2 commits).</li>
+<li><span class="when">2026-11-27</span> <span class="muted">(dashboard)</span> Dashboard: second attested API worker (uid 35); first eligible API window: 3 jobs, not paid on chain.</li>
+<li><span class="when">2026-11-23</span> <span class="muted">(chain)</span> Chain: outside pay ended about 15:00Z; incentive 100% uid 0 since.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>API miner: register a hotkey on SN126, verify it at console.attelier.ai/manage and ask for operator review.</li>
+<li>Deploy the reviewed worker image in a Phala Intel TDX VM with your sealed provider key and USD offers (workers/api_miner README).</li>
+<li>Validator: clone the repo, run scripts/install-validator.sh, set WALLET_NAME and WALLET_HOTKEY, dry-run, then start; a permit is required.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>No outside miner has been paid since about 11-23 15:00Z. Before, pay was capped at 5% and had gaps (33 h 11-02, 35 h 11-06, 28 h 11-10).</li>
+<li>The API lane has had one eligible window in 149 (11-27, 3 jobs); the week had 6 organic and 766 test jobs.</li>
+<li>Trust sits with the team: it admits miners, runs the gateway and signs the feeds; apps, customers and revenue are its statements. A TEE receipt does not prove the model ran as stated.</li>
+<li>Both attested API workers (uids 242 and 35) share one coldkey; uid 35 registered 28 minutes before the one eligible window. Who runs uid 146 is unknown.</li>
+<li>Chat after 2026-10-31 is unread (archive down). The chain identity repo URL is 404; only the Rust worker is licensed (Apache-2.0).</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://attelier.ai" rel="noopener noreferrer">Website</a></li>
+<li><a href="https://docs.attelier.ai" rel="noopener noreferrer">Docs</a></li>
+<li><a href="https://attelier.ai/landing/assets/lab/attelier-inference-whitepaper-20261026-393a4e15.pdf" rel="noopener noreferrer">Inference whitepaper (PDF, October 2026)</a></li>
+<li><a href="https://attelier.ai/landing/assets/lab/attelier-whitepaper-20260912-bb0a0fa3.pdf" rel="noopener noreferrer">Optimization whitepaper (PDF, September 2026)</a></li>
+<li><a href="https://providers.attelier.ai/" rel="noopener noreferrer">Providers dashboard (apply, network view)</a></li>
+<li><a href="https://console.attelier.ai/manage" rel="noopener noreferrer">Provider console (apply, workers, rewards)</a></li>
+<li><a href="https://github.com/attelierai/attelier_subnet" rel="noopener noreferrer">Subnet code (GitHub)</a></li>
+<li><a href="https://inference.attelier.ai/v1/subnet/126/light/latest" rel="noopener noreferrer">Signed hourly feed (public JSON)</a></li>
+<li><a href="https://inference.attelier.ai/v1/subnet/126/final-allocation/latest" rel="noopener noreferrer">Signed API allocation feed (public JSON)</a></li>
+<li><a href="https://inference.attelier.ai/openapi.json" rel="noopener noreferrer">Inference API OpenAPI</a></li>
+<li><a href="https://attelier.ai/status" rel="noopener noreferrer">Service status</a></li>
+<li><a href="https://x.com/attelier_ai" rel="noopener noreferrer">X (announcements)</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 6 sources</summary>
+<ul>
+<li><strong>msg</strong> #attelier, 2026-09-17 to 2026-10-31 (team posts 2026-10-26, 2026-10-27, 2026-10-28; otherwise greetings and member questions; the archive was unavailable on 2026-11-02, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-13, 2026-11-15, 2026-11-17, 2026-11-22, 2026-11-23, 2026-11-27 and 2026-11-29)</li>
+<li><strong>msg</strong> former SN126 (Poker44/Attelier) channel, archived, 2026-09-01 to 2026-09-17: Attelier announcement 2026-09-16</li>
+<li><strong>repo</strong> attelierai/attelier_subnet@fbf95f3 (2026-11-28 11:59Z; compared with f27232d: 2 commits, 12 files: README quick start, docs/validator.md, src/forge/inference/light.py (--role validator), validator Docker and install scripts; earlier compared with 373572c: workers/api_miner (Rust, Apache-2.0), final_allocation.py, allocation_observer.py, primary_follow.py; 21 commits in 30 days, no tag or release; commits API and raw files, no clone)</li>
+<li><strong>web</strong> Attelier inference whitepaper (October 2026) and first whitepaper (September 2026), read 2026-10-30 and 2026-10-26</li>
+<li><strong>web</strong> providers.attelier.ai dashboard data/inference.json (generated 2026-11-29 21:37Z, block 9615344; GPU windows 601..712, API windows 1..149) and the signed feeds /v1/subnet/126/light/latest and /final-allocation/latest (sequence 149); attelier.ai home and docs.attelier.ai read 2026-11-29; site, docs, providers, console, API, status, X, repo, both whitepaper PDFs and the allocation feed 200 on 2026-11-29; chain identity repo URL 404</li>
+<li><strong>web</strong> Chain read at block 9615275 (2026-11-29 21:22Z UTC): SN126 (Attelier): registered 2026-02-12, tempo 360, 256 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/18/41/41 % (stored, same values as the chain default), RecycleOrBurn = Burn; uids under the owner hotkey or owner coldkey hold 100 % of incentive and 73.56 % of last-epoch emission (a floor); 8 validators have weight rows, all 100 % on uid 0. Chain read at block 9615275, compared with block 9594461 (2026-11-27 00:00Z UTC): SN126: no setting changed in 33 checked items; emission split unchanged; pool 2243.96 -&gt; 2134.56 TAO. Chain read at block 9615275 (2026-11-29 21:22Z): price SN126, 8 samples every 1d from block 9564875 (2026-11-22 21:22Z): price 0.003826 -&gt; 0.003308 TAO per alpha (-13.5%), pool TAO 2295.7 -&gt; 2134.6; net user flow -137.7 TAO (staked minus unstaked), protocol flow -23.4 TAO, gross volume 651.5 TAO; last day net flow -86.1 TAO. Chain read at block 9615275: price SN126, 3 samples every 15d from block 9399275 (2026-10-30 21:14Z): price 0.004263 -&gt; 0.003308 TAO per alpha (-22.4%), pool TAO 2423.3 -&gt; 2134.6; net user flow -195.7 TAO, protocol flow -93.0 TAO, gross volume 4024.4 TAO. Incentive at block 9615275: uid 0 65,535 of 65,535, every other uid zero. Weights at block 9615354: uids 1, 2, 9, 15, 74, 137, 144 and 160 = uid 0 100%. uid 35 registered 2026-11-27 10:32Z, same coldkey as uid 242; uid 242 hotkey alpha 974.151. SN126 pool rank 100 of 130 non-root subnets.</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/125.html"><small>← Previous</small>SN125 Refinery</a><a rel="next" href="/bittensor-docs/subnets/127.html"><small>Next →</small>SN127 Zils</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-11-29. Site built 2026-12-05. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

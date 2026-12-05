@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tensorader (SN7) | Bittensor Subnet Docs</title>
+<meta name="description" content="Paper-trading contest for BTC and gold signals; miners earn since 2026-11-29, but nine uids under one coldkey take 64%.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h1">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>7</span><div>
+<h1>Tensorader <span class="muted">SN7</span></h1>
+<p class="tagline">Paper-trading contest for BTC and gold signals; miners earn since 2026-11-29, but nine uids under one coldkey take 64%.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl2"><b>0.43<small>/day</small></b><span>last 7 d</span></li><li class="pl5"><b>8.3<small>/day</small></b><span>days 8-30</span></li><li class="pl3"><b>1.7<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>1,388</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>3</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-29</b><span>last commit</span></li><li class="pw"><b>none</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>AI trading signals (paper-trading contest)</dd>
+<dt>Status</dt><dd>Launched 2026-11-26 in a re-used slot; since 2026-11-29 validators pay 35 miners, 64% of it to nine uids on one coldkey.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-11-30</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>miners paper-trade BTC and gold in the team&#x27;s API; top signals go to traders via MetaTrader 5 (not seen in code or on chain).</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>since 2026-11-29 validators pay 35 miners, about 36 TAO a day; before that all weight sat on the owner&#x27;s uid 0.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>nine uids under one coldkey hold 64% of incentive; four validators set near-identical weights, one stays on uid 0.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>miner and validator are public, 4 commits, last on 2026-11-29; the API holding orders and scores is closed.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>pool 453 TAO, rank 115 of 130; price up 187% in 6.8 days; one validator hotkey holds 67% of staked alpha.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-low">Low barrier</span></h3><p>Paper-trade BTC and gold through the team&#x27;s API; 35 uids earn, 1.03 TAO a day on average.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>Small Linux server, Python 3.10+, pm2 (README); no GPU stated</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None required; the sample strategy reads free Binance.US prices (README, code)</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Registration burn 0.3535 TAO (2026-11-30; 0.0388 on 2026-11-28); no stake needed</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Hours: install, write a strategy (two samples included), keep it running (README)</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Score miners from the API&#x27;s equity histories and set weights; five permit holders do, four alike, uid 50 on uid 0.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>Small Linux server, Python 3.10+, pm2 (README); no GPU stated</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Reads the team&#x27;s API; no key or fee stated (README)</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Permit needs 1,000 TAO stake (global threshold, 2026-11-30); burn 0.3535 TAO</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>pm2 start neurons/validator.py; it loops every 60 seconds (README, code)</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-11-30. Not financial advice.</span></div><p>Pool 453 TAO, up 187% in 6.8 days; miners now paid, 64% of it to nine uids on one coldkey; the API is closed. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Tensorader runs in netuid 7, re-registered on 2026-11-23 after Allways was dissolved. Miners paper-trade BTC and gold in the team&#x27;s API; validators score them. Until 2026-11-29 validators weighted only the owner&#x27;s uid; now 35 miners earn, but nine uids of one coldkey take 64%.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>A miner&#x27;s Python strategy sends signed orders for BTC/USDT and XAU/USDT (up to 10x leverage) to the team&#x27;s simulation API; each account starts with 10,000 virtual dollars (README, site).</p></div><div><h3>Validators</h3><p>A validator pulls each miner&#x27;s equity history from that API, scores 30 days (return, drawdown, win rate, consistency, trend), drops ruined, over-risked or inactive miners, and gives the top 20% of the rest 80% of the weight (README, code).</p></div><div><h3>Incentive</h3><p>Emission splits 18% owner, 41% validators, 41% miners. The miner share, about 2,944 alpha (36 TAO) a day, reaches 35 uids; nine under one coldkey get 64%. The owner&#x27;s uid 0 earns 30% of emission as validator dividends.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-11-30, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-good">Open</span>Chain: 5 permits, all set weights; one hotkey holds 67% of staked alpha; scores come from the team&#x27;s closed API.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">30.1%</span>Owner&#x27;s uid 0 earns 30% of emission as validator dividends and 0% of incentive; owner cut 18%.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">35 uids</span><span class="v2-sx muted">top 5 hold 54.1% of incentive.</span> 35 uids earn; nine under one coldkey hold 64.4%, the top five of them 54.1%.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>Four validators set near-identical weights (same top uid, 10.8%); uid 50 puts 100% on uid 0.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-caution">Partial</span>Miner and validator code is public (MIT text in the README); the API holding orders, equity and scores is not.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-low">Low barrier</span></h3><p>Paper-trade BTC and gold through the team&#x27;s API; 35 uids earn, 1.03 TAO a day on average.</p><ul>
+<li>Pay is top-heavy: the 30 uids outside the top five average 0.55 TAO a day (chain, 2026-11-30).</li>
+<li>One machine can run several miners with different hotkeys (README); one coldkey holds nine uids, including the top five earners.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Score miners from the API&#x27;s equity histories and set weights; five permit holders do, four alike, uid 50 on uid 0.</p><ul>
+<li>5 permits (2026-11-30): the owner&#x27;s uid 0 and uids 1, 38, 40, 50; only uid 0 is linked to the owner on chain.</li>
+<li>Uid 0 set no weights until 2026-11-29; now uids 0, 1, 38 and 40 weight 35 miners with the same top uid (10.8%); uid 50 still puts 100% on uid 0.</li>
+<li>Uid 1&#x27;s hotkey holds 29,473 alpha (67% of staked), uid 0 holds 5,322, yet uid 0 takes 60% of dividends: not explained.</li>
+</ul></section></div>
+<h2 id="sn-x0">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Who earns</td><td>Site: miners compete for incentives</td><td>Chain: 35 uids earn; eight of them (64.4%) share one coldkey</td><td>2026-11-30</td></tr><tr><td>How weight is set</td><td>README: top 20% of eligible miners share 80%</td><td>Code: matches. Chain: four validators match each other; uid 50 ignores it</td><td>2026-11-30</td></tr><tr><td>Signals to traders</td><td>Site: through MetaTrader 5</td><td>Code: no MetaTrader code in the repo; the API is closed</td><td>2026-11-30</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-11-30. Not financial advice.</span></div>
+<p class="v2-thesis">Pool a week old (453 TAO, rank 115 of 130), up 187% since the reset, down 3% over the last day. Miners are paid since 2026-11-29, but nine uids under one coldkey take 64% and the scores sit in a closed API that returned a 502 error on 2026-11-30.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.012245 TAO per alpha</dd></div><div><dt>Pool</dt><dd>453 TAO, rank 115 of 130</dd></div><div><dt>Price, 30 days</dt><dd>+187%, 2026-11-23 to 2026-11-30 (new pool)</dd></div><div><dt>Net flow, 30 days</dt><dd>+198 TAO, 2026-11-23 to 2026-11-30 (new pool)</dd></div><div><dt>Miner pay</dt><dd>1.03 TAO per day on average (36.05 TAO per day over 35 uids)</dd></div><div><dt>Code activity</dt><dd>last commit 2026-11-29; 4 commits in 30 days; no releases</dd></div><div><dt>Top holder</dt><dd>One coldkey holds 52% of staked alpha; the owner 12%</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark up" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-11-23 to 2026-11-28: 0.004271 to 0.01263, +195.8%"><polyline points="5.0,51.0 51.0,50.9 97.0,50.9 143.0,10.7 189.0,7.7 235.0,5.0"/><circle cx="235.0" cy="5.0" r="3"/></svg><figcaption><strong>Price</strong> <span class="up">+195.8%</span> <span class="muted">0.004271 to 0.01263 TAO per alpha, 2026-11-23 to 2026-11-28</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-21</span> <span class="st s-bearish">Bearish</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-23</span> <span class="st s-bearish">Bearish</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-28</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-30</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Net buying since the reset: +198 TAO</li>
+<li>Miners now earn: 35 uids, about 36 TAO a day in all</li>
+<li>Team shipping: 3 commits on 2026-11-29</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>64% of miner pay goes to nine uids under one coldkey</li>
+<li>Scores sit in a closed API that returned HTTP 502 on 2026-11-30</li>
+<li>Owner&#x27;s uid takes 30% of emission; one validator hotkey holds 67% of stake</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Bullish if payouts spread over independent keys and the API&#x27;s scores become checkable. Bearish if the pool gives back its inflow or weights return to one uid.</p>
+<p class="muted">Since the last pass: Unchanged (neutral, unclear, low): miners are now paid, but the pay is concentrated.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 13 of 13</strong> among the subnets grouped as <em>trading</em> (what they mainly sell). Pool and price as of 2026-11-28 to 2026-11-30, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>9</td><td><a href="/bittensor-docs/subnets/79.html">MVTRX</a> <span class="muted">SN79</span></td><td>6,684 TAO</td><td>0.002785</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>10</td><td><a href="/bittensor-docs/subnets/89.html">InfiniteQuant</a> <span class="muted">SN89</span></td><td>5,819 TAO</td><td>0.002658</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>11</td><td><a href="/bittensor-docs/subnets/88.html">Investing88</a> <span class="muted">SN88</span></td><td>5,208 TAO</td><td>0.002135</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>12</td><td><a href="/bittensor-docs/subnets/123.html">MANTIS</a> <span class="muted">SN123</span></td><td>4,706 TAO</td><td>0.001604</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr class="me" aria-current="true"><td>13</td><td>Tensorader <span class="muted">SN7, this page</span></td><td>451 TAO</td><td>0.01263</td><td><span class="v2-barrier b-low">Low</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-11-30</span> <span class="muted">(on-chain read)</span> Nine uids under one coldkey hold 64% of incentive (72% at 04:22Z); the owner added the GitHub repo to the chain identity at 01:20Z.</li>
+<li><span class="when">2026-11-29</span> <span class="muted">(on-chain read, repo)</span> Between 16:00Z and 18:00Z validators moved off uid 0 and began paying miners; three commits (validator, README, order cancel); minimum burn up to 0.01 TAO, immunity down to 3,600 blocks.</li>
+<li><span class="when">2026-11-26</span> <span class="muted">(on-chain read)</span> Subnet renamed from Algo to Tensorader at 04:27Z and emission began; the pool took 166 TAO net in the hour to 04:41Z.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Mining pays, but unevenly: nine uids of one coldkey take 64%, uid 187 9%, the other 26 earners 27%. Check that the team&#x27;s API answers before paying the burn.</li>
+<li>To try mining: register a hotkey (0.3535 TAO), run make install, then neurons/miner.py with --strategy DemoLimitStrategy (README).</li>
+<li>To validate: reach a permit (1,000 TAO stake threshold) and run neurons/validator.py (README).</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Who runs uids 1, 38, 40 and 50, and why validators left uid 0 on 2026-11-29, is not stated; nine uids under one coldkey are not shown to be one operator.</li>
+<li>Orders, equity and scores sit in the team&#x27;s closed API (HTTP 502 on 2026-11-30); site rules are from 2026-11-28.</li>
+<li>Signal delivery through MetaTrader 5 and any paying users are claims on the site only.</li>
+<li>A week of history: no 30-day price or flow view. Chat not read (archive unreachable).</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://github.com/Tensorader/subnet" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://tensorader.com/" rel="noopener noreferrer">Website</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 10 sources</summary>
+<ul>
+<li><strong>repo</strong> Tensorader/subnet@fb1d190 (main and dev, 2026-11-29): README.md, neurons/validator.py, Tensorader/chain.py, strategy/prices.py, demo_limit.py; commits cd651d8 (16:56Z), 12112f5 (17:24Z), fb1d190 (21:45Z) compared with 2d60fba (2026-11-26); no issues, pull requests or releases; read 2026-11-30; git ls-remote at 07:25Z: main, dev and HEAD still fb1d190</li>
+<li><strong>web</strong> tensorader.com home page (product, mining rules, FAQ), read 2026-11-28 10:28Z; on 2026-11-30 at 04:31Z and again at 07:25Z the home page answered (HTTP 200) and /api/v1/miners and /api/v1/scores/latest returned HTTP 502 (Bad Gateway); between 01:37Z and 01:42Z the site timed out</li>
+<li><strong>web</strong> Chain read at block 9618251 (2026-11-30 07:18Z UTC): SN7 (Tensorader): registered 2026-11-23, tempo 360, 194 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/18/41/41 % (stored, same values as the chain default), RecycleOrBurn = Recycle; uids under the owner hotkey or owner coldkey hold 0 % of incentive and 30.11 % of last-epoch emission (a floor); 5 validators have weight rows, on average 20 % of weight goes to uid 0.</li>
+<li><strong>web</strong> Chain read at block 9617373 (2026-11-30 04:22Z UTC), compared with block 9601661 (2026-11-28 00:00Z UTC): SN7: ImmunityPeriod 5000 -&gt; 3600 at block 9614424 (2026-11-29 18:32Z UTC); MinBurn 500000 -&gt; 10000000 at block 9614393 (18:26Z UTC); identity fields changed at block 9616462 (2026-11-30 01:20Z UTC); emission split unchanged; pool 442.14 -&gt; 456.45 TAO.</li>
+<li><strong>web</strong> Chain read, weight rows at blocks 9611861 (2026-11-29 10:00Z), 9613661 (16:00Z), 9614261 (18:00Z), 9615161 (21:00Z), 9616061 (2026-11-30 00:00Z), 9617373 (04:22Z) and 9618251 (07:18Z), and per-uid reads at 9618251: rows 100% on uid 0 until 16:00Z, then 23 to 35 targets; uids 6, 7, 176, 177, 178, 179, 180, 186 and 188 share one coldkey and hold 64.4% of incentive (178, 179, 186, 188 and 177 hold 54.1%; 71.6% at block 9617373); validator uids 0 and 1 read at block 9618330</li>
+<li><strong>web</strong> Chain read at block 9618330 (2026-11-30 07:33Z): SN7 stake by coldkey: 78 coldkeys hold 43882.396 alpha on 89 hotkeys (100.0% of the chain&#x27;s staked total); top coldkey 52.245%, top 5 92.315%, top 10 97.075%; owner coldkey 12.145%; 82.093% of the stake sits on validator-permit hotkeys.</li>
+<li><strong>web</strong> Chain read at block 9618251 (2026-11-30 07:18Z): price SN7, 29 samples every 6h from block 9567851 (2026-11-23 07:18Z); only the last continuous stretch is summarized: 28 of 29 samples, blocks 9569651..9618251 (2026-11-23 13:18Z .. 2026-11-30 07:18Z) after a break between blocks 9567851 and 9569651 (2026-11-23 07:18Z .. 2026-11-23 13:18Z) where the pool and its flow counters stop agreeing (counters reset or the netuid slot re-registered: the earlier samples are another pool): price 0.004271 -&gt; 0.012245 TAO per alpha (+186.7%), pool TAO 262.3 -&gt; 453.2; over the 27 intervals where the pool change equals flow + protocol: net user flow +197.8 TAO (staked minus unstaked), protocol flow -6.8 TAO, gross volume 1793.4 TAO. Last 24 h: 25 samples every 1h from block 9611051 (2026-11-29 07:18Z): price 0.012657 -&gt; 0.012245 TAO per alpha (-3.3%), pool TAO 451.5 -&gt; 453.2; over the 24 intervals where the pool change equals flow + protocol: net user flow -1.9 TAO (staked minus unstaked), protocol flow +3.6 TAO, gross volume 1166.4 TAO.</li>
+<li><strong>web</strong> Chain read at block 9589869 (2026-11-26 08:41Z): price SN7, 8 samples every 1h from block 9587769 (2026-11-26 01:41Z): price 0.004297 -&gt; 0.011230 TAO per alpha (+161.3%), pool TAO 263.1 -&gt; 425.3; net user flow +162.2 TAO (staked minus unstaked), gross volume 377.2 TAO.</li>
+<li><strong>web</strong> Chain read at block 9604807 (2026-11-28 10:29Z): SN7 registered 2026-11-23 08:51Z (block 9568319); owner coldkey and hotkey never changed; chain identity changed 3 time(s) (2026-11-23 08:56Z, 12:21Z and 2026-11-26 04:27Z); registration events at blocks 9568318-9568319: SubnetIdentityRemoved, NetworkDissolveCleanupCompleted, NetworkAdded for netuid 7.</li>
+<li><strong>web</strong> Chain read at block 9618251 (2026-11-30 07:18Z UTC), compared with block 9616061 (2026-11-30 00:00Z UTC): SN7: SubnetworkN differs (moves with demand); Burn differs (moves with demand); identity fields changed at block 9616462 (2026-11-30 01:20Z UTC); emission split unchanged; pool 452.94 -&gt; 453.24 TAO.</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/6.html"><small>← Previous</small>SN6 Numinous</a><a rel="next" href="/bittensor-docs/subnets/8.html"><small>Next →</small>SN8 Vanta</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-11-30. Site built 2026-12-05. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

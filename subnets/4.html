@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Targon (SN4) | Bittensor Subnet Docs</title>
+<meta name="description" content="Confidential GPU cloud: miners rent attested servers by the card hour; the team burned alpha on 2026-10-27.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h4">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>4</span><div>
+<h1>Targon <span class="muted">SN4</span></h1>
+<p class="tagline">Confidential GPU cloud: miners rent attested servers by the card hour; the team burned alpha on 2026-10-27.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl4"><b>3.6<small>/day</small></b><span>last 7 d</span></li><li class="pl3"><b>1.6<small>/day</small></b><span>days 8-30</span></li><li class="pl4"><b>3.1<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>21,661</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Quiet</b><span>code activity</span></li><li class="pw"><b>0</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-09</b><span>last commit</span></li><li class="pw"><b>2026-09-17</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>confidential GPU compute (AI cloud)</dd>
+<dt>Status</dt><dd>Three miner uids were paid on 2026-11-28, matching chain incentive; the team burned 152,314 alpha on 2026-10-27.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-11-28</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Product and revenue</a></li><li><a href="#sn-x1">Burns and buybacks</a></li><li><a href="#sn-x2">Auction targets and pay</a></li><li><a href="#sn-x3">Alpha holders</a></li><li><a href="#sn-x4">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>$708K revenue in the 30 days to 2026-11-27, 79% contracts; its dashboard cut past contracts days 24-50%.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>152,314 alpha burned on 2026-10-27, none since; a moderator said buybacks are planned monthly.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>3 miner uids earn incentive, the top one 67%; all 10 validators put their top weight on the same uid.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>miners need 8 same-model GPUs with 1-3.9 TiB RAM (or a 48-thread CPU server); validators an SEV-SNP server.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>auctions target 1,408 GPU cards, 296 are live; payouts run 30% under the code&#x27;s formula (28% on 11-24).</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-high">High barrier</span></h3><p>Run TargonOS on an attested server and rent its GPUs through team auctions.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-caution">GPU needed</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>8 same-model GPUs, 1-3.9 TiB RAM, 3 TB disk, TPM 2.0; or a 48-thread CPU profile</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None (own hardware; outbound HTTPS)</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>0.0005 TAO registration burn (2026-11-28); no stake needed</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Enable TDX or SEV-SNP, install TargonOS by network boot or ISO</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Check node attestations through the team&#x27;s service and set weights from its targets.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-unk">Access unknown</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>AMD SEV-SNP CPU server (docs; chat differs, see the table)</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Rented SEV-SNP server (docs suggest Latitude m4.metal.medium)</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>0.0005 TAO burn (2026-11-28); permit at 1,000 stake weight: a uid got one between 979 and 1,015 alpha</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Pull the team&#x27;s validator VM, run launch_vm.sh and the sn4 CLI; choose your own database login</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-fair">Fairly valued</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-28. Not financial advice.</span></div><p>Rank-3 pool; price -7% and net flow -12,521 TAO in 30 days. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Targon, built by Manifold Labs, rents confidential cloud machines: GPU and CPU VMs in hardware enclaves, bare metal, sandboxes and reserved capacity. Miners supply attested servers running TargonOS; validators set weights from auction targets the team&#x27;s servers publish.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Miners install TargonOS, the team&#x27;s signed OS image (required since 2026-07-14), on a server with TPM 2.0 and an enclave (Intel TDX or AMD SEV-SNP); it attests to the team&#x27;s service at each boot.</p></div><div><h3>Validators</h3><p>Every 361 blocks a validator asks random nodes for attestation evidence, sends it to the team&#x27;s service and sets weights from what comes back: each node&#x27;s auction, cards and the burn split.</p></div><div><h3>Incentive</h3><p>The code assumes miners get 41% of emission and turns it into a dollar budget. Each auction sets target cards, a target price and a maximum price per card hour; a live card earns target price x target cards divided by live cards, capped at the maximum. Any remainder goes to a team-set burn split, then the owner&#x27;s uid.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-11-28, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-unk">Unknown</span>14 of 64 permit slots used; public docs, but the team&#x27;s VM service and access list are untested.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">23.9%</span>Owner hotkey gets 23.9% of last-epoch emission; owner cut 18%; RecycleOrBurn is Burn.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">3 uids</span><span class="v2-sx muted">top 5 hold 100% of incentive.</span> 3 miner uids earn incentive (top one 67.2%), the same shares as on 11-24.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>All 10 validators put their top weight on one uid; one team backend sets it, so that shows no independence.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-good">Open</span>Miner and validator code are public (MIT); the auction and attestation backend is not.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-high">High barrier</span></h3><p>Run TargonOS on an attested server and rent its GPUs through team auctions.</p><ul>
+<li>The miner process refuses validators without a permit or under 1,000 alpha (default).</li>
+<li>Docs minimums: 128-192 threads on GPU profiles.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Check node attestations through the team&#x27;s service and set weights from its targets.</p><ul>
+<li>The team&#x27;s VM service may require a permit (2026-09-23 chat error); undocumented.</li>
+</ul></section></div>
+<h2 id="sn-x0">Product and revenue</h2>
+<ul class="v2-list">
+<li>Team says: $708,259 revenue 10-29 to 11-27: 79% contracts ($21,579 a day since 11-25), 18% VMs, 2% bare metal; 16,164 users.</li>
+<li>Rival Hippius (conflict disclosed) found genuine AMD SEV-SNP proofs on Targon&#x27;s CPU VMs on 2026-10-15.</li>
+</ul>
+<h2 id="sn-x1">Burns and buybacks</h2>
+<ul class="v2-list">
+<li>Chain: on 2026-10-27 two burns removed 152,334 alpha from stake (the team&#x27;s dashboard says 8,536 TAO); alpha-out is unchanged, so it is not a supply cut.</li>
+<li>Team says: 1,772 TAO of that week&#x27;s buys, the rest alpha from revenue; 5,939 purchases (6,881 TAO) since 2025-07-07, none after 10-27.</li>
+</ul>
+<h2 id="sn-x2">Auction targets and pay</h2>
+<ul class="v2-list">
+<li>Team says, 2026-11-28: its auction list targets 1,408 GPU cards; 296 are live (B300 136 of 128, SEV B300 24 of 80, H200 104 of 128, H100 24 of 240, B200 8 of 64, RTX 6000B 0 of 32).</li>
+<li>The code&#x27;s formula pays $1,587 an hour; the team API pays 30% under it. Its total tracked the chain&#x27;s moving price within 0.4% (five reads, 11-24 to 11-28), so live cards split one budget.</li>
+</ul>
+<h2 id="sn-x3">Alpha holders</h2>
+<ul class="v2-list">
+<li>Chain, 11-28: the owner coldkey holds 36% of the alpha read, the owner&#x27;s uid 28 hotkey 48%, the top 3 coldkeys 49%.</li>
+<li>Chain, 11-24: net 3,231 TAO left in four hours (price -4.6%) while a 60,600-alpha holder dropped out of the top 30.</li>
+<li>Chain, 11-27: net 2,481 TAO came in within an hour (price +3.7%); a non-owner coldkey added 46,400 alpha.</li>
+</ul>
+<h2 id="sn-x4">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Validator hardware</td><td>Docs: AMD SEV-SNP server</td><td>Chat: 2026-08-17 reply said Intel TDX, 8-16 cores, 32 GB</td><td>2026-11-01</td></tr><tr><td>GPUs per VM</td><td>Homepage: up to eight GPUs per VM</td><td>Chat: 2026-09-22 a team reply said one GPU per VM</td><td>2026-11-01</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-fair">Fairly valued</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-28. Not financial advice.</span></div>
+<p class="v2-thesis">Third-largest pool, but net flow was negative in both halves of the last 30 days and the price fell 7%. Large holders move it in short bursts. Team-reported revenue is still rising.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.05241 TAO per alpha</dd></div><div><dt>Pool</dt><dd>137,049 TAO, rank 3</dd></div><div><dt>Price, 30 days</dt><dd>-7%, 2026-10-29 to 2026-11-28</dd></div><div><dt>Net flow, 30 days</dt><dd>-12,521 TAO, 2026-10-29 to 2026-11-28</dd></div><div><dt>Miner pay</dt><dd>154 TAO per day over 3 paid uids (too few for an average)</dd></div><div><dt>Miner pay outside top 5</dt><dd>None: the 3 paid uids are within the top 5</dd></div><div><dt>Code activity</dt><dd>last commit 2026-11-09; 1 commit in 30 days (no code); last release 2026-09-17</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-11-30: 0.0536 to 0.05183, -3.3%"><polyline points="5.0,33.6 12.3,39.8 16.0,43.5 23.3,42.8 30.6,43.2 34.2,42.6 37.9,42.3 41.5,42.6 45.2,42.2 48.8,42.5 56.1,42.6 59.8,43.3 63.4,43.6 67.1,42.2 70.7,41.6 74.4,38.2 78.0,37.0 81.7,36.4 85.3,35.3 89.0,38.4 92.6,37.0 96.3,35.0 99.9,28.2 107.2,22.0 110.9,28.9 114.5,12.8 118.2,20.6 121.8,13.5 125.5,16.1 129.1,15.7 132.8,12.2 140.1,18.0 143.7,13.0 147.4,10.3 151.0,11.8 154.7,11.3 158.3,5.0 162.0,8.2 165.6,19.1 169.3,22.9 172.9,22.6 176.6,17.5 180.2,20.3 183.9,23.8 187.5,30.5 191.2,28.0 194.8,30.3 198.5,33.2 202.1,33.2 205.8,35.6 209.4,32.5 213.1,35.5 216.7,51.0 220.4,45.7 224.0,47.3 227.7,39.1 231.3,38.7 235.0,41.8"/><circle cx="235.0" cy="41.8" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-3.3%</span> <span class="muted">0.0536 to 0.05183 TAO per alpha, 2026-09-28 to 2026-11-30</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-13,957 TAO</span> <span class="muted">2026-10-31 to 2026-11-30</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-18</span> <span class="st s-neutral">Neutral</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-21</span> <span class="st s-neutral">Neutral</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-24</span> <span class="st s-neutral">Neutral</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-28</span> <span class="st s-neutral">Neutral</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>152,314 alpha burned on chain; buybacks said to be monthly</li>
+<li>Team says: $708K revenue in 30 days; contracts up to $21,579 a day</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Revenue is a team number, cut 24-50% on past days</li>
+<li>Three paid miner uids, one at 67%; no buyback since 10-27</li>
+<li>30-day net flow -12,521 TAO; main repo has no code commit in 30 days</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Bullish: verified revenue, a second buyback, net inflow. Bearish: more large exits, a restatement, under three paid miners.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 2 of 13</strong> among the subnets grouped as <em>compute</em> (what they mainly sell). Pool and price as of 2026-11-29 to 2026-11-30, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>1</td><td><a href="/bittensor-docs/subnets/51.html">Lium</a> <span class="muted">SN51</span></td><td>190,017 TAO</td><td>0.1173</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr class="me" aria-current="true"><td>2</td><td>Targon <span class="muted">SN4, this page</span></td><td>136,403 TAO</td><td>0.05183</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>3</td><td><a href="/bittensor-docs/subnets/75.html">Hippius</a> <span class="muted">SN75</span></td><td>34,653 TAO</td><td>0.01741</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>4</td><td><a href="/bittensor-docs/subnets/48.html">Quantum Compute</a> <span class="muted">SN48</span></td><td>15,495 TAO</td><td>0.008285</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>5</td><td><a href="/bittensor-docs/subnets/12.html">ComputeHorde</a> <span class="muted">SN12</span></td><td>12,948 TAO</td><td>0.005</td><td><span class="v2-barrier b-high">High</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-11-25</span> <span class="muted">(chain)</span> uid 32 regained a validator permit at about 1,000 alpha of stake, without setting weights.</li>
+<li><span class="when">2026-11-20</span> <span class="muted">(repo, PyPI)</span> SDK tag cli/v4.1.0 adds bare-metal commands; PyPI still 4.0.0.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Read docs/miner/ and check your hardware against the profile (GPUs, RAM, TPM 2.0, TDX or SEV-SNP).</li>
+<li>Install TargonOS 13.1.0 (network boot or ISO); it wipes every eligible disk.</li>
+<li>Register a hotkey on subnet 4 (0.0005 TAO burn on 2026-11-28) and run the miner process with your node addresses and port 7777.</li>
+<li>Validators: start from docs/validator/validator.md; hardware advice has changed, so check chat first.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Attestation and the burn split come from the team&#x27;s closed backend; payouts imply a fixed TAO price near $214 (inference).</li>
+<li>Revenue, user and payout figures are the team&#x27;s own, restated three times; only the burns are on chain.</li>
+<li>The code hardcodes miners at 41%; eTAO (10-19) lets the owner change the chain split without a code change.</li>
+<li>The three paid uids use different coldkeys, none owner-linked; that does not show independence from the team.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://targon.com" rel="noopener noreferrer">Website</a></li>
+<li><a href="https://docs.targon.com" rel="noopener noreferrer">Docs</a></li>
+<li><a href="https://github.com/manifold-inc/targon" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://stats.targon.com" rel="noopener noreferrer">Stats site (allocation, earnings)</a></li>
+<li><a href="https://stats.targon.com/revenue" rel="noopener noreferrer">Revenue dashboard (team figures)</a></li>
+<li><a href="https://stats.targon.com/buybacks" rel="noopener noreferrer">Buybacks dashboard (team figures)</a></li>
+<li><a href="https://tower.targon.com/api/v2/auctions" rel="noopener noreferrer">Auction targets (team JSON)</a></li>
+<li><a href="https://github.com/manifold-inc/targon-sdk" rel="noopener noreferrer">Python SDK (GitHub)</a></li>
+<li><a href="https://releases.targon.com" rel="noopener noreferrer">TargonOS releases (team)</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 12 sources</summary>
+<ul>
+<li><strong>repo</strong> manifold-inc/targon@5752bfa (pushed 2026-11-09 UTC, docs only; head unchanged on 2026-11-28; MIT licence): README.md and docs/validator/validator.md (re-read 2026-11-01), docs/miner/miner.md and docs/miner/installing-targonos.md (11-09 diff read), docs/sn4/sn4.md, cmd/miner/main.go, internal/validator/callbacks/callbacks.go, cvms.go and weights.go, internal/tower/tower.go, weights-api/main.py</li>
+<li><strong>repo</strong> manifold-inc/targon-sdk (default branch: head 791fd9e, tag cli/v4.1.0 on 2026-11-20 22:18Z after PR #16 merged at 22:14Z: Rust CLI 3.0.0 to 4.1.0, adds bm commands and a region command, removes rental and volume commands; compare 3eca7cf...791fd9e = 3 commits, 26 files, read 2026-11-21; head unchanged and compare 791fd9e...HEAD identical on 2026-11-28; 4.0.0 release commit 3eca7cf, 2026-11-11 21:20Z, 42 commits since 018f534 with the CHANGELOG 4.0.0 patch read 2026-11-14; tags libs/go/v4.0.0 and python/v4.0.0, no typescript tag, the TypeScript package is not on npm; targon-sdk 4.0.0 on PyPI since 2026-11-12 17:26Z, still the newest on 2026-11-28; Apache-2.0; releases read 2026-10-26)</li>
+<li><strong>web</strong> https://targon.com and https://docs.targon.com (read 2026-10-21; homepage and docs re-read 2026-11-28, text unchanged since 11-08)</li>
+<li><strong>web</strong> https://stats.targon.com: /api/miners summed by uid (2026-11-28, no hotkeys; 3 uids, 48 records; also the saved reads of 11-24 and 11-27), the revenue data behind /revenue (month, week and all ranges, read 2026-11-28, no past day changed since 11-14; contracts restated down 24-50% on 91 days back to 2026-08-12 between the 11-11 read and a 11-13 10:33Z read, VM and other lines unchanged; earlier restatements 11-04 and 11-06) and the buybacks data behind /buybacks (covered through 2026-11-28 11:03Z; totals unchanged), /docs (2026-10-21)</li>
+<li><strong>web</strong> https://tower.targon.com/api/v2/auctions: plain GET, 13 node types (read 2026-11-28, same list as 11-04 to 11-24; 502 on 2026-10-21 and 10-26)</li>
+<li><strong>web</strong> https://s3.hippius.com/poppy/public/hippius-targon-confidential-vms.html (read 2026-10-30; written by a Hippius co-founder&#x27;s AI agent, dated 2026-10-15, with a disclosure)</li>
+<li><strong>web</strong> https://releases.targon.com index (re-read 2026-11-28: only 13.1.0/, files unchanged since 11-14), 13.1.0/ file list and RELEASE.txt (13.1.0 rebuilt 2026-11-11 19:24Z: same git commit 2808f6a54eb3, new ISO and installer checksums; files carry minisign signatures); first read 2026-11-09; the 2026-10-26 read showed 0.1.0 and horizon/; no answer in the checks of 2026-10-30 to 2026-11-08</li>
+<li><strong>web</strong> Chain read at block 9604959 (2026-11-28 10:59Z UTC): SN4 (Targon): registered 2023-10-03, tempo 360, 256 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/18/41/41 % (stored, same values as the chain default), RecycleOrBurn = Burn; uids under the owner hotkey or owner coldkey hold 0 % of incentive and 23.89 % of last-epoch emission (a floor); 10 validators have weight rows, on average 0 % of weight goes to uid 0. 14 validator permits. Compared with block 9572861 (2026-11-24 00:00Z UTC), refresh read at the same block: no setting changed in 33 checked items.</li>
+<li><strong>web</strong> Chain read at block 9604959 (2026-11-28 10:59Z): price SN4, 3 samples every 15d from block 9388959 (2026-10-29 10:51Z): price 0.056863 -&gt; 0.052409 TAO per alpha (-7.8%), pool TAO 141183.2 -&gt; 137048.8; over the 2 intervals where the pool change equals flow + protocol: net user flow -12520.7 TAO (staked minus unstaked), protocol flow +8386.4 TAO, gross volume 126324.9 TAO. Intervals: -4601.8 TAO to 11-13 10:54Z, then -7918.9. Chain read at block 9604959 (2026-11-28 10:59Z): price SN4, 8 samples every 1d from block 9554559 (2026-11-21 10:55Z): price 0.053645 -&gt; 0.052409 TAO per alpha (-2.3%), pool TAO 138313.8 -&gt; 137048.8; over the 7 intervals where the pool change equals flow + protocol: net user flow -3086.7 TAO (staked minus unstaked), protocol flow +1821.8 TAO, gross volume 28476.1 TAO. Four-hour steps (block 9583359): -3231.0 TAO and price 0.053116 -&gt; 0.050690 between blocks 9577359 and 9578559 (11-24 14:59Z to 18:59Z). Hourly steps (block 9601359): +2481.4 TAO and price 0.050651 -&gt; 0.052541 between blocks 9600459 and 9600759 (11-27 19:59Z to 20:59Z). The page&#x27;s -7 % over 30 days is the merged price file from 10-29 10:15Z. Pool rank 3 of 130 non-root pools (shared snapshot, block 9604959).</li>
+<li><strong>web</strong> Chain reads at block 9604959 (2026-11-28 10:59Z): uids 156, 7 and 32 (the paid miners) have three different coldkeys, none owner-linked; incentive 67.207 / 26.736 / 6.056 %; all 10 validators with weight rows (6, 28, 31, 50, 57, 93, 109, 146, 238, 247) put 67.2 % on uid 156 with four targets each (vectors of uids 6, 31 and 93 read: 156 67.21, 7 26.74, 32 6.06, 28 0.00). uid 32 had no permit at block 9581700 (11-25 05:27Z, 978.8 hotkey alpha) and had one at block 9583200 (10:27Z, 1,014.6 alpha). Stake by coldkey (hosted holders, top 30; shares are of the alpha read, 87 %): owner coldkey ck:c85dce 36.1 % (919,217 alpha), top 3 coldkeys 49.2 %, owner uid 28 hotkey 47.9 %. Block 9577359 (11-24 14:59Z) -&gt; 9578559 (18:59Z): staked alpha 2,921,861 -&gt; 2,860,990; ck:f7c0fa 60,599 alpha -&gt; not in the top 30 (cut-off 8,849). Block 9600134 (11-27 18:54Z) -&gt; 9601065 (22:00Z): staked alpha 2,870,301 -&gt; 2,916,681; ck:008666 26,494 -&gt; 72,930 alpha (72,966 at block 9604959). A coldkey is not proof of who controls it.</li>
+<li><strong>web</strong> Chain events, blocks 9376320 to 9376326 (2026-10-27 16:44Z UTC): two SubtensorModule.AlphaBurned events on netuid 4 (20.157 and 152,314.359 alpha)</li>
+<li><strong>msg</strong> #4-targon, 2026-01-15 to 2026-10-31 (archive searches for TargonOS and tower over 2026-01-01..2026-11-01); #announce 2026-10-15, 2026-10-19, 2026-10-22, 2026-10-29 (newer messages not read: the chat archive was still unreachable on 2026-11-28)</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/3.html"><small>← Previous</small>SN3 Teutonic</a><a rel="next" href="/bittensor-docs/subnets/5.html"><small>Next →</small>SN5 Hone</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-11-28. Site built 2026-12-05. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

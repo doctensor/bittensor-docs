@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedTeam (SN61) | Bittensor Subnet Docs</title>
+<meta name="description" content="Miners ship Docker images: a detector (BEX) or a browser bot (Bot Virus); accepted entries earn pay.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h19">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>61</span><div>
+<h1>RedTeam <span class="muted">SN61</span></h1>
+<p class="tagline">Miners ship Docker images: a detector (BEX) or a browser bot (Bot Virus); accepted entries earn pay.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>66<small>/day</small></b><span>last 7 d</span></li><li class="pl5"><b>51<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>38<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>9,107</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>16</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-28</b><span>last commit</span></li><li class="pw"><b>2026-11-27</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>security challenges (browser fingerprinting and detection)</dd>
+<dt>Status</dt><dd>Four uids earn: one BEX entry (40% weight) and three Bot Virus v2 entries (60%).</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-11-28</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">The two live challenges</a></li><li><a href="#sn-x1">What to watch</a></li><li><a href="#sn-x2">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>miners ship Docker images: a detector (BEX Tracer) or a browser bot that must pass bot checks (Bot Virus v2).</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>since core 4.12.0 (11-27) Bot Virus has 60% of miner weight and BEX 40%; ADA v3 was removed.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>4 uids earn (top 40%): uid 35 (BEX) and uids 26, 32, 77 (Bot Virus); 91 earned on 11-25.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>245 slots registered since 11-22; none of the 95 since 11-27 earns. Entry fee about 0.04 TAO.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>mining needs a small server and Docker Hub; validating needs a bare-metal server, stake and a team key.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-low">Low barrier</span></h3><p>Builds a detector or a bot as a Docker image; one commit per challenge per day.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>2+ cores, 8 GB RAM, 50 GB disk, Linux; no GPU</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Docker Hub account (private repo advised); no paid API</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Burn about 0.04 TAO (2026-11-28; 0.10 on 11-25; moves with demand)</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Docker, Python 3.10+, JavaScript (detector) or Python (bot); winning is the hard part</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Fetches the team&#x27;s scored results and sets weights; scoring runs on the team&#x27;s server.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-unk">Access unknown</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>Bare metal, 8+ cores, 32 GB RAM, 512 GB disk; no GPU named</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Team-issued storage API key; no paid service named</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Burn about 0.04 TAO; chain stake floor of 1,000 to set weights; docs give no figure</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Python 3.10+, Docker; a server kept online</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-28. Not financial advice.</span></div><p>Price down 48% in 30 days; one hour on 11-28 took 470 TAO out. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>On 2026-11-28 only 4 uids earn: one BEX entry and three Bot Virus v2 entries. Core 4.12.0 (11-27) dropped ADA v3; its 91 earners of 11-25 no longer earn.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>A miner packs a submission in a Docker image and commits its digest, once per challenge per 24 hours: JavaScript with no outside requests (BEX), or a Python bot and Dockerfile that must complete a web page unflagged (Bot Virus v2).</p></div><div><h3>Validators</h3><p>Commits are revealed after about a day, checked, compared and scored on the team&#x27;s own server. Validator code fetches the results once a day and sets weights about every 20 minutes.</p></div><div><h3>Incentive</h3><p>An entry counts if it reaches the challenge&#x27;s minimum score and is not too similar to others (limit 0.6; 0.8 against your own commits). A best entry holds full value for 10 days, then fades to zero at day 15; a resubmission restarts that only if accepted and higher. If a challenge has no accepted entry, its weight goes to the others; an accepted one takes it back. Miners sharing an IP, Docker Hub account or coldkey count as one.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-11-28, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-unk">Unknown</span>13 hotkeys hold a permit, 10 set weights; the scoring key comes from the team and its policy is not public.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">0%</span>Owner uids hold 0% of last-epoch emission; configured owner cut 18%; RecycleOrBurn is Burn.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">4 uids</span><span class="v2-sx muted">top 5 hold 100% of incentive.</span> 4 uids earn: the top one 40%, then 21%, 20% and 19%.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>All 10 validators with weights put uid 35 first (40%) and score 4 uids.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-good">Open</span>Miner, validator and challenge repos (Bot Virus too) are MIT; the team&#x27;s scoring servers are not published.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-low">Low barrier</span></h3><p>Builds a detector or a bot as a Docker image; one commit per challenge per day.</p><ul>
+<li>Needs git, a wallet and the miner repo 3.1.16+ (2026-11-27).</li>
+<li>Limits: BEX 750 lines; Bot Virus bot.py 2,000 lines plus a 500-line Dockerfile.</li>
+<li>Bot Virus docs (11-28): apt packages only, though a table there still lists pip and npm.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Fetches the team&#x27;s scored results and sets weights; scoring runs on the team&#x27;s server.</p><ul>
+<li>The key comes from the team&#x27;s storage service; who gets one is not public.</li>
+</ul></section></div>
+<h2 id="sn-x0">The two live challenges</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Challenge</th><th>Miners build</th><th>Weight</th><th>Minimum</th><th>Accepted now</th></tr></thead><tbody><tr><td>Bot Virus v2</td><td>A bot that passes a page unflagged</td><td>0.6</td><td>0.6</td><td>4 (3 paying; 161 pending)</td></tr><tr><td>BEX Tracer v1</td><td>Spot which of 89 Chrome extensions run</td><td>0.4 (was 0.2)</td><td>0.8</td><td>2 (1 paying)</td></tr><tr><td>ADA v3</td><td>Spot which anti-detect browser drives a session</td><td>removed 11-27</td><td>-</td><td>137 on 11-25; unpaid now</td></tr></tbody></table></div>
+<h2 id="sn-x1">What to watch</h2>
+<ul class="v2-list">
+<li>The best Bot Virus score (0.975, uid 104) pays 0: its slot was re-registered on 11-25 after scoring. BEX uid 201&#x27;s fading entry is unpaid too.</li>
+<li>Bot Virus v2: 662 entries in 5 days; 4 accepted, 161 pending, 339 invalid. The fourth (uid 164, scored 11-28 17:04Z) earns 0 so far.</li>
+<li>A new slot earns only after its own accepted entry; 55 slots were newly registered in the last day.</li>
+</ul>
+<h2 id="sn-x2">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Own-commit similarity</td><td>Docs: lower limit, about 0.9 vs 0.7</td><td>Code: 0.8 own, 0.6 others; team agrees</td><td>2026-11-28</td></tr><tr><td>Entry after a hotkey change</td><td>Docs: do not swap hotkeys</td><td>Code: entry dropped on change. Chain: 241 of 245 slots registered since 11-22 earn 0</td><td>2026-11-28</td></tr><tr><td>What Bot Virus asks</td><td>Docs: a browser bot that completes a page unflagged</td><td>Code: the config still calls it &#x27;Browser extension tracing challenge&#x27; (copied from BEX)</td><td>2026-11-28</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-28. Not financial advice.</span></div>
+<p class="v2-thesis">Price fell 48% in 30 days on 3,712 TAO net outflow. One hour on 11-28 (14:35 to 15:35Z) took 470 TAO and 9.8% of the price; a holder of 146,000 alpha left the top-holder list in that hour. Flat since.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.004197 TAO per alpha</dd></div><div><dt>Pool</dt><dd>8,872 TAO, rank 46</dd></div><div><dt>Price, 30 days</dt><dd>-48%, 2026-10-30 to 2026-11-28</dd></div><div><dt>Net flow, 30 days</dt><dd>-3,712 TAO, 2026-10-29 to 2026-11-28</dd></div><div><dt>Miner pay</dt><dd>12.4 TAO per day over 4 paid uids (too few for an average)</dd></div><div><dt>Code activity</dt><dd>last commit 2026-11-28; 16 commits in 30 days; release 4.12.0 on 2026-11-27</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-11-28: 0.0107 to 0.004197, -60.8%"><polyline points="5.0,16.9 16.3,16.4 20.1,16.2 27.6,14.3 31.4,15.0 35.2,8.9 38.9,5.0 42.7,9.6 46.5,8.8 54.0,9.3 57.8,10.3 61.6,10.6 65.3,12.1 69.1,12.9 72.9,15.2 76.6,13.9 80.4,14.0 84.2,13.8 88.0,11.8 91.7,10.2 95.5,9.7 99.3,17.5 103.0,18.7 106.8,19.6 110.6,21.8 114.3,24.5 118.1,27.2 121.9,28.6 125.7,38.9 129.4,39.2 133.2,40.7 137.0,42.5 140.7,42.5 144.5,45.3 148.3,44.8 152.0,45.1 155.8,44.7 159.6,45.2 163.4,38.8 167.1,41.5 170.9,43.4 174.7,43.0 178.4,43.9 182.2,43.9 186.0,42.6 189.8,43.6 193.5,43.9 197.3,46.2 201.1,46.2 204.8,45.0 208.6,45.1 212.4,45.3 216.1,44.8 219.9,46.4 223.7,46.3 227.5,47.1 231.2,47.4 235.0,51.0"/><circle cx="235.0" cy="51.0" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-60.8%</span> <span class="muted">0.0107 to 0.004197 TAO per alpha, 2026-09-28 to 2026-11-28</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-3,712 TAO</span> <span class="muted">2026-10-29 to 2026-11-28</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-20</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-22</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-25</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-28</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Bot Virus v2 now scores and pays (4 accepted)</li>
+<li>Slot demand stays high (55 new registrations in a day)</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Net outflow 3,712 TAO in 30 days, 1,146 of it in the last 6 days</li>
+<li>Pay rests on 4 uids (12 TAO a day); 91 earners of 11-25 lost theirs</li>
+<li>Client claims not visible on chain; scoring server private</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Net inflow with Bot Virus paying, or named paying users, would lift it; more outflow would deepen it.</p>
+<p class="muted">Since the last pass: Unchanged since 11-25 (bearish, medium); price fell 17% more.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 2 of 5</strong> among the subnets grouped as <em>security</em> (what they mainly sell). Pool and price as of 2026-11-28 to 2026-11-30, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>1</td><td><a href="/bittensor-docs/subnets/63.html">Enigma</a> <span class="muted">SN63</span></td><td>10,032 TAO</td><td>0.003337</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr class="me" aria-current="true"><td>2</td><td>RedTeam <span class="muted">SN61, this page</span></td><td>8,872 TAO</td><td>0.004197</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>3</td><td><a href="/bittensor-docs/subnets/32.html">It&#x27;s AI</a> <span class="muted">SN32</span></td><td>6,321 TAO</td><td>0.002281</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>4</td><td><a href="/bittensor-docs/subnets/104.html">TAOStatus</a> <span class="muted">SN104</span></td><td>6,070 TAO</td><td>0.004231</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>5</td><td><a href="/bittensor-docs/subnets/87.html">Provenonce (Proof of Assurance)</a> <span class="muted">SN87</span></td><td>1,235 TAO</td><td>0.002225</td><td><span class="v2-barrier b-high">High</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-11-28</span> <span class="muted">(Chain)</span> One hour (14:35 to 15:35Z) took 470 TAO out of the pool.</li>
+<li><span class="when">2026-11-27</span> <span class="muted">(GitHub)</span> Core 4.12.0 removed ADA v3; BEX now 40% of miner weight, Bot Virus 60%.</li>
+<li><span class="when">2026-11-25</span> <span class="muted">(Team dashboard)</span> Bot Virus v2 scored: uids 32, 77 (11-25), 26, 164 (11-28); 164 unpaid so far.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Pick a challenge and read its docs (Bot Virus v2 60% of weight, BEX 40%); one commit per challenge per 24 hours.</li>
+<li>Test with the challenge repo&#x27;s harness or practice page.</li>
+<li>Push the Docker image to Docker Hub (private repo advised).</li>
+<li>Run the miner repo (3.1.16+) to commit the digest. Do not swap hotkeys: it has broken commit tracking.</li>
+<li>Check the dashboard that your entry is scored and accepted (about 25 h after the commit).</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Weights, minimums and fade dates come from repo config, code, dashboards and chain fits; scoring servers are private. ADA v3&#x27;s last pay date (11-25 to 11-28) is not pinned.</li>
+<li>Buyback, banking and client-news claims (2026-10-23 to 10-31) are not visible on chain or in code. Chat read to 2026-11-01; archive down 2026-11-28.</li>
+<li>The 11-28 holder comparison covers about 81% of staked alpha.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://github.com/RedTeamSubnet/RedTeam" rel="noopener noreferrer">GitHub (main repo)</a></li>
+<li><a href="https://docs.theredteam.io/" rel="noopener noreferrer">Docs</a></li>
+<li><a href="https://www.theredteam.io/dashboard/miner?challenge=bex_tracer_v1" rel="noopener noreferrer">Dashboard (BEX Tracer)</a></li>
+<li><a href="https://www.theredteam.io/dashboard/miner?challenge=bot_virus_v2" rel="noopener noreferrer">Dashboard (Bot Virus v2)</a></li>
+<li><a href="https://github.com/RedTeamSubnet/miner" rel="noopener noreferrer">Miner repo</a></li>
+<li><a href="https://github.com/RedTeamSubnet/validator" rel="noopener noreferrer">Validator repo</a></li>
+<li><a href="https://github.com/RedTeamSubnet/bex-tracer-challenge" rel="noopener noreferrer">BEX Tracer challenge repo</a></li>
+<li><a href="https://github.com/RedTeamSubnet/bot-virus-challenge" rel="noopener noreferrer">Bot Virus challenge repo</a></li>
+<li><a href="https://github.com/RedTeamSubnet/ada-detection-challenge" rel="noopener noreferrer">ADA detection challenge repo (dropped 11-27)</a></li>
+<li><a href="https://x.com/_redteam_" rel="noopener noreferrer">X account (per docs)</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 10 sources</summary>
+<ul>
+<li><strong>repo</strong> RedTeamSubnet/RedTeam @8fa06fa (2026-11-28; release 4.12.0 on 11-27): src/redteam_core/challenge_pool/active_challenges.yaml (bot_virus_v2 0.6, BEX 0.4, ADA v3 removed), challenge_pool/controller.py (strict &gt; on the similarity limit), docs/challenges/bot_virus/v2.md (rules, package rules), docs/miner/concepts/comparison.md, changelog; RedTeamSubnet/bot-virus-challenge @ea26f80 (v2.0.1, 2026-11-26)</li>
+<li><strong>repo</strong> RedTeamSubnet/bex-tracer-challenge @f6c9c06 (2026-11-26, strict inequality on the penalty comparison): src/bex_tracer/challenge_manager.py (acceptance, decay, softmax), docs</li>
+<li><strong>repo</strong> RedTeamSubnet/ada-detection-challenge @5689cd9 (2026-09-27; dropped from core config in 4.12.0): src/ada_challenge/challenge_manager.py, AGENTS.md, scoring code, challenge.yml</li>
+<li><strong>repo</strong> RedTeamSubnet/validator @d3d4714 (2026-11-27, 2.3.28-261127): src/validator/_core.py (centralized scoring pull, storage API key, set_weights) and _base.py (20-minute loop); RedTeamSubnet/miner @955669e (2026-11-27, 3.1.16-261127)</li>
+<li><strong>web</strong> docs.theredteam.io (challenge and miner concept pages, fetched 2026-10-27; BEX and comparison pages re-read 2026-10-31; site map and 4.10 site map re-read 2026-11-20: newest build 2026-09-29; site map re-read 2026-11-28: no Bot Virus page)</li>
+<li><strong>web</strong> RedTeam miner dashboards for BEX Tracer and Bot Virus v2 (www.theredteam.io/dashboard/miner; fetched 2026-10-27 to 2026-11-25 for BEX and ADA v3, and on 2026-11-28 22:21Z: Bot Virus 662 submissions, 4 accepted (uid 164 scored 11-28 17:04, pay 0 at 22:07Z; uid 26 scored 11-28 02:19; uids 77, 32), best 0.9749 (uid 104, scored 11-25 12:18); BEX 4,540 submissions, accepted uid 35 (scored 11-26 21:29) and fading uid 201; the ADA v3 address now serves Bot Virus data)</li>
+<li><strong>web</strong> Chain read at block 9608300 (2026-11-28 22:07Z UTC): SN61 (RedTeam): registered 2024-12-11, tempo 360, 256 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/18/41/41 % (stored, same values as the chain default), RecycleOrBurn = Burn; uids under the owner hotkey or owner coldkey hold 0 % of incentive and 0 % of last-epoch emission (a floor); 10 validators have weight rows, on average 0 % of weight goes to uid 0. Compared with block 9580061 (2026-11-25 00:00Z): no setting changed in 33 checked items; Burn 0.181 -&gt; 0.043 TAO (moves with demand). Registration blocks of all 256 uids at the same block (local read of a public node): 245 registered since 2026-11-22, 95 since 2026-11-27 06:07Z.</li>
+<li><strong>web</strong> Chain read at block 9608300 (2026-11-28 22:07Z): price SN61, 6 samples every 7d from block 9392300 (2026-10-29 21:59Z): price 0.008404 -&gt; 0.004197 TAO per alpha (-50.1%), pool TAO 12360.7 -&gt; 8872.1; over the 5 intervals where the pool change equals flow + protocol: net user flow -3712.3 TAO (staked minus unstaked), protocol flow +223.7 TAO, gross volume 79114.8 TAO. Hourly samples: net user flow -469.9 TAO and price -9.8% between 14:35Z (block 9606039) and 15:35Z (block 9606339) on 2026-11-28; daily samples 11-22 22:07Z to 11-28 22:07Z: net user flow -1146.2 TAO. Price move on the page (10-30 02:57Z to 11-28 22:07Z, stored series): -47.8%.</li>
+<li><strong>web</strong> Chain reads of SN61 stake holders at block 9606039 (2026-11-28 14:35Z) and 9606339 (15:35Z): staked alpha 3,538,718 -&gt; 3,431,776; one coldkey holding 146,436 alpha on a permit hotkey is not among the 80 largest at the second block; each read covers about 81% of staked alpha.</li>
+<li><strong>msg</strong> #red-team, 2026-09-20 to 2026-11-01 (the 2026-10-14 BEX threshold and weights post found by an archive search of 2026-09-26 to 2026-10-23; the archive did not answer on 2026-11-28)</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/60.html"><small>← Previous</small>SN60 Bitsec</a><a rel="next" href="/bittensor-docs/subnets/62.html"><small>Next →</small>SN62 Ridges</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-11-28. Site built 2026-12-05. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

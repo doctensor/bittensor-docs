@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lium (SN51) | Bittensor Subnet Docs</title>
+<meta name="description" content="GPU rental marketplace: providers keep 95% of rental fees, but one team validator and one burner key shape emission.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h21">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>51</span><div>
+<h1>Lium <span class="muted">SN51</span></h1>
+<p class="tagline">GPU rental marketplace: providers keep 95% of rental fees, but one team validator and one burner key shape emission.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>15<small>/day</small></b><span>last 7 d</span></li><li class="pl5"><b>12<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>8.8<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>17,771</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>499</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-20</b><span>last commit</span></li><li class="pw"><b>2026-11-20</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>GPU compute marketplace</dd>
+<dt>Status</dt><dd>Pool rank 2; uid 47 holds 72.9%; 68% of GPUs rented.</dd>
+<dt>Confidence</dt><dd>high</dd>
+<dt>Researched</dt><dd>2026-11-29</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">How pay works</a></li><li><a href="#sn-x1">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>68% of 2,566 listed GPUs rented; renters spent $3.27M in 30 days.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>providers keep 95% of rental fees (off chain); emission adds idle pay.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>one team validator; uid 47, a team payout key per code, holds 72.9% of miner incentive.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>miners&#x27; emission share 41% to 50% on 11-12; price -8.6%, net flow -22,605 TAO in 30 days.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner (provider) <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Lists NVIDIA GPU hosts for rent and sets prices; earns 95% of rental fees plus emission.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-caution">GPU needed</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>NVIDIA GPU host, Ubuntu 24.04 or 26.04, Docker, 8 GB RAM, 150 GB disk, 100 Mbit/s down and 10 up, public IP</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None; Lium&#x27;s provider server is the default</dd></div><div class="v2-need n-no"><dt>Stake / fees</dt><dd>None with an e-mail or Google account; 0.5 TAO burn with your own hotkey (2026-11-22); Lium keeps 5% of rent</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>One install command and portal sign-up; listed in about 5 minutes (docs)</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>The team runs the only validator; outsiders can only run an auditor that copies its public results.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-bad">Permissioned</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>Auditor script: 1 CPU core, 256 MB RAM, outbound HTTPS</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Permit stake threshold 1,000 TAO (chain, 2026-11-22); registration burn 0.5 TAO</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Python 3.11 script with a wallet; no node software</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div><div class="v2-role"><h3>Renter <span class="v2-barrier b-low">Low barrier</span></h3><p>Rents GPUs by the hour on lium.io, the CLI, SDK or API.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>None</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Account credit; H100 80GB 30-day median about $2.00 per GPU-hour (team stats)</dd></div><div class="v2-need n-no"><dt>Stake / fees</dt><dd>None</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Account and a credit top-up</dd></div></dl><a class="v2-more" href="#sn-role-2">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-fair">Fairly valued</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-29. Not financial advice.</span></div><p>Pool rank 2, 396 TAO behind SN64; 30-day net flow -22,605 TAO, slowing. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Lium rents NVIDIA GPUs by the hour. Providers list hosts. Emission is a second income, but one team validator decides who gets it and most miner emission goes to a team-controlled key.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Providers run a node agent on each GPU host, list it through Lium&#x27;s provider server (default) or their own, and set an hourly price.</p></div><div><h3>Validators</h3><p>The team runs the only validator: it checks each node every 15 minutes and lists those that pass.</p></div><div><h3>Incentive</h3><p>Rental fees are the main income. Emission is second: the team validator splits the miners&#x27; 50% into a rented pool, idle pay and a remainder it calls burn.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-11-29, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-bad">Owner only</span>The team runs the only node-checking validator; 11 permits exist, outsiders can only copy its public results.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">0%</span>Owner uids hold 0% (a floor); owner cut 9%, not Burn; team-key uid 47 holds 36.4%.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">73 uids</span><span class="v2-sx muted">top 5 hold 84.5% of incentive.</span> 73 uids paid; the top 5 hold 84.5% of incentive and uid 47 alone 72.9%.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>All 9 weight rows put uid 47 first; one team scorer drives them, so this is not proof of copying.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-good">Open</span>Miner and validator code is public under MIT (lium-io); the community auditor has not changed since 2025-09-15.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner (provider) <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Lists NVIDIA GPU hosts for rent and sets prices; earns 95% of rental fees plus emission.</p><ul>
+<li>Ports 8080, 2200 and three renting ports; SSH must arrive directly, not via a relay; HGX H100 or H200 need Fabric Manager.</li>
+<li>Rental fees arrive as alpha or USDT; emission is alpha on a hotkey, or USDT for an e-mail or Google account (docs; the earning hotkey is undocumented).</li>
+<li>Idle pay needs disk of 1.5 times GPU memory, RAM of half the GPU memory (since 11-24) and a price at or below 1.5 times market p90; V100 gets none.</li>
+<li>Secure: a rental ending on an inactive node costs 48 hours of its price.</li>
+<li>Spot idle pay is at most 80% of Secure and, per GPU model, 90% of Default Jobs&#x27; earnings.</li>
+<li>Cards below the reported model, or a foreign GPU workload on an idle node, earn nothing (code, 11-13); each GPU must also run CUDA work as its model (code, 11-27).</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>The team runs the only validator; outsiders can only run an auditor that copies its public results.</p><ul>
+<li>9 of 11 permit holders set weights within two tempos; 2 are silent, the oldest for about 652 days. uid 210 (uid 47&#x27;s coldkey) never set weights and lost its permit by 11-27.</li>
+<li>Executor, miner and watchtower take the trusted validator from the owner&#x27;s signed message (code, 11-23); it is still revision 1 on 11-29.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-2"><h3>Renter <span class="v2-barrier b-low">Low barrier</span></h3><p>Rents GPUs by the hour on lium.io, the CLI, SDK or API.</p><ul>
+<li>On demand only; if a provider&#x27;s node drops, billing pauses and processes must restart.</li>
+<li>Top-ups take TAO, alpha or SN51 gamma (minted from TAO, 1 USD each; docs).</li>
+</ul></section></div>
+<h2 id="sn-x0">How pay works</h2>
+<ul class="v2-list">
+<li>Emission: 9% owner, 41% validators, 50% miners; the miners&#x27; share goes to rented nodes (7.5% of it), idle nodes under a soft limit and burn.</li>
+<li>Burn goes to one uid that a code comment calls a team payout key; it is not shown to be destroyed. It held 72.9% of miner incentive on 11-29 (82.5% on 11-25); others share about 13.5% of total emission, 2.1% of it uid 210. Its hotkey alpha swings by thousands a day (8,230 on 11-26, 16,851 on 11-27, 13,982 on 11-29) against about 2,400 earned; who moves it is not visible.</li>
+<li>Team says: rental-income buy-backs and burns ran through the owner key (chat, July and August); unchecked here.</li>
+</ul>
+<h2 id="sn-x1">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Auditor</td><td>README: it audits the network&#x27;s results</td><td>Code: it copies the team&#x27;s weights, no check</td><td>2026-11-29</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-fair">Fairly valued</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-29. Not financial advice.</span></div>
+<p class="v2-thesis">Price -8.6% and net flow -22,605 TAO in 30 days; the rented share is 68%. Outflow is slowing.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.1173 TAO per alpha</dd></div><div><dt>Pool</dt><dd>190,012 TAO, rank 2</dd></div><div><dt>Price, 30 days</dt><dd>-8.6%, 2026-10-30 to 2026-11-29</dd></div><div><dt>Net flow, 30 days</dt><dd>-22,605 TAO, 2026-10-30 to 2026-11-29</dd></div><div><dt>Miner pay</dt><dd>5.77 TAO per day on average (421 TAO per day over 73 uids)</dd></div><div><dt>Miner pay outside top 5</dt><dd>0.960 TAO per day on average (65.3 TAO per day over 68 uids)</dd></div><div><dt>Code activity</dt><dd>last commit 2026-11-29; 495 commits in 30 days; last release 2026-11-27</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark up" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-11-29: 0.09189 to 0.1173, +27.6%"><polyline points="5.0,51.0 16.1,46.5 23.5,49.6 27.3,47.5 31.0,48.5 34.7,41.9 42.1,40.6 49.5,39.2 53.2,36.0 56.9,32.4 60.6,31.2 68.1,30.6 75.5,30.1 79.2,30.3 82.9,28.0 86.6,29.6 90.3,28.3 94.0,26.6 97.7,24.6 101.5,21.2 105.2,18.0 108.9,19.3 112.6,13.7 116.3,14.2 120.0,9.9 123.7,5.2 127.4,5.0 131.1,8.6 134.8,22.9 138.5,20.5 142.3,19.2 146.0,11.2 149.7,8.6 153.4,11.6 157.1,13.2 160.8,12.2 164.5,13.9 168.2,28.5 171.9,27.4 175.6,16.8 179.4,17.7 183.1,20.3 186.8,24.1 190.5,23.3 194.2,16.6 197.9,9.0 205.3,10.4 209.0,10.7 212.7,12.3 216.5,10.8 220.2,20.3 223.9,17.7 227.6,18.0 231.3,23.0 235.0,19.6"/><circle cx="235.0" cy="19.6" r="3"/></svg><figcaption><strong>Price</strong> <span class="up">+27.6%</span> <span class="muted">0.09189 to 0.1173 TAO per alpha, 2026-09-28 to 2026-11-29</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-22,605 TAO</span> <span class="muted">2026-10-30 to 2026-11-29</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-20</span> <span class="st s-neutral">Neutral</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-22</span> <span class="st s-neutral">Neutral</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-25</span> <span class="st s-bearish">Bearish</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-29</span> <span class="st s-bearish">Bearish</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Spend about $120k a day (team figure); high $128.7k on 11-26.</li>
+<li>Outflow slowing: -14,273 then -8,332 TAO per 15 days.</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>73% of miner incentive sits on one team key; sellers unknown.</li>
+<li>30-day outflow -22,605 TAO; rented share down to 68%.</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> 30-day net flow above -4,000 TAO: neutral; positive with uid 47 under 75% (72.9% now): bullish.</p>
+<p class="muted">Since the last pass: Still bearish: outflow is slowing, but 30 days are still -22,605 TAO.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 1 of 13</strong> among the subnets grouped as <em>compute</em> (what they mainly sell). Pool and price as of 2026-11-29 to 2026-11-30, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr class="me" aria-current="true"><td>1</td><td>Lium <span class="muted">SN51, this page</span></td><td>190,017 TAO</td><td>0.1173</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>2</td><td><a href="/bittensor-docs/subnets/4.html">Targon</a> <span class="muted">SN4</span></td><td>136,403 TAO</td><td>0.05183</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>3</td><td><a href="/bittensor-docs/subnets/75.html">Hippius</a> <span class="muted">SN75</span></td><td>34,653 TAO</td><td>0.01741</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>4</td><td><a href="/bittensor-docs/subnets/48.html">Quantum Compute</a> <span class="muted">SN48</span></td><td>15,495 TAO</td><td>0.008285</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>5</td><td><a href="/bittensor-docs/subnets/12.html">ComputeHorde</a> <span class="muted">SN12</span></td><td>12,948 TAO</td><td>0.005</td><td><span class="v2-barrier b-high">High</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-11-29</span> <span class="muted">(Chain, GitHub, 2026-11-29)</span> uid 47&#x27;s share fell to 72.9% (75.7% on 11-28); 73 uids paid (78). A validator fix locks storage volumes during backup and restore (#2460).</li>
+<li><span class="when">2026-11-28</span> <span class="muted">(Chain, 2026-11-28)</span> Pool slipped to rank 2 behind SN64; uid 210 lost its validator permit.</li>
+<li><span class="when">2026-11-27</span> <span class="muted">(GitHub, 2026-11-27)</span> Rental probe now checks that each GPU runs CUDA work as its listed model.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Sign up in the provider portal with an e-mail or Google account, or register your own hotkey on subnet 51 (0.5 TAO burn).</li>
+<li>Connect Discord, join the Lium server and confirm an e-mail; idle pay needs them.</li>
+<li>Prepare the host, then choose Add Node and run the install command.</li>
+<li>Set a price at or below the soft limit, pick Secure or Spot and check the node is listed.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Where the burner key&#x27;s alpha goes is not visible on chain; &#x27;burn&#x27; here means paid to a team key.</li>
+<li>Usage, revenue and fleet figures are the team&#x27;s own.</li>
+<li>The rented share fell from 87% to 67% after outages, then ranged 65% to 80% (11-29: 68%); causes unknown.</li>
+<li>Team chat after 2026-11-01 was not read.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://lium.io" rel="noopener noreferrer">Website</a></li>
+<li><a href="https://lium.io/stats" rel="noopener noreferrer">Live stats</a></li>
+<li><a href="https://docs.lium.io" rel="noopener noreferrer">Docs</a></li>
+<li><a href="https://docs.lium.io/providers/quickstart" rel="noopener noreferrer">Provider quickstart</a></li>
+<li><a href="https://docs.lium.io/providers/nodes/quickstart" rel="noopener noreferrer">Node quickstart</a></li>
+<li><a href="https://docs.lium.io/providers/rewards" rel="noopener noreferrer">Provider rewards docs</a></li>
+<li><a href="https://provider.lium.io" rel="noopener noreferrer">Provider portal</a></li>
+<li><a href="https://provider.lium.io/signup" rel="noopener noreferrer">Provider sign-up</a></li>
+<li><a href="https://github.com/Datura-ai/lium-io" rel="noopener noreferrer">GitHub (subnet code)</a></li>
+<li><a href="https://github.com/Datura-ai/lium" rel="noopener noreferrer">CLI and SDK</a></li>
+<li><a href="https://github.com/Datura-ai/sn51-auditor" rel="noopener noreferrer">Community auditor</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 7 sources</summary>
+<ul>
+<li><strong>repo</strong> Datura-ai/lium-io@9ef4646 (2026-11-29 13:35Z), MIT; one commit since 3287668 (2026-11-27 13:41Z, the last read), #2460 validator storage-volume locks (title and 11 changed files read, diff not read); before that, 53 commits since 2bf06d8 (2026-11-25 07:30Z) via the compare API (209 files, mostly validators; diffs read for 7d9358f, d378a9c and 707eb52, the rest by title); releases executor-v1.198 to v1.202 (2026-11-25 14:10Z to 2026-11-27 06:01Z) and watchtower-v1.2.5 (2026-11-26 15:48Z), none since; 495 commits in 30 days (GitHub listing since 2026-10-30 14:38Z; repo_numbers.py not re-run, box RAM 960 MB); watchtower validator_trust_service.py, config.py and src/validator_trust_message.json read (image message revision 1); earlier diffs against 2bf06d8 (2026-11-25), 58ddd81 (2026-11-22), 6a39d95 (2026-11-20), 9d23a2f (2026-11-16), 6458d58 (2026-11-13), a7ddbec (2026-11-12), b218f10 (2026-11-10), f815bc8 (2026-11-06), 0f38927 (2026-11-05), 747aa1e (2026-11-04), ee7b77c (2026-11-03), 3d88f13 (2026-10-31), 2bfa0de (2026-10-28)</li>
+<li><strong>repo</strong> Datura-ai/sn51-auditor@8747140 (2025-09-15, head unchanged on 2026-11-29) README and auditor.py</li>
+<li><strong>web</strong> https://lium.io/api/public/v1/stats (generated 2026-11-29 14:37Z), https://lium.io/api/v1/shared-config (2026-11-29; content unchanged since 2026-11-25, total_burn_emission 0.925), https://lium.io/api/latest-set-weights (2026-11-29, updated 13:52Z; uid 47 70.3% of the file&#x27;s weight, 76.5% on 11-28) and https://lium.io/api/watchtower/validator-message (2026-11-29; revision 1, identical to the image copy)</li>
+<li><strong>web</strong> docs.lium.io providers quickstart, node quickstart, rewards, emission (Idle pay and rented extra), node tier and GPU power cap pages, lium fund reference and llms.txt, read 2026-11-28 and again 2026-11-29 (all seven pages byte-identical between the two reads; changed since 2026-11-25: a deleted node&#x27;s unsettled Secure idle pay is lost unless the same machine is added again before it settles, same hotkey, all GPUs, same tier; the power-cap page now states the executor-image rule: a free node on an old image scores 0 and leaves the rent list once the validator release deploys, a rented node keeps score and pay, the previous release counts as current for about 4 hours; lium fund --gamma: SN51 gamma is minted from the wallet&#x27;s TAO and spent at Lium&#x27;s service, 1 USD credit per gamma; llms.txt lists a two-factor page now covering e-mail changes); authentication and Discord pages (read 2026-11-02)</li>
+<li><strong>web</strong> Chain read at block 9613182 (2026-11-29 14:24Z UTC): SN51 (lium.io): registered 2024-10-04, tempo 360, 256 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/9/41/50 %, RecycleOrBurn = Recycle; uids under the owner hotkey or owner coldkey hold 0 % of incentive and 0 % of last-epoch emission (a floor); 9 validators have weight rows, on average 0 % of weight goes to uid 0. uid 47 held 72.9 % of incentive (75.7 % at block 9608386, 2026-11-28 22:25Z; 82.5 % on 11-25); 73 uids with incentive (78 on 11-28, 69 on 11-25), top 5 84.5 %, top 10 92.0 %; 0 of 33 settings differ since block 9601661 (2026-11-28 00:00Z UTC) and the emission split is unchanged 0/0/9/41/50; permit holders 11 (uid 210, on uid 47&#x27;s coldkey, has had no permit since 2026-11-27; its hotkey alpha 229, incentive 4.183 %, emission 2.09 %); weight recency: 8 within one tempo, 1 within two, 2 over five (uids 47, 187; oldest about 652 days); the 9 weight rows all put uid 47 first, at 72.8 % in 7 rows and 70.3 % in 2 (75.2 / 75.3 % on 11-28). uid 47 hotkey alpha by `uid 51 47`: 12,952 (11-25 08:05Z), 10,922 (11-25 22:25Z), 8,230 (11-26 22:25Z), 16,851 (11-27 22:25Z), 13,836 (11-28 22:25Z), 13,982 (11-29 14:39Z).</li>
+<li><strong>web</strong> Chain read at block 9613257 (2026-11-29 14:39Z): price SN51, 3 samples every 15d from block 9397257 (2026-10-30 14:31Z): price 0.128313 -&gt; 0.117293 TAO per alpha (-8.6%), pool TAO 195131.5 -&gt; 190017.2; over the 2 intervals where the pool change equals flow + protocol: net user flow -22605.0 TAO (staked minus unstaked), protocol flow +17490.7 TAO, gross volume 492688.5 TAO. 7-day read, 8 samples every 1d from block 9562857: price -5.8%, net user flow -8777.5 TAO (out on 5 of 7 days, +1,811.0 on the last); 3-hour read from block 9598857: -1880.5 TAO and price -1.1% in the 2 days to 2026-11-29 14:39Z (11 intervals out, 5 in). The two 15-day halves of the 30-day read: -14272.9 and -8332.0 TAO. Pool and price rank among 130 non-root subnets from the shared snapshot at block 9613257 (rank 1 SN64 190,413.6 TAO; rank 2 SN51 190,017.2; SN4 137,266.8).</li>
+<li><strong>msg</strong> #51-lium-io 2026-11-01 (later chat not read); archive search 2026-06-01 to 2026-08-31 (buy-back and burn statements)</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/50.html"><small>← Previous</small>SN50 Synth</a><a rel="next" href="/bittensor-docs/subnets/53.html"><small>Next →</small>SN53 engy</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-11-29. Site built 2026-12-05. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>
