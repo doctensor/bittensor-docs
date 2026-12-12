@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teutonic (SN3) | Bittensor Subnet Docs</title>
+<meta name="description" content="Miners compete to train one shared 110B model; four competitions, each with a king that earns emission.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h21">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>3</span><div>
+<h1>Teutonic <span class="muted">SN3</span></h1>
+<p class="tagline">Miners compete to train one shared 110B model; four competitions, each with a king that earns emission.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl4"><b>4.0<small>/day</small></b><span>last 7 d</span></li><li class="pl5"><b>10<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>15<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-10-31</b><span>last chat</span></li><li class="pw"><b>9,098</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>24</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-20</b><span>last commit</span></li><li class="pw"><b>none</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>model pretraining competition</dd>
+<dt>Status</dt><dd>Active: four paid competitions; MAIN3 replaced MAIN2 on 2026-12-03.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-12-04</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Competitions and rewards</a></li><li><a href="#sn-x1">Who gets paid</a></li><li><a href="#sn-x2">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>Miners train whole checkpoints of one shared 110B model; four competitions each crown a paid king.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>Mining needs an 8-GPU node (H200 or B300 class); registering burns about 1.5 TAO today.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>The team scores whole documents (60M tokens) against a pinned Horizon model; the win margin is 0.0005.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>Two wallets hold the four paid slots, split three and one; only the owner sets weights.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>14-test king benchmark: 20.5% at genesis, 73.7% at reign 54; kings now score 75.1% to 75.6%.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-high">High barrier</span></h3><p>Trains and submits a full checkpoint of the shared model.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-caution">GPU needed</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>8x H200 / B200-class GPUs to train; the team tests on 8x B300</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>GPU rental or own cluster (the team uses Lium); no API keys</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>About 1.5 TAO to register (2026-12-04); no stake</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Python 3.11+, btcli, Ed25519 hotkey; training time not documented</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Checks submissions and sets weights; in practice the team runs it.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-unk">GPU unknown</li><li class="fl fl-unk">Paid service unknown</li><li class="fl fl-bad">Permissioned</li></ul><dl class="v2-needs"><div class="v2-need n-unk"><dt>Hardware</dt><dd>Not documented; the team&#x27;s evaluator uses 8x B300</dd></div><div class="v2-need n-unk"><dt>API tokens / subscriptions</dt><dd>Not documented; runs on team infrastructure</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Permit stake threshold 1,000 TAO (chain); registration burn about 1.5 TAO</dd></div><div class="v2-need n-unk"><dt>Setup effort</dt><dd>Not documented</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">medium confidence, as of 2026-12-04. Not financial advice.</span></div><p>Big pool, outflow easing, two wallets hold the paid slots. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Teutonic is a competition to train one shared language model, Teutonic-II-110B-A7B. A miner whose full checkpoint cuts the king&#x27;s loss gap to a pinned reference model (Horizon) by a set margin is crowned and earns emission.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Miners submit a full checkpoint with the repo&#x27;s miner tool. Each hotkey gets one irreversible submission, shared across all competitions; the miner picks one competition.</p></div><div><h3>Validators</h3><p>The team&#x27;s validator verifies each checkpoint against its on-chain commitment; a remote GPU evaluator then scores whole documents for the challenger, the king and a pinned reference model, Horizon. A challenger wins if the lower bound of its cut in the king&#x27;s deficit against Horizon exceeds the margin (0.0005 bits per byte).</p></div><div><h3>Incentive</h3><p>Paid in alpha, hours after a crowning: 40% of miner rewards to MAIN3, 20% each to the other three.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-12-04, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-bad">Owner only</span>The owner&#x27;s validator holds the only permit and is the only one that sets weights.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">50%</span>50.0% of last-epoch emission is on the owner&#x27;s validator uid (0% of incentive); owner cut 18%, RecycleOrBurn is Burn.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">4 uids</span><span class="v2-sx muted">top 5 hold 100% of incentive.</span> Four uids hold all incentive (the paid kings): 40%, 20%, 20%, 20%; three on one wallet.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-caution">Single validator</span>Only uid 204 has weight rows: 40% to uid 185, 20% each to uids 97, 83 and 57.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-good">Open</span>Miner, validator and evaluator code are public; pyproject says MIT but there is no LICENSE file.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-high">High barrier</span></h3><p>Trains and submits a full checkpoint of the shared model.</p><ul>
+<li>The model is about 220 GB in bf16; a checkpoint must support 16,384 positions.</li>
+<li>Training data and kings&#x27; models are public; upload credentials are free.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Checks submissions and sets weights; in practice the team runs it.</p><ul>
+<li>Evaluation, queue order and crowning run in the team&#x27;s services; no outside-validator guide exists.</li>
+<li>Only uid 204 (owner) holds a permit and sets weights.</li>
+</ul></section></div>
+<h2 id="sn-x0">Competitions and rewards</h2>
+<p>Whole documents (60M tokens) against Horizon; margin 0.0005; MAIN3 began 2026-12-03, MIX08 and MIX09 2026-11-19.</p>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Competition</th><th>Data emphasis</th><th>Reward share (team rule)</th></tr></thead><tbody><tr><td>MAIN3</td><td>The MAIN categories 92.1%; code (RefineCode) 6.6%; Stack-Edu code 0.5%; Nemotron math 0.9%</td><td>40%; no king yet; uid 185, the MAIN2 king, holds the slot</td></tr><tr><td>MIX07</td><td>Web text (DCLM) 100%</td><td>20%</td></tr><tr><td>MIX08</td><td>Web text 50%; code 50%</td><td>20%</td></tr><tr><td>MIX09</td><td>Code (RefineCode) 100%</td><td>20%</td></tr><tr><td>MAIN, MAIN2, MIX01 to MIX06</td><td>Retired (MAIN2 on 12-03; MAIN, MIX01, MIX06 on 11-19)</td><td>None now</td></tr></tbody></table></div>
+<h2 id="sn-x1">Who gets paid</h2>
+<ul class="v2-list">
+<li>Emission splits 18% owner, 36% validators, 36% miners (miners had 41% until 11-20, validators until 11-26); the paid kings share the miner part.</li>
+<li>Two wallets hold the four paid slots: ck:a9ec7c (14 uids) has uid 185 (40%, the MAIN2 king pinned into MAIN3), uid 97 (MIX07 king) and uid 57 (MIX09 king since 12-03), 20% each for 97 and 57; ck:d5104e (118 uids) has uid 83 (MIX08 king), 20%. Uid 122, its earlier MIX09 king, is no longer paid.</li>
+<li>Since 10-21 ck:d5104e took 79 of 154 crowns and ck:a9ec7c 8, yet ck:a9ec7c now draws 80% of incentive. The team names neither operator.</li>
+<li>The owner&#x27;s hotkey is the only validator: 100% of dividends and 50% of emission (2,585 alpha a day, as much as all four kings).</li>
+</ul>
+<h2 id="sn-x2">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Win margin</td><td>Guide: one line says 0.00075, others 0.0005</td><td>Code: competitions.json: 0.0005 on all four active competitions</td><td>2026-12-04</td></tr><tr><td>Cutover</td><td>README: &#x27;production cutover is pending&#x27;, yet its Stack-Edu section lists MAIN3; guide: MAIN3 after cutover</td><td>Code: dashboard shows no MAIN3 king after one accepted challenger (12-04); Chain: uid 185 holds the 40% slot</td><td>2026-12-04</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">medium confidence, as of 2026-12-04. Not financial advice.</span></div>
+<p class="v2-thesis">Sixth-largest pool of 133, yet 10,330 TAO net left in 30 days (686 in 7); no usage is verified.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.01748 TAO per alpha</dd></div><div><dt>Pool</dt><dd>63,849 TAO, rank 6 of 133</dd></div><div><dt>Price, 30 days</dt><dd>-21%, 2026-11-04 to 2026-12-04</dd></div><div><dt>Net flow, 30 days</dt><dd>-10,330 TAO, 2026-11-04 to 2026-12-04</dd></div><div><dt>Miner pay</dt><dd>45.2 TAO per day over 4 uids (gross, before costs)</dd></div><div><dt>Code activity</dt><dd>last commit 2026-12-04; 29 commits in 30 days; no release (12-03)</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-12-04: 0.02856 to 0.01748, -38.8%"><polyline points="5.0,5.0 15.3,9.0 22.2,17.1 25.6,16.4 29.0,17.2 35.9,17.1 39.3,16.9 46.2,17.1 49.6,16.9 53.1,16.2 56.5,16.4 59.9,18.3 63.4,21.7 70.2,21.5 73.7,25.3 77.1,28.2 80.5,28.4 84.0,28.7 87.4,28.7 90.8,28.7 94.3,28.6 97.7,28.7 101.1,28.6 104.6,28.6 108.0,26.9 111.4,28.7 114.9,30.4 118.3,30.7 121.7,30.8 125.1,30.8 128.6,30.1 132.0,30.6 135.4,30.9 138.9,31.2 142.3,35.0 145.7,34.7 149.2,34.9 152.6,35.1 156.0,39.2 159.5,41.2 162.9,41.2 166.3,42.1 169.8,42.1 173.2,42.0 176.6,42.8 180.1,44.4 183.5,44.3 186.9,44.3 190.4,46.5 193.8,47.4 197.2,47.8 200.7,48.5 204.1,48.6 207.5,49.4 211.0,50.2 214.4,50.6 217.8,50.7 221.3,51.0 224.7,50.9 228.1,50.5 231.6,50.0 235.0,50.2"/><circle cx="235.0" cy="50.2" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-38.8%</span> <span class="muted">0.02856 to 0.01748 TAO per alpha, 2026-09-28 to 2026-12-04</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-10,330 TAO</span> <span class="muted">2026-11-04 to 2026-12-04</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-22</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-28</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-29</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-12-04</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Outflow slowed: 686 TAO in 7 days against 2,254 in the week to 11-29</li>
+<li>MAIN3 shipped on 12-03; 81 crownings since 11-19; 29 commits in 30 days</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Net outflow of 10,330 TAO over 30 days and on 5 of the last 7 days; price down 21%</li>
+<li>Two wallets hold all four paid slots; the owner&#x27;s validator earns as much as all kings</li>
+<li>No outside customer or revenue named; the benchmark is the team&#x27;s own</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Named users or revenue, or weeks of net inflow, would lift it; heavy outflow or stalled commits would worsen it.</p>
+<p class="muted">Since the last pass: Still bearish, as on 2026-11-29, but the outflow is easing.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 2 of 20</strong> among the subnets grouped as <em>training</em> (what they mainly sell). Pool and price as of 2026-11-28 to 2026-12-04, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>1</td><td><a href="/bittensor-docs/subnets/120.html">Affine</a> <span class="muted">SN120</span></td><td>72,783 TAO</td><td>0.03823</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr class="me" aria-current="true"><td>2</td><td>Teutonic <span class="muted">SN3, this page</span></td><td>63,849 TAO</td><td>0.01748</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>3</td><td><a href="/bittensor-docs/subnets/9.html">IOTA</a> <span class="muted">SN9</span></td><td>54,298 TAO</td><td>0.02417</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>4</td><td><a href="/bittensor-docs/subnets/56.html">Gradients</a> <span class="muted">SN56</span></td><td>47,910 TAO</td><td>0.01354</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>5</td><td><a href="/bittensor-docs/subnets/1.html">Apex</a> <span class="muted">SN1</span></td><td>20,896 TAO</td><td>0.005392</td><td><span class="v2-barrier b-medium">Medium</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-12-04</span> <span class="muted">(team dashboard, chain, repo)</span> MAIN3 ran its first evaluation: challenger uid 239 (ck:d5104e) accepted at 14:00Z, no king yet. Uid 57 is now paid, uid 122 no longer; commit 344215f (14:19Z) keeps Horizon scoring running during checkpoint downloads.</li>
+<li><span class="when">2026-12-03</span> <span class="muted">(repo, chain, team dashboard)</span> Cutover to MAIN3 (repo commits 13:52Z to 15:11Z); no MAIN3 king yet. Uid 97 took MIX07 at 04:44Z and uid 57 MIX09 at 20:53Z (both ck:a9ec7c).</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Check hardware: a 220 GB model needs an 8x H200/B200-class node.</li>
+<li>Clone the repo, make a Python 3.11+ environment, install the miner extras and create an Ed25519 hotkey with btcli.</li>
+<li>Run the register command (it can spend TAO; check-only mode never pays).</li>
+<li>Pick a competition from the competitions JSON, train on the public datasets, then upload and mark ready.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Rules move fast (MAIN3 on 12-03; margin 0.0005 on 11-16); the guide and README lag the repo. Trust the dashboard.</li>
+<li>Pay trails a change of king (commit-reveal): 6 to 9 hours on uid 95 (11-28); uid 57, crowned 12-03 20:53Z, was unpaid at 22:45Z and paid by 14:39Z next day.</li>
+<li>The owner keys changed in mid-August and the coldkey on 11-18; per chat the Dendrite team (also SN97) runs it, not verifiable.</li>
+<li>One coldkey holds 31.6% of the alpha read; 98% of alpha sits on hotkeys with no uid here.</li>
+<li>Chat after 2026-10-29 was not read (archive down).</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://teutonic.ai/" rel="noopener noreferrer">Website and dashboard</a></li>
+<li><a href="https://github.com/unarbos/teutonic" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://teutonic.ai/llms.txt" rel="noopener noreferrer">Mining guide for agents (llms.txt)</a></li>
+<li><a href="https://teutonic.ai/paper.html" rel="noopener noreferrer">Technical report on the first (10B) competition</a></li>
+<li><a href="https://teutonic.ai/dashboard.json" rel="noopener noreferrer">Dashboard data (JSON)</a></li>
+<li><a href="https://pub-64e3f687d8a2411ca8595bc760d31654.r2.dev/refinecode-text-v2/manifest.json" rel="noopener noreferrer">RefineCode code data manifest</a></li>
+<li><a href="https://teutonic.ai/competitions.json" rel="noopener noreferrer">Competitions, thresholds and kings (JSON)</a></li>
+<li><a href="https://pub-c982d552b8044578b4a79e653700ec73.r2.dev/king-benchmark-daily/all-kings/results.json" rel="noopener noreferrer">King benchmark results (JSON)</a></li>
+<li><a href="https://pub-c982d552b8044578b4a79e653700ec73.r2.dev/competitions/mix07/all-kings/results.json" rel="noopener noreferrer">MIX07 king benchmark results (JSON)</a></li>
+<li><a href="https://huggingface.co/dendriteholdings/teutonic-II-110B-genesis" rel="noopener noreferrer">Genesis model</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 9 sources</summary>
+<ul>
+<li><strong>repo</strong> unarbos/teutonic@344215f (2026-12-04 14:19Z): README.md (raw, main at 344215f; the newest commit does not touch it), website/llms.txt as served, and the messages, dates and file lists of the 5 commits after 31924e3 (99183d7 13:52Z &quot;Replace MAIN2 with MAIN3, add Stack-Edu and Nemotron CC Math&quot;, 9193cb6 14:01Z, d34d846 14:59Z, c490c07 15:11Z on 2026-12-03; 344215f 14:19Z on 2026-12-04 &quot;Keep Horizon scoring during MiMo checkpoint downloads&quot;; commits and compare API, 2026-12-04 14:45Z and 15:09Z); earlier reads up to 31924e3 (2026-11-20 12:14Z): README.md, DEPLOY.md, chain.toml and website/llms.txt patches (read at 2228e78, 2026-11-19 16:08Z), deployment/refinecode-20261119/README.md, the messages and file lists of the 4 commits from a4556e0 to 2228e78 (MAIN2 / RefineCode competitions, retired-king reward policy v6) and of the 4 commits after it (5aa7cf8 08:00Z, fff718f 08:33Z, a9e5254 11:47Z, 31924e3 12:14Z: benchmark proxy, website and tests only; compare API 2026-11-20 21:48Z); code files (weights policy, evaluator, competitions.py) last read at 9b0086f (2026-11-04); head re-checked 2026-12-04 14:42Z (git ls-remote): 344215f; 29 commits since 2026-11-04 counted from the API list (repo_numbers not rerun: memory gate; releases last checked 2026-12-03: none)</li>
+<li><strong>web</strong> https://teutonic.ai/competitions.json and /competitions/&lt;id&gt;/dashboard.json for MIX07 (king and king chain only), MIX08, MIX09, MAIN2 and MAIN3 (read 2026-12-04 14:42-14:57Z; MAIN3 re-read 15:16Z; competitions.json lists MAIN3 as active and MAIN2 as retired; MAIN3 dashboard: no king, one completed evaluation (uid 239, accepted 14:00Z, model identity hidden until promotion), dataset version created 2026-12-03 14:39Z), MAIN (/dashboard.json) and MIX01 to MIX06 (retired; last read 2026-11-21 00:59Z, crown counts since 10-21 carried over) and /llms.txt (32,244 bytes, md5 d15259e9..., changed on 12-03 to the Stack-Edu cutover text; unchanged on 12-04)</li>
+<li><strong>web</strong> Team king benchmark results.json (generated 2026-12-04T14:20Z; 56 kings, 784 results, 14 tests each; reign 54 73.7%, reign 0 20.5%; 12 tests per king before 12-01) and the per-board feeds /competitions/&lt;id&gt;/all-kings/results.json (read 2026-12-04 14:42Z; MIX07 25 kings, MAIN2 6, MIX08 30, MIX09 34; all 95 have 14 of 14 tests; the MAIN3 feed is empty, 0 kings): 95 kings score 72.9% to 75.7%; current kings MAIN2 reign 6 75.1%, MIX07 reign 25 75.2%, MIX08 reign 30 75.5%, MIX09 reign 34 75.6%</li>
+<li><strong>web</strong> Chain read at block 9649248 (2026-12-04 14:39Z UTC): SN3 (Teutonic): registered 2024-10-31, tempo 360, 256 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/18/36/36 %, RecycleOrBurn = Burn; uids under the owner hotkey or owner coldkey hold 0 % of incentive and 50 % of last-epoch emission (a floor); 1 validators have weight rows, on average 0 % of weight goes to uid 0.</li>
+<li><strong>web</strong> Chain read at block 9649248 (2026-12-04 14:39Z; uid 239 at block 9649421, 15:17Z; earlier reads of uids 57, 122, 83 and 95 at block 9644481, 2026-12-03 22:45Z): paid uids 185 (39.999%, 1,033.9 alpha a day), 97, 83 and 57 (20.0%, 517.0 each); uids 185, 97, 107 and 57 are on ck:a9ec7c (14 uids); uids 83, 122, 4, 56, 135, 123, 95, 195, 12 and 239 are on ck:d5104e (118 uids); uid 57 (registered 2026-12-03 19:14Z, crowned 20:53Z) was unpaid (0.0%, hotkey alpha 0.0) at 22:45Z and paid at 14:39Z; uid 122 was paid 20.0% at 22:45Z and 0.0% at 14:39Z; one permit, uid 204 (owner, hotkey alpha 37,173, weights set, dividends 100%); revealed weights: one row, uid 204: uid 185 40%, uids 97, 83, 57 20% each; registration burn 1.4842 TAO (minimum 1.0); uid 95 pinned at block 9602721 (2026-11-28 03:32Z) incentive 0.0%, at block 9603621 (06:32Z) 20.0%; emission split 0/0/18/41/36 -&gt; 0/0/18/36/36, first new block 9592122 (2026-11-26 16:12Z; bisect of pinned reads); refresh --since 2026-11-29: 1 of 33 items differs (Burn, demand), emission split unchanged.</li>
+<li><strong>web</strong> Chain read at block 9649248 (2026-12-04 14:39Z): price SN3, 3 samples every 15d from block 9433248 (2026-11-04 14:30Z): price 0.022281 -&gt; 0.017480 TAO per alpha (-21.5%), pool TAO 71498.7 -&gt; 63849.2; over the 2 intervals where the pool change equals flow + protocol: net user flow -10329.8 TAO (staked minus unstaked), protocol flow +2680.3 TAO, gross volume 27135.4 TAO. Last 7 days (1d samples): net user flow -686.03 TAO (out on 5 of 7 days: -604.8, -86.5, -89.2, -124.9, -128.7; in on 12-02 and 12-03: +178.2, +169.9), price -1.0%. Pool rank 6 and price rank 16 of 133 from the all-subnet snapshot at block 9649248.</li>
+<li><strong>web</strong> Chain read at block 9649248 (2026-12-04 14:39Z): SN3 stake by coldkey: 3095 coldkeys hold 1553364.287 alpha on 214 hotkeys (83.796% of the chain&#x27;s staked total); top coldkey 31.629%, top 5 48.622%, top 10 58.205%; owner coldkey 1.954%; 2.393% of the stake sits on validator-permit hotkeys; 16 hotkeys&#x27; stake rows were not fully read (16.204% of the staked total unattributed), shares are of what was read.</li>
+<li><strong>msg</strong> #3-teutonic 2026-04-13 to 2026-10-29 (archive unreachable on 2026-12-03; not retried 2026-12-04)</li>
+<li><strong>msg</strong> #81-reliquary 2026-10-20 (related)</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/2.html"><small>← Previous</small>SN2 DaniLabs</a><a rel="next" href="/bittensor-docs/subnets/4.html"><small>Next →</small>SN4 Targon</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-12-04. Site built 2026-12-12. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

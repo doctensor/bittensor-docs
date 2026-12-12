@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingot (SN97) | Bittensor Subnet Docs</title>
+<meta name="description" content="Miners shrink two open models to 1.75 bits; the copy closest to the original is crowned king and paid for five days.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h7">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>97</span><div>
+<h1>Ingot <span class="muted">SN97</span></h1>
+<p class="tagline">Miners shrink two open models to 1.75 bits; the copy closest to the original is crowned king and paid for five days.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>12<small>/day</small></b><span>last 7 d</span></li><li class="pl5"><b>12<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>15<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>28,870</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>86</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-17</b><span>last commit</span></li><li class="pw"><b>none</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>model quantization competition</dd>
+<dt>Status</dt><dd>Third design on this netuid after Distil and Albedo: FP8 from 2026-10-16, 1.75-bit q2 from 2026-10-22, a second (9B) contest from 2026-11-26; rules changed 2026-10-30, 11-04, 11-09 and 11-26.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-12-02</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Does closer mean better?</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>miners shrink Qwen3.8-27B or Qwen3.5-9B to 1.75 bits; a copy 1.5% (27B) or 4% (9B) closer by KL than the king wins.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>three kings earn 25% each, 17.7 TAO a day in all (9B XIII and XII, 27B XLIII); the fourth share burns to uid 0.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>one coldkey won the 27B crown with its 16th entry in 27 hours; 13 9B kings came from just three coldkeys.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>9B kings score 4.5-6.7 on Terminal-Bench, the original 21.3; Prism ML&#x27;s Bonsai 2.5 27B beats every 27B king.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-high">High barrier</span></h3><p>Builds a ternary GGUF closer to the original than the king and uploads it for one scored duel.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-caution">GPU needed</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>GPU: one 96 GB card to quantize the 27B, 2 x 96 GB or an H200 to train it (team); 9B: not stated.</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None. Reference and genesis models are free downloads.</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Registration burn 0.05 TAO, the floor; it rose to 0.105 for two hours on 12-02 after new registrations. No stake.</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Training skill; the repo&#x27;s PyTorch kit does not yet improve a king (repo); upload is three CLI commands.</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>In practice team-run: it evaluates every entry on its own GPU box and sets weights.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-caution">GPU needed</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-bad">Permissioned</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>One box of 8 x RTX PRO 6000 (96 GB) with 1 TB RAM: the team&#x27;s.</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Cloud storage, a search index, a database.</dd></div><div class="v2-need n-unk"><dt>Stake / fees</dt><dd>Not documented.</dd></div><div class="v2-need n-unk"><dt>Setup effort</dt><dd>Not documented: no guide for outside validators.</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">medium confidence, as of 2026-12-02. Not financial advice.</span></div><p>Bearish: 1,372 TAO net out in 30 days, price -23%; 303 TAO out in the last 7 days. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Ingot is a contest to compress open models. Miners submit a 1.75-bit copy of Qwen3.8-27B or of Qwen3.5-9B; the copy whose answers stay closest to the full-precision original is crowned king. The Dendrite team runs all scoring.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Miners shrink a reference model (Qwen3.8-27B or Qwen3.5-9B) into a ternary file. An entry is that contest&#x27;s genesis file (Prism ML&#x27;s Ternary Bonsai 2) with your own weights, no larger (7.2 GB for 27B, 2.4 GB for 9B), uploaded privately and published only if it wins. One hotkey enters one contest.</p></div><div><h3>Validators</h3><p>The team&#x27;s validator draws 800 samples per eval, has the reference model answer, then measures how far king and challenger drift from it: KL divergence of next-word probabilities. Only a byte-identical file counts as a duplicate (since 11-26).</p></div><div><h3>Incentive</h3><p>A challenger becomes king at once if its KL is lower than the king&#x27;s by 1.5% (27B) or 4% (9B). Each contest&#x27;s newest two kings get 25% of miner weights each for five days; a share nobody fills goes to uid 0 and is burned.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-12-02, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-bad">Owner only</span>The team&#x27;s box scores every entry; no guide exists for outside validators.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">54.6%</span>Owner cut 18%; uid 0 shows 55% of emission, 12.5 points of it the empty 27B king share (RecycleOrBurn Burn).</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">3 uids</span><span class="v2-sx muted">top 5 hold 100% of incentive.</span> Three king uids earn 25% of incentive each; owner uid 0 holds the other 25%, burned.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>All 3 put 25% on kings XIII, XLIII, XII and on uid 0. One scorer feeds all.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-caution">Partial</span>Miner and validator code are public in one repo, but it has no licence file.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-high">High barrier</span></h3><p>Builds a ternary GGUF closer to the original than the king and uploads it for one scored duel.</p><ul>
+<li>One .gguf file; its metadata and tensors stay, ternary codes only.</li>
+<li>One scored duel per hotkey, one contest per hotkey; a failed validation returns an attempt (3 maximum); a duplicate file spends the hotkey.</li>
+<li>Many hotkeys mean many tries: ck:dccfae entered 16 27B files in 27 hours (11-30 to 12-01) and won on the last by 1.506% against 1.5% needed.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>In practice team-run: it evaluates every entry on its own GPU box and sets weights.</p><ul>
+<li>Three hotkeys hold permits (uid 0 and two outside coldkeys), all setting the same row; who runs the evaluator is unknown.</li>
+</ul></section></div>
+<h2 id="sn-x0">Does closer mean better?</h2>
+<p>Winning means closeness to the original, not better answers. Team feed (2026-12-02, unverified): original, start file, kings:</p>
+<ul class="v2-list">
+<li>9B (kings IV, VIII-XII). Terminal-Bench 2.1: 21.3; 4.5; 4.5 to 6.7. SWE-bench Multilingual: 18.7; 7.0; 2.3 to 5.7. GPQA Diamond: 61.1; 34.3; 43.9 to 53.0 (XIII incl.).</li>
+<li>27B (kings XVII-XLIII): Terminal-Bench 46.1 to 59.6, SWE 55.3 to 63.7. Prism ML&#x27;s Bonsai 2.5 27B (not an entry) scores 65.2 and 67.7.</li>
+<li>Repeat runs of one 27B file differ by up to 4.8 points on Terminal-Bench: small gaps between kings are noise.</li>
+</ul>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">medium confidence, as of 2026-12-02. Not financial advice.</span></div>
+<p class="v2-thesis">Net out over 30 days (14% of the pool) and 7 days, mostly 11-30 to 12-01. Pay is up to 17.7 TAO a day, but XII&#x27;s days end 12-03 and no outside user is named.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.009112 TAO per alpha</dd></div><div><dt>Pool</dt><dd>9,925 TAO, rank 45</dd></div><div><dt>Miner pay</dt><dd>about 17.7 TAO per day to three kings; 5.9 TAO (one empty 27B share) burned</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-12-02: 0.0159 to 0.009104, -42.7%"><polyline points="5.0,10.0 15.6,5.0 22.7,8.2 26.2,8.0 29.8,9.9 33.3,13.3 40.4,14.4 47.5,15.7 51.0,13.7 54.5,20.1 58.1,24.0 65.2,30.3 72.2,28.4 75.8,27.5 79.3,29.0 82.8,28.2 89.9,27.6 93.5,31.2 97.0,31.9 100.5,32.2 104.1,32.4 107.6,30.2 111.2,29.8 114.7,30.9 118.2,32.7 121.8,32.7 125.3,33.6 128.8,34.6 132.4,34.5 135.9,35.8 139.5,36.8 143.0,37.8 146.5,37.4 150.1,37.9 153.6,37.7 157.2,38.6 160.7,39.2 164.2,39.2 167.8,39.3 171.3,40.5 174.8,40.9 178.4,42.3 181.9,43.0 185.5,43.6 189.0,43.8 192.5,43.9 196.1,45.2 199.6,45.4 203.2,46.4 206.7,46.7 210.2,48.3 213.8,48.2 217.3,48.8 220.8,48.9 224.4,48.5 227.9,46.2 231.5,50.8 235.0,51.0"/><circle cx="235.0" cy="51.0" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-42.7%</span> <span class="muted">0.0159 to 0.009104 TAO per alpha, 2026-09-28 to 2026-12-02</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-1,372 TAO</span> <span class="muted">2026-11-02 to 2026-12-02</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-22</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-25</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-30</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-12-02</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Pay up from 5 to 17.7 TAO a day; a 27B king again after four days.</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Net out on 5 of the last 7 days; price -23% in 30 days; pool rank 43 -&gt; 45.</li>
+<li>One coldkey sweeps most crowns; XII&#x27;s days end 12-03; no named user.</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Bullish: outside miners winning, a named customer or a week of net inflow. Bearish: the 9B slot burns after 12-03, or another redesign.</p>
+<p class="muted">Since the last pass: Still bearish as on 11-25: selling goes on (7-day flow -303 TAO) while pay rose from 5 to 17.7 TAO a day.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 7 of 20</strong> among the subnets grouped as <em>training</em> (what they mainly sell). Pool and price as of 2026-11-29 to 2026-12-07, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>5</td><td><a href="/bittensor-docs/subnets/1.html">Apex</a> <span class="muted">SN1</span></td><td>20,896 TAO</td><td>0.005392</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>6</td><td><a href="/bittensor-docs/subnets/81.html">Reliquary</a> <span class="muted">SN81</span></td><td>15,573 TAO</td><td>0.004604</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr class="me" aria-current="true"><td>7</td><td>Ingot <span class="muted">SN97, this page</span></td><td>9,927 TAO</td><td>0.009104</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>8</td><td><a href="/bittensor-docs/subnets/37.html">Aurelius</a> <span class="muted">SN37</span></td><td>6,736 TAO</td><td>0.002384</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>9</td><td><a href="/bittensor-docs/subnets/65.html">TPN (True Performance Network)</a> <span class="muted">SN65</span></td><td>5,588 TAO</td><td>0.002126</td><td><span class="v2-barrier b-medium">Medium</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-12-02</span> <span class="muted">(team dashboard; chain)</span> 9B eval 483 (uid 56, ck:97fc57, registered 02:00Z) won at 02:20Z: king XIII, 4.73% under XII; eval 484 (uid 57, same coldkey) lost by 0.04%. XI is out of pay.</li>
+<li><span class="when">2026-12-01</span> <span class="muted">(team dashboard; chain)</span> 27B king XLIII (uid 49, ck:dccfae) crowned 08:27Z, 1.506% under XLII, after 15 near misses (1.2-1.5%) from 15 uids of the same coldkey since 11-30.</li>
+<li><span class="when">2026-11-28</span> <span class="muted">(team dashboard; chain)</span> 9B kings X (uid 114), XI (uid 240) and XII (uid 109) crowned 02:19Z, 09:19Z and 17:07Z; the last 9B eval before 12-01 was 465 (11-29 00:29Z).</li>
+<li><span class="when">2026-11-26</span> <span class="muted">(repo; team dashboard; chain)</span> 9B contest opened: first eval 18:02Z, kings I to VI by 01:48Z on 11-27. Stored miner share 36 -&gt; 33.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Clone the repo; in the miner env template set your keys and netuid 97.</li>
+<li>Pick a contest (27B or 9B) and run &#x27;ingot register&#x27; (burn 0.05 TAO, the floor, on 2026-12-02).</li>
+<li>Quantize or retrain from that contest&#x27;s q2 genesis file, keeping its header and tensor layout.</li>
+<li>Run &#x27;ingot check-model --family qwen35_9b --quant q2 --path model.gguf&#x27; until every check passes.</li>
+<li>Run &#x27;ingot submit-private --family qwen35_9b --quant q2 --path model.gguf&#x27;: one scored duel per hotkey, about 14 minutes (9B) or 50 (27B).</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>The contest keeps changing (latest 2026-11-26); the team promised notice before q2 ends but gave no date (chat after 2026-11-02 unread).</li>
+<li>KL scores of different kings are not comparable: each challenger gets its own 800-sample draw, and the two contests use different teachers. A duel near the margin can flip on the draw.</li>
+<li>Benchmarks are the team&#x27;s own. No licence file.</li>
+<li>Stored emission split reads 18 / 39 / 33 (owner / validator / miner); miner 41 / 36 until 11-26, 33 by 11-27; effect on pay unknown.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://www.theingot.ai/" rel="noopener noreferrer">Website and dashboard</a></li>
+<li><a href="https://github.com/DendriteLabs/ingot" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://huggingface.co/dendriteholdings/Ingot-genesis-27B-Q2" rel="noopener noreferrer">Genesis model (q2, 27B)</a></li>
+<li><a href="https://huggingface.co/dendriteholdings/Ingot-genesis-9B-Q2" rel="noopener noreferrer">Genesis model (q2, 9B)</a></li>
+<li><a href="https://huggingface.co/datasets/dendriteholdings/ingot_corpus" rel="noopener noreferrer">Dataset</a></li>
+<li><a href="https://huggingface.co/dendriteholdings" rel="noopener noreferrer">Hugging Face organisation (kings)</a></li>
+<li><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf" rel="noopener noreferrer">Starting model, 27B (Bonsai 2)</a></li>
+<li><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf" rel="noopener noreferrer">Starting model, 9B (Bonsai 2)</a></li>
+<li><a href="https://x.com/IngotSubnet" rel="noopener noreferrer">Team X account</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 11 sources</summary>
+<ul>
+<li><strong>repo</strong> DendriteLabs/ingot@96c676c (2026-11-27 15:45Z, &#x27;feat(web): 9b benchmarks and distance on the start page and dashboard&#x27;) on top of f8e2583 (&#x27;feat: 9b&#x27;, 2026-11-26 16:29Z), 5a74e1e, 2582e3e and 1da7a29: GitHub commits API on 2026-12-02 (since 2026-10-31: 37 commits, newest 2026-11-27; releases list empty; ls-remote head 96c676c, unchanged since 2026-11-30); repo API 2026-12-02: no licence, 1 star, 1 fork (pushed_at 2026-11-27 15:47Z); compare 28e16f3...96c676c (5 commits, 266 files; patches of README.md, chain.toml, llms.txt, src/common/reign.py and src/weight_setter/main.py read) and llms.txt at 96c676c read in full on 2026-11-30; earlier compares as read in passes 10 to 16</li>
+<li><strong>web</strong> https://www.theingot.ai/api/state.json (read 2026-12-02 06:09Z, updated 06:08Z; kings (64: 27B ordinals to 43, 9B 1-13), reign (slots 4, share 0.25, kings XIII, XLIII and XII, burn weight 0.25), queue empty, evals to 484, registration burn series 0.05 on 243 of 288 samples, up to 0.105 on 12-02 02:02-04:18Z), /api/benchmarks.json (updated 2026-12-02 06:08Z: XIII 9B row partly run, XLIII 27B row complete; Bonsai 2.5 27B row run 2026-11-26), /api/noise.json (run-to-run noise, unchanged)</li>
+<li><strong>web</strong> Chain read at block 9632290 (2026-12-02 06:05Z UTC): SN97 (Ingot): registered 2026-03-13, tempo 360, 256 of 256 uids, commit-reveal off; emission weights burn/recycle/owner/validator/miner = 0/0/18/39/33 %, RecycleOrBurn = Burn; uids under the owner hotkey or owner coldkey hold 25 % of incentive and 54.63 % of last-epoch emission (a floor); 3 validators have weight rows, on average 25 % of weight goes to uid 0. At the same block: 3 validator permits, incentive on 4 uids (uid 0 and kings XIII, XLIII, XII 25.0% each), MinerBurned 25% of the miner side, registration burn 0.05 TAO.</li>
+<li><strong>web</strong> Chain read at block 9632290 (2026-12-02 06:05Z UTC), compared with block 9616061 (2026-11-30 00:00Z UTC): SN97: no setting changed in 33 checked items; Burn differs (moves with demand); emission split unchanged; pool 10295.76 -&gt; 9925.46 TAO. Emission split 0/0/18/39/33 unchanged since 2026-11-27.</li>
+<li><strong>web</strong> Chain reads of the weights of validators 0, 28 and 219 (weights --uid) at block 9632290 (2026-12-02 06:05Z UTC): each -&gt; uid 0, uid 49, uid 56 and uid 109 (25% each); uid command for uids 0, 28, 219, the kings&#x27; uids and the challenger uids: uid 0 54.63% of last-epoch emission (2,823.99 alpha/day), uid 28 (367.09), uid 219 (39.94), kings uid 109, 49 and 56 12.5% each (646.2 alpha/day); subnet emission 5,169.64 alpha/day; dividends 84.3 / 14.2 / 1.5% on uids 0 / 28 / 219; uid 240 (king XI) no longer paid</li>
+<li><strong>web</strong> Chain read, uid command at block 9632290 (2026-12-02 06:05Z): coldkey tags of 9B kings I-IV (uids 255, 144, 145, 147: ck:6c7718, 24 uids, registered 11-05), V-IX, XI and XII (uids 216, 232, 234, 236, 238, 240, 109: ck:25ae87, 63 uids, registered 11-18), X and XIII (uids 114, 56: ck:97fc57, 5 uids, registered 11-28 02:00Z and 12-02 02:00Z), 27B XLII (uid 249: ck:a9ec7c, 39 uids), XLIII (uid 49: ck:dccfae, 19 uids, registered 12-01 00:19Z) and challengers uids 32, 33, 34, 41, 48 (same coldkey); validators ck:e8a2c0 (owner), ck:1ab6ad, ck:ad8a8b; none owner-linked; a coldkey is not one person</li>
+<li><strong>web</strong> Shared snapshot of all subnets at block 9632290 (2026-12-02 06:05Z): pool rank 45 of 131 subnets (root excluded), hand-ranked from the rows</li>
+<li><strong>web</strong> Chain read at block 9632290 (2026-12-02 06:05Z): price SN97, 4 samples every 10d from block 9416290 (2026-11-02 05:58Z): price 0.011888 -&gt; 0.009112 TAO per alpha (-23.4%), pool TAO 10785.7 -&gt; 9925.5; over the 3 intervals where the pool change equals flow + protocol: net user flow -1372.3 TAO (staked minus unstaked), protocol flow +512.1 TAO, gross volume 7145.4 TAO. Chain read at block 9632290 (2026-12-02 06:05Z): price SN97, 8 samples every 1d from block 9581890 (2026-11-25 06:05Z): price 0.009742 -&gt; 0.009112 TAO per alpha (-6.5%), pool TAO 10180.1 -&gt; 9925.5; over the 7 intervals where the pool change equals flow + protocol: net user flow -303.0 TAO (staked minus unstaked), protocol flow +48.4 TAO, gross volume 2806.4 TAO. Chain read at block 9632290 (2026-12-02 06:05Z): price SN97, 13 samples every 6h from block 9610690 (2026-11-29 06:05Z): price 0.009546 -&gt; 0.009112 TAO per alpha (-4.6%), pool TAO 10114.8 -&gt; 9925.5; over the 12 intervals where the pool change equals flow + protocol: net user flow -214.8 TAO (staked minus unstaked), protocol flow +25.5 TAO, gross volume 2023.1 TAO.</li>
+<li><strong>web</strong> https://huggingface.co/api/models/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit (created 2026-11-24, 13,252 downloads, finetune of Qwen3.8-27B) and sibling model pages (downloads read 2026-12-02); GitHub repo API (no licence, 2026-12-02); link check of the page&#x27;s nine links (2026-12-02 06:10Z, all 200)</li>
+<li><strong>msg</strong> #97-ingot 2026-10-31 to 2026-11-02 02:51Z (13 messages, whole window read in pass 3); the archive failed on 2026-11-30 and 2026-12-02 (no answer), later chat unread</li>
+<li><strong>web</strong> Hosted storage read of ValidatorPermit for SN97 at block 9632290 (2026-12-02 06:05Z): 3 holders (uids 0, 28, 219).</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/96.html"><small>← Previous</small>SN96 Verathos</a><a rel="next" href="/bittensor-docs/subnets/98.html"><small>Next →</small>SN98 NeverPlayAlone</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-12-02. Site built 2026-12-12. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

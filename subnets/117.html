@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EveryFrame (SN117) | Bittensor Subnet Docs</title>
+<meta name="description" content="Miners serve AI media jobs with their own provider keys; since 11-03 the unused share goes to a treasury wallet">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h3">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>117</span><div>
+<h1>EveryFrame <span class="muted">SN117</span></h1>
+<p class="tagline">Miners serve AI media jobs with their own provider keys; since 11-03 the unused share goes to a treasury wallet</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>23<small>/day</small></b><span>last 7 d</span></li><li class="pl4"><b>3.5<small>/day</small></b><span>days 8-30</span></li><li class="pl3"><b>1.7<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>344</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>156</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-12-06</b><span>last commit</span></li><li class="pw"><b>2026-11-28</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>AI video and image serving</dd>
+<dt>Status</dt><dd>As of 2026-12-07: 31 miners served 2,556 requests in 24 hours.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-12-07</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Work against the miner pool</a></li><li><a href="#sn-x1">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>miners serve Studio&#x27;s AI media jobs with their own provider keys; no GPU.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>treasury uid 156 holds 61.1% of incentive; 24 uids earn; owner uid 0 earns 17.7% of emission.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>miner main took the v1.3.5 branch 12-07; validator v0.8.5 (11-09).</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>price -26% in 30 days on 719 TAO net outflow; -1.5% in 3 days.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>2,556 requests, 31 miners in 24 hours, 93.6% reliable; miners got 46% of the pool over 20 epochs.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-low">Low barrier</span></h3><p>Serves AI jobs with your own provider keys in a cloud worker.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>No GPU; everycli on Linux or macOS, worker on a rented Phala VM (1 vCPU, 2 GiB)</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Phala Cloud hosting plus provider API usage; a discount cuts your reward, not the provider bill</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>0.05 TAO registration burn (2026-12-07); no minimum stake documented</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Install everycli, run the setup wizard; time not stated</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Checks the owner&#x27;s signed accounting and submits weights.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-unk">Paid service unknown</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>No GPU; small Linux box or container, 1 GB memory</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Finney archive RPC access; cost not stated</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Above the 1,000 TAO permit threshold (chain); 0.05 TAO burn</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Docker image, init, wallet mount; time not stated</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-12-07. Not financial advice.</span></div><p>Price -26% in 30 days; requests 2,556 a day; miners got 46% of the pool over 20 epochs <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>EveryFrame (SN117) serves EveryFrame Studio, an AI video, image and audio studio that resells models such as Seedance and Veo. Miners run no models: they use their own provider keys in an approved worker inside a confidential VM on Phala Cloud. The team runs the coordinator and accounting; agents can also pay per render in Gamma credits.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Miners deploy the approved worker with everycli, using their own Phala Cloud and provider accounts, and post a discount per model; the coordinator assigns jobs from those offers. The worker calls the provider and signs a receipt; an operator approves each job.</p></div><div><h3>Validators</h3><p>The owner side publishes a signed accounting report per 361-block window and an assignment naming the report to score and the unused-share target. Validators run the public image, verify signatures and submit weights, not checking customer payment.</p></div><div><h3>Incentive</h3><p>Pool in dollars = alpha emitted x miner share (33%) x alpha price. A miner&#x27;s weight is its approved work (plus surcharge) over the larger of the pool and total work. The unused rest goes to one uid per epoch: an owner uid until 11-03, then one of two treasury-wallet uids picked by a public seed.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-12-07, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-good">Open</span>Open by stake: 10 permits held, 1,000 TAO threshold; all score the owner&#x27;s signed accounting feed.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">17.7%</span>Owner uid 0 earns 17.7% of emission as a validator (dividends) and 0% of incentive; it set weights today.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">24 uids</span><span class="v2-sx muted">top 5 hold 73.4% of incentive.</span> 24 uids earn incentive (19 on 12-03); treasury-wallet uid 156 holds 61.1%, the other 23 share 38.9%.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>4 of 6 rows put 94% on treasury uid 157; incentive sits on 156, an earlier pick.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-good">Open</span>Miner and validator are Apache-2.0; the job coordinator is not public.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-low">Low barrier</span></h3><p>Serves AI jobs with your own provider keys in a cloud worker.</p><ul>
+<li>Jobs need operator approval; treasury uids are not miners (docs). Miner Terms (v1.0.0): you secure provider resale rights and pay hosting and provider bills. A spent OpenRouter key budget blocks those routes (repo docs).</li>
+<li>Pay on 2026-12-07: 24 uids earn about 11.6 TAO a day gross; treasury uid 156 holds 61.1%, the other 23 about 4.5 TAO (chain).</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Checks the owner&#x27;s signed accounting and submits weights.</p><ul>
+<li>Weights follow the owner&#x27;s signed assignment per chain epoch; the treasury pick needs v0.8.0 or newer (repo).</li>
+<li>10 of 64 slots are held (uid 127 has one); 5 have not set weights for over 5 tempos, incl. both treasury uids (chain).</li>
+</ul></section></div>
+<h2 id="sn-x0">Work against the miner pool</h2>
+<p>Signed-feed pay to miners against the pool&#x27;s dollar value. Since 11-27, 14 of 193 epochs paid over 90%; the last 20 averaged 46.3%.</p>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Dates (UTC)</th><th>Pool</th><th>Paid to miners</th><th>Share of pool</th></tr></thead><tbody><tr><td>2026-11-15 14:12 to 11-23 06:24</td><td>$17,501</td><td>$2,120</td><td>12.1%</td></tr><tr><td>2026-11-23 06:24 to 11-27 10:17</td><td>$9,899</td><td>$2,431</td><td>24.6%</td></tr><tr><td>2026-11-27 10:17 to 12-07 06:10</td><td>$22,098</td><td>$4,841</td><td>21.9%</td></tr></tbody></table></div>
+<h2 id="sn-x1">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Validator version</td><td>Docs (reviewed 10-31): v0.5.1</td><td>Code: v0.8.5 (11-09) recovers expired weight submissions</td><td>2026-12-07</td></tr><tr><td>Unused share</td><td>Repo: burn rotation among owner uids (v0.6.0)</td><td>Chain: pick alternates between treasury uids 156 and 157 (157 in 332 of 659); latest pick 157, incentive on 156</td><td>2026-12-07</td></tr><tr><td>Treasury and prizes</td><td>Subnet site: contest No. 01 done; none announced next</td><td>Chain: 55,099 alpha on uids 156 and 157; two payouts listed (4,150 alpha, 3,504 Gamma)</td><td>2026-12-07</td></tr><tr><td>Miner release</td><td>Docs (reviewed 11-03): no v1.x release or Miner Terms</td><td>Code: v1.3.5 (11-28); main took the release branch 12-07 (#112); 4 PRs open</td><td>2026-12-07</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-12-07. Not financial advice.</span></div>
+<p class="v2-thesis">Price -26% in 30 days on net outflow; requests 2,556 a day, but treasury uid 156 holds 61.1% of incentive.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.004892 TAO per alpha</dd></div><div><dt>Pool</dt><dd>4,241 TAO, rank 85</dd></div><div><dt>Price, 30 days</dt><dd>-26%, 2026-11-07 to 2026-12-07</dd></div><div><dt>Net flow, 30 days</dt><dd>-719 TAO, 2026-11-07 to 2026-12-07</dd></div><div><dt>Miner pay</dt><dd>0.483 TAO per day on average (11.6 TAO per day over 24 uids)</dd></div><div><dt>Miner pay outside top 5</dt><dd>0.162 TAO per day on average (3.08 TAO per day over 19 uids outside the top 5)</dd></div><div><dt>Code activity</dt><dd>last commit 2026-12-06; 181 commits in 30 days on 2 repos; miner release 2026-11-28</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark up" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-12-07: 0.002788 to 0.004892, +75.5%"><polyline points="5.0,43.9 11.6,44.5 14.9,44.3 21.4,44.3 28.0,44.2 34.6,45.0 37.9,45.1 41.1,44.9 44.4,45.0 51.0,44.5 57.6,44.9 60.9,45.1 64.1,47.3 67.4,48.2 70.7,48.3 74.0,48.4 80.6,48.3 83.9,48.5 87.1,50.4 90.4,50.8 97.0,50.5 100.3,51.0 103.6,51.0 106.9,50.9 110.1,39.9 113.4,32.4 116.7,22.2 120.0,5.0 123.3,5.9 126.6,5.4 129.9,17.0 133.1,15.5 136.4,18.0 139.7,21.3 143.0,17.5 149.6,28.0 152.9,24.9 156.1,27.5 159.4,32.1 162.7,32.3 169.3,28.0 172.6,25.4 179.1,26.9 182.4,24.6 185.7,25.1 189.0,25.4 198.9,21.2 202.1,13.8 208.7,22.3 212.0,21.4 221.9,26.3 235.0,28.1"/><circle cx="235.0" cy="28.1" r="3"/></svg><figcaption><strong>Price</strong> <span class="up">+75.5%</span> <span class="muted">0.002788 to 0.004892 TAO per alpha, 2026-09-28 to 2026-12-07</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-719 TAO</span> <span class="muted">2026-11-07 to 2026-12-07</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-23</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-27</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-30</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-12-07</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Requests 2,556 a day (1,230 on 12-03); 24 uids earn (19 on 12-03)</li>
+<li>Outflow slowed: -470 TAO in 11-07 to 11-22, -248 TAO in 11-22 to 12-07</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Price -26% and 719 TAO net outflow in 30 days; reliability 93.6% (96.8% on 12-03)</li>
+<li>Treasury uid 156 holds 61.1% of incentive; miners got 21.9% of the pool since 11-27</li>
+<li>Usage comes only from the team; one miner row got 24% of the 24-hour job value</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Up: net inflow over 7 days, miners above 40% of the pool. Down: outflow past 1,000 TAO a week, reliability under 85%.</p>
+<p class="muted">Since the last pass: Neutral since 2026-11-27: price and flow negative, requests up from 1,566 to 2,556 a day.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 5 of 8</strong> among the subnets grouped as <em>media</em> (what they mainly sell). Pool and price as of 2026-11-29 to 2026-12-07, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>3</td><td><a href="/bittensor-docs/subnets/17.html">404-GEN</a> <span class="muted">SN17</span></td><td>21,065 TAO</td><td>0.005808</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>4</td><td><a href="/bittensor-docs/subnets/85.html">VidAIO</a> <span class="muted">SN85</span></td><td>10,472 TAO</td><td>0.003353</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr class="me" aria-current="true"><td>5</td><td>EveryFrame <span class="muted">SN117, this page</span></td><td>4,242 TAO</td><td>0.004892</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>6</td><td><a href="/bittensor-docs/subnets/69.html">Herald</a> <span class="muted">SN69</span></td><td>3,154 TAO</td><td>0.00412</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>7</td><td><a href="/bittensor-docs/subnets/115.html">MoirAI</a> <span class="muted">SN115</span></td><td>2,979 TAO</td><td>0.001836</td><td><span class="v2-barrier b-unknown">Unknown</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-12-07</span> <span class="muted">(repo)</span> Miner main merged the v1.3.5 release branch (#112): 46 commits; #103 adds Seedance 2.5 Flash.</li>
+<li><span class="when">2026-12-07</span> <span class="muted">(team site)</span> Dashboard: 2,556 requests in 24 hours, 93.6% reliable.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Check demand first in the dashboard and feed.</li>
+<li>Register a hotkey (0.05 TAO burn), open a Phala Cloud account with a workspace token, fund a provider account.</li>
+<li>Install everycli (v1.3.5), run setup with an hourly ceiling, deploy, post a discount per model; after releases run everycli update, then worker-update.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Weights are opinions, not payouts: the treasury&#x27;s 55,099 alpha has paid only two prize awards.</li>
+<li>The operator runs accounting and job approval; the coordinator is private, the TEE shows which image ran, not that the provider did the work.</li>
+<li>Usage and revenue come only from the team, which says buybacks will follow, with no amount or date.</li>
+<li>Not shown: why miners&#x27; pool share swings 0-100% per epoch, who holds the treasury coldkey, whether uid 7 is the team&#x27;s.</li>
+<li>Team chat after 2026-11-01 was unreadable (archive down); newer posts may change this page.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://github.com/everyframe-studio/everyframe-miner" rel="noopener noreferrer">Miner repo (GitHub)</a></li>
+<li><a href="https://github.com/everyframe-studio/everyframe-validator" rel="noopener noreferrer">Validator repo (GitHub)</a></li>
+<li><a href="https://docs.everyframe.studio/mining/" rel="noopener noreferrer">Mining docs</a></li>
+<li><a href="https://docs.everyframe.studio/mining/rewards/" rel="noopener noreferrer">Rewards and emissions docs</a></li>
+<li><a href="https://docs.everyframe.studio/validators/" rel="noopener noreferrer">Validator docs</a></li>
+<li><a href="https://docs.everyframe.studio/developers/gamma/" rel="noopener noreferrer">Pay with Gamma (docs)</a></li>
+<li><a href="https://subnet.everyframe.studio/" rel="noopener noreferrer">Subnet site and dashboard</a></li>
+<li><a href="https://everyframe.studio/" rel="noopener noreferrer">EveryFrame Studio</a></li>
+<li><a href="https://everyframe.studio/contests/" rel="noopener noreferrer">AI Film Contests (team site)</a></li>
+<li><a href="https://subnet.everyframe.studio/dashboard/api/treasury" rel="noopener noreferrer">Treasury data (team API)</a></li>
+<li><a href="https://subnet.everyframe.studio/mainnet/v1/validator/epochs/26781.json" rel="noopener noreferrer">Accounting feed, epoch 26781</a></li>
+<li><a href="https://subnet.everyframe.studio/mainnet/v1/validator/allocations/26791.json" rel="noopener noreferrer">Assignment feed, chain epoch 26791</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 8 sources</summary>
+<ul>
+<li><strong>msg</strong> #117-everyframe, 2026-09-21 to 2026-11-01 (archive unreachable on 2026-11-02, 2026-11-04 to 2026-12-07; one query on 2026-12-07 timed out)</li>
+<li><strong>repo</strong> everyframe-studio/everyframe-validator@65004ae (checked 2026-12-07, no commit since 2026-11-09; v0.8.5 published 2026-11-09 23:00Z; no open PRs; README, PROTOCOL.md, TREASURY-WALLET.md, release notes v0.5.1 to v0.8.5 read 2026-11-27)</li>
+<li><strong>repo</strong> everyframe-studio/everyframe-miner@480b867 (default branch, checked 2026-12-07; code commit 2026-12-06 23:04Z, merges #111 at 12-07 00:25Z and #112 at 00:50Z; 46 commits and 94 files ahead of 1a68c4e, main as of 2026-12-03; releases v1.3.5 on 11-28, v1.3.4 on 11-26, v1.3.3 on 11-25, v1.3.2 on 11-24; PRs #109 #110 #111 #112 #103 #104 merged 12-01 to 12-07, #96 #106 #107 #108 open; README, docs/worker-model-catalog.md, docs/provider-balances.md, release notes v0.8.4 to v1.3.4, Miner Terms 2026-11-04 read 2026-11-27)</li>
+<li><strong>web</strong> https://docs.everyframe.studio/mining/ , /mining/rewards/ and /validators/ (re-read 2026-12-07, text identical to 2026-12-03: mining pages reviewed 2026-11-03, validator pages 2026-10-31); https://docs.everyframe.studio/developers/gamma/ (Pay with Gamma, read 2026-12-07, identical to 2026-12-03) and https://www.bittensor.com/docs/guides/gamma (Bittensor docs, Gamma, read 2026-12-07)</li>
+<li><strong>web</strong> https://subnet.everyframe.studio/ (home page roadmap read 2026-12-07: phase 04 on reliability and adoption, desktop and mobile apps in phase 05, as on 2026-12-03), its dashboard data (24 hour and 7 day views read 2026-12-07 07:07Z), treasury data endpoint (read 07:07Z at chain head 9668336: 55,099 alpha on uids 156 and 157, active since epoch 26115, latest chain epoch 26791, payouts: the two awards of block 9598863 and 9598887), signed epoch feed epochs 26100 to 26781 and assignment feed 26123 to 26791 (26157 and 26255, 26658 to 26660 epochs and 26166, 26264, 26657 to 26660, 26669 to 26671 assignments not published; read 2026-11-06 to 2026-12-07)</li>
+<li><strong>web</strong> https://everyframe.studio/ home page and /contests/ (re-read 2026-12-07: contests page identical to 2026-11-27 and 2026-12-03; home page still shows the holiday sale, 30% off every model until 2027-01-02, in place of the contest banner)</li>
+<li><strong>web</strong> Chain read at block 9668546 (2026-12-07 06:59Z): dossier, refresh from 2026-11-27 (no setting changed in 33 checked items), weights of all permit holders, the Incentive and ValidatorPermit vectors and uids 0 3 7 10 11 13 21 58 74 127 155 156 157 159 168 177 203; uids 156 and 157 sit under coldkey tag 990d62, the treasury coldkey named in the validator repo (sha256 tag match), and have never set weights.</li>
+<li><strong>web</strong> Chain read at block 9668546 (2026-12-07 06:59Z): price SN117, 3 samples every 15d from block 9452546 (2026-11-07 06:50Z): price 0.006602 -&gt; 0.004892 TAO per alpha (-25.9%), pool TAO 4683.3 -&gt; 4241.5; over the 2 intervals where the pool change equals flow + protocol: net user flow -718.7 TAO (staked minus unstaked), protocol flow +276.9 TAO, gross volume 60645.5 TAO. Chain read at block 9668546 (2026-12-07 06:59Z): price SN117, 7 samples every 12h from block 9646946 (2026-12-04 06:58Z): price 0.004966 -&gt; 0.004892 TAO per alpha (-1.5%), pool TAO 4249.5 -&gt; 4241.5; over the 6 intervals where the pool change equals flow + protocol: net user flow -38.2 TAO (staked minus unstaked), protocol flow +30.2 TAO, gross volume 2899.1 TAO. Pool rank 85 of 134 from the shared snapshot read at block 9668546.</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/116.html"><small>← Previous</small>SN116 Carbon</a><a rel="next" href="/bittensor-docs/subnets/118.html"><small>Next →</small>SN118 Ditto</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-12-07. Site built 2026-12-12. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

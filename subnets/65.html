@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN (True Performance Network) (SN65) | Bittensor Subnet Docs</title>
+<meta name="description" content="Miners shrink an open language model under a memory cap; one winner per round on a closed benchmark and a KL check.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h23">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>65</span><div>
+<h1>TPN (True Performance Network) <span class="muted">SN65</span></h1>
+<p class="tagline">Miners shrink an open language model under a memory cap; one winner per round on a closed benchmark and a KL check.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl4"><b>5.6<small>/day</small></b><span>last 7 d</span></li><li class="pl4"><b>3.4<small>/day</small></b><span>days 8-30</span></li><li class="pl4"><b>6.6<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>3,021</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>3</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-20</b><span>last commit</span></li><li class="pw"><b>none</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>language model compression (quantized GGUF competitions)</dd>
+<dt>Status</dt><dd>TPN-010 (Ornith 1.5 9B, 5 GiB cap) is open until about 12-02; uid 221 keeps TPN-009&#x27;s 35% until about 12-03.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-11-29</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Rounds so far</a></li><li><a href="#sn-x1">TPN-010 (open)</a></li><li><a href="#sn-x2">Last results (TPN-009, TPN-008)</a></li><li><a href="#sn-x3">King-of-the-hill branch (not live)</a></li><li><a href="#sn-x4">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>the score is Fluid Knowledge times a KL multiplier.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>TPN-010 (Ornith 1.5 9B, 5 GiB cap) takes entries until about 2026-12-02; the winner takes 35% of weight for 7 days.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>two uids earn: owner uid 0 (65% of weight, burned) and uid 221 (35%), TPN-009&#x27;s winner and TPN-007&#x27;s before it.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Compresses the round&#x27;s base model into one GGUF under the cap; pays for its own benchmark and KL runs.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-unk">GPU unknown</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-unk"><dt>Hardware</dt><dd>Not documented for quantizing; benchmark GPUs are the service&#x27;s</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Benchmark and KL-run credits; chat quoted about $10 to $22 per run (Oct 2026)</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Registration burn 0.2 TAO (2026-11-29); no collateral</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>tpn CLI via uv, Hugging Face account and token, service API key</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Followers copy the leader&#x27;s results into weights; the team runs the leader.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>No GPU or Docker; 2 vCPU, 4 GB RAM, 20-40 GB disk (docs)</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None for followers; the leader needs an admin key for the benchmark service</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Burn 0.2 TAO; permit needs 1,000 TAO stake (chain-wide, 2026-11-29)</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Linux, Python 3.12, uv, PM2, btcli; leader URL in .env</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-11-29. Not financial advice.</span></div><p>Price -28% in 4 days but flat on the last day; 30-day net flow -11 TAO; one miner paid. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>TPN, built by Taofu Labs, runs timed competitions: miners compress a base model into a quantized GGUF that fits a GPU-memory cap and scores highest on a closed benchmark and a KL check. It was a VPN subnet until 2026-06-08.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>A miner uploads one GGUF to Hugging Face, runs the benchmark and KL check on the team&#x27;s paid service, and commits the file hash and run ids in a timelocked chain message.</p></div><div><h3>Validators</h3><p>The team&#x27;s leader validator checks the run ids and ranks the entries; followers copy its results.</p></div><div><h3>Incentive</h3><p>A round holds a fixed share of validator weight (25%; 35% since TPN-008): five places in rounds 1 to 4, three in TPN-005, one since. The rest goes to uid 0 and is burned.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-11-29, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-good">Open</span>Anyone with 1,000+ TAO stake can run a follower (17 of 64 permits held); one leader scores.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">53.9%</span>Owner uid 0 gets 53.9% of last-epoch emission; RecycleOrBurn is Burn, so its miner share is burned.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">2 uids</span><span class="v2-sx muted">top 5 hold 100% of incentive.</span> Two uids earn: the burned owner uid (65%) and TPN-009&#x27;s winner, uid 221 (35%); 16 validators earn dividends.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>16 of 16 validators put most weight on uid 0; they copy one leader by design, so agreement says little.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-good">Open</span>Miner CLI and validator are public under MIT; the benchmark service and question set are closed.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Compresses the round&#x27;s base model into one GGUF under the cap; pays for its own benchmark and KL runs.</p><ul>
+<li>A missing KL run or a repo not public at scoring scores zero.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Followers copy the leader&#x27;s results into weights; the team runs the leader.</p><p class="muted">No further detail found in the sources.</p></section></div>
+<h2 id="sn-x0">Rounds so far</h2>
+<p>Entries: TPN-005 11, TPN-006 6, TPN-007 20, TPN-008 11, TPN-009 11.</p>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Round</th><th>Memory cap</th><th>Paid places</th><th>Payout from</th></tr></thead><tbody><tr><td>TPN-001 to 004</td><td>2, 4, 8, 16 GiB (RAM)</td><td>5 each</td><td>2026-08-27 to 09-18</td></tr><tr><td>TPN-005</td><td>11 GiB</td><td>3 (60/25/15)</td><td>2026-10-14</td></tr><tr><td>TPN-006</td><td>8 GiB</td><td>1 winner</td><td>2026-10-22</td></tr><tr><td>TPN-007</td><td>4.2 GiB (GPU)</td><td>1 winner</td><td>2026-11-03</td></tr><tr><td>TPN-008</td><td>25 GiB (GPU)</td><td>1 winner, 35% weight</td><td>2026-11-12</td></tr><tr><td>TPN-009</td><td>14 GiB (GPU)</td><td>1 winner, 35% weight</td><td>2026-11-26</td></tr><tr><td>TPN-010</td><td>5 GiB (GPU)</td><td>1 winner, 35% weight</td><td>about 2026-12-02</td></tr></tbody></table></div>
+<h2 id="sn-x1">TPN-010 (open)</h2>
+<ul class="v2-list">
+<li>Ornith 1.5 9B (MIT licence) into one GGUF under 5 GiB of GPU memory (TPN-008: 25, TPN-009: 14); same benchmark and KL corpus.</li>
+<li>Opened 11-27; commits close about 12-02 11:15Z, scoring about 16:15Z; the winner takes 35% for 7 days. No entries listed yet.</li>
+<li>TPN-009&#x27;s payout runs about a day past that; how the leader switches rows is not documented.</li>
+</ul>
+<h2 id="sn-x2">Last results (TPN-009, TPN-008)</h2>
+<ul class="v2-list">
+<li>TPN-009 (14 GiB): 11 entries, all scored 11-26; the top four, from one Hugging Face account, scored 0.0488 (uid 221), 0.0487, 0.0485 and 0.0485; fifth 0.0422.</li>
+<li>TPN-008 (25 GiB): 11 entries, 7 scored; on 11-13 the leader marked the top two &#x27;Disqualified&#x27; (no reason published) and re-issued 100% to uid 198.</li>
+</ul>
+<h2 id="sn-x3">King-of-the-hill branch (not live)</h2>
+<ul class="v2-list">
+<li>Branch competiton-koth (11-26, one commit, 75 files): the best model keeps the whole share until a challenger beats it by 1% or more; miners run tpn submit, not tpn commit.</li>
+<li>Not deployed on 11-29: no kings endpoint on the leader API (404); TPN-010 uses the current rules.</li>
+</ul>
+<h2 id="sn-x4">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Payout length</td><td>Docs: weights run 50,400 blocks (about 7 days) after scoring</td><td>Code: validators copy the last row when no round pays; it stayed 5.4 days (TPN-006), about 2 (TPN-007), 7 (TPN-008)</td><td>2026-11-29</td></tr><tr><td>Repo visibility</td><td>Docs (main, 11-20): repo may stay private until commit end, public before scoring</td><td>Code: scoring gives every run 0.0 if the repo is not public; per-run private check removed</td><td>2026-11-29</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-11-29. Not financial advice.</span></div>
+<p class="v2-thesis">Net flow over 30 days is about zero (-11 TAO): +931 TAO in the first 15 days, -942 in the last 15, all of it in the last 4. The last day was flat (price 0.00213, -5 TAO).</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.002126 TAO per alpha</dd></div><div><dt>Pool</dt><dd>5,588 TAO, rank 68</dd></div><div><dt>Price, 30 days</dt><dd>-1.6%, 2026-10-30 to 2026-11-29</dd></div><div><dt>Net flow, 30 days</dt><dd>-11 TAO, 2026-10-30 to 2026-11-29</dd></div><div><dt>Miner pay</dt><dd>2.19 TAO per day over 2 paid uids (too few for an average)</dd></div><div><dt>Miner pay outside top 5</dt><dd>No uid outside the top 5 is paid</dd></div><div><dt>Code activity</dt><dd>main last changed 2026-11-20; 6 commits in 30 days (3 code); 1 branch commit 11-26</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-11-29: 0.002186 to 0.002126, -2.7%"><polyline points="5.0,43.3 12.4,49.2 16.1,50.2 23.5,51.0 31.0,49.8 38.4,49.8 42.1,42.2 45.8,44.5 49.5,43.8 56.9,32.3 64.4,36.2 68.1,34.5 71.8,42.5 75.5,43.7 79.2,41.7 82.9,39.8 90.3,38.6 94.0,35.6 97.7,27.4 101.5,38.2 108.9,45.0 112.6,45.5 116.3,44.2 120.0,43.7 123.7,44.4 127.4,45.1 131.1,41.3 134.8,7.0 138.5,6.3 142.3,11.2 146.0,11.2 149.7,19.3 153.4,26.6 157.1,22.8 160.8,18.2 164.5,21.8 168.2,14.9 171.9,13.2 175.6,13.3 179.4,12.4 183.1,6.7 186.8,10.5 190.5,5.0 194.2,5.3 197.9,5.2 201.6,10.7 205.3,9.2 209.0,9.1 212.7,12.4 216.5,8.3 220.2,10.7 223.9,26.8 227.6,31.1 231.3,45.7 235.0,45.9"/><circle cx="235.0" cy="45.9" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-2.7%</span> <span class="muted">0.002186 to 0.002126 TAO per alpha, 2026-09-28 to 2026-11-29</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-11 TAO</span> <span class="muted">2026-10-30 to 2026-11-29</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-20</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-23</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-26</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-29</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Selling paused on 11-29; the team opened TPN-010 on 11-27</li>
+<li>TPN-009&#x27;s winner is paid 35% of weight to about 12-03</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>One account holds the top four places; one miner paid; most weight burned</li>
+<li>Price -28% and 982 TAO net outflow in 4 days; pool rank 68</li>
+<li>Closed benchmark, one scorer, usage unproven</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> A winner from another account, more paid places or a named customer would lift it; further outflow would lower it.</p>
+<p class="muted">Since the last pass: Still bearish (since 11-26): price -17% and pool -544 TAO since then.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 9 of 20</strong> among the subnets grouped as <em>training</em> (what they mainly sell). Pool and price as of 2026-11-28 to 2026-12-07, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>7</td><td><a href="/bittensor-docs/subnets/97.html">Ingot</a> <span class="muted">SN97</span></td><td>9,927 TAO</td><td>0.009104</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>8</td><td><a href="/bittensor-docs/subnets/37.html">Aurelius</a> <span class="muted">SN37</span></td><td>6,736 TAO</td><td>0.002384</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr class="me" aria-current="true"><td>9</td><td>TPN (True Performance Network) <span class="muted">SN65, this page</span></td><td>5,588 TAO</td><td>0.002126</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>10</td><td><a href="/bittensor-docs/subnets/20.html">Witness</a> <span class="muted">SN20</span></td><td>5,569 TAO</td><td>0.001722</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>11</td><td><a href="/bittensor-docs/subnets/38.html">ChronoLLM</a> <span class="muted">SN38</span></td><td>4,426 TAO</td><td>0.003992</td><td><span class="v2-barrier b-medium">Medium</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-11-29</span> <span class="muted">(chain)</span> TPN-009&#x27;s winner, uid 221, now holds a validator permit (17 of 64); it has never set weights.</li>
+<li><span class="when">2026-11-27</span> <span class="muted">(leader API)</span> TPN-010 starts: Ornith 1.5 9B, 5 GiB cap, 35% weight.</li>
+<li><span class="when">2026-11-26</span> <span class="muted">(chain, leader API)</span> TPN-009 scored: uid 221 takes the 35% from uid 198.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Run `tpn competitions`: TPN-010 is open (commits close about 2026-12-02 11:15Z).</li>
+<li>Install the CLI (Python 3.12, uv), get a Hugging Face account and register a hotkey (0.2 TAO burn).</li>
+<li>Quantize the base model into one GGUF under the cap (5 GiB of GPU memory in TPN-010).</li>
+<li>Upload with tpn upload (private repo), top up credits, store a Hugging Face token on the service, run tpn benchmark --hf-token-id, tpn commit, then tpn publish before scoring.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Specs and results live on the team&#x27;s leader API, not in git; followers copy it, so one node is trusted.</li>
+<li>One operator behind the top places of TPN-007 to TPN-009 is inferred (shared account; one coldkey on four of five hotkeys).</li>
+<li>Chat after 2026-10-31 unread (archive down); TPN-008&#x27;s two disqualifications came from the leader, reason unchecked.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://github.com/taofu-labs/true-performance-network" rel="noopener noreferrer">GitHub (taofu-labs, main last changed 2026-11-20)</a></li>
+<li><a href="https://stats.trueperformancenetwork.com/competition?id=tpn-010" rel="noopener noreferrer">TPN-010 competition page (dashboard)</a></li>
+<li><a href="https://github.com/taofu-labs/true-performance-network/blob/main/docs/Overview.md" rel="noopener noreferrer">Miner overview</a></li>
+<li><a href="https://github.com/taofu-labs/true-performance-network/blob/main/docs/Miner.md" rel="noopener noreferrer">Miner guide</a></li>
+<li><a href="https://github.com/taofu-labs/true-performance-network/blob/main/docs/Validator.md" rel="noopener noreferrer">Validator guide</a></li>
+<li><a href="https://val0.trueperformancenetwork.com/v1/competitions" rel="noopener noreferrer">Leader competition specs (API)</a></li>
+<li><a href="https://www.trueperformancenetwork.com/" rel="noopener noreferrer">TPN website</a></li>
+<li><a href="https://bench.trueperformancenetwork.com/" rel="noopener noreferrer">TPN Workbench (benchmark service)</a></li>
+<li><a href="https://huggingface.co/tpnlabs/tpn-007-winner" rel="noopener noreferrer">TPN-007 winner model card</a></li>
+<li><a href="https://huggingface.co/tpnlabs" rel="noopener noreferrer">Hugging Face organisation</a></li>
+<li><a href="https://huggingface.co/ornith-ai/Ornith-1.5-9B" rel="noopener noreferrer">TPN-010 base model: Ornith 1.5 9B (Hugging Face)</a></li>
+<li><a href="https://github.com/taofu-labs/true-performance-network/tree/competiton-koth" rel="noopener noreferrer">Branch competiton-koth (GitHub, not merged)</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 7 sources</summary>
+<ul>
+<li><strong>repo</strong> taofu-labs/true-performance-network@9f80c19 (main head since 2026-11-20 17:17Z, merge of PR #18 &#x27;Fix the public/private repo issues&#x27;; heads re-listed 2026-11-29, identical to 11-26: testnet 9330550, branch competiton-koth dd17a83 (2026-11-26 12:55Z, one commit &#x27;move to king of the hill competitions&#x27;, 1 ahead / 4 behind main, 75 files, +3,371 / -6,804; docs/Overview.md read at that commit). GitHub commits list 2026-11-29: 6 commits on main since 2026-10-30, newest 11-20 (9f80c19, 9330550, 3066e03, be8feb9, 78a67c6, fe8b970), the same set as the 11-26 count (3 code, last code 11-17, no release). Earlier: README, docs, validator and scoring code read at fe8b970 / be8feb9 (2026-11-01 to 11-07); diff be8feb9..9f80c19 read 2026-11-20 (repo-public checks 11-16, &#x27;axon 0.0.0.0 on startup&#x27; 11-17, merge 11-20; docs/Miner.md, Overview.md, cli benchmark.py, scorer.py, validator.py); scorer.py: rejection never bans, no disqualified state in public code)</li>
+<li><strong>web</strong> On 2026-11-29 17:58Z: https://val0.trueperformancenetwork.com/v1/competitions (ten specs: tpn-010 added since 11-26, the other nine byte-identical), /v1/state/competitions/tpn-010 (stage1_ranking, 0 candidates), tpn-008 and tpn-009 state identical to 11-26, /v1/follower/kings (HTTP 404), https://stats.trueperformancenetwork.com/api/public-data (tpn-010 Pending, 0 submitted; payout blocks of tpn-009 9592155 to 9642555), the Hugging Face org list https://huggingface.co/tpnlabs (unchanged, 21 models), https://huggingface.co/ornith-ai/Ornith-1.5-9B (public, MIT licence) and 16 of 16 page links 200. Earlier reads (2026-10-26 to 11-26): /v1/state/competitions/tpn-005 to tpn-009, https://stats.trueperformancenetwork.com/, https://www.trueperformancenetwork.com/, https://bench.trueperformancenetwork.com/, https://gratis.trueperformancenetwork.com/, https://huggingface.co/google/gemma-4-31B-it and the model card https://huggingface.co/tpnlabs/tpn-007-winner)</li>
+<li><strong>web</strong> Chain read at block 9614239 (2026-11-29 17:55Z UTC): SN65 (True Performance Network): registered 2025-02-18, tempo 360, 256 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/18/41/41 % (stored, same values as the chain default), RecycleOrBurn = Burn; uids under the owner hotkey or owner coldkey hold 65 % of incentive and 53.91 % of last-epoch emission (a floor); 16 validators have weight rows, on average 65 % of weight goes to uid 0.</li>
+<li><strong>web</strong> Chain read at block 9614239 (2026-11-29 17:55Z UTC), compared with block 9587261 (2026-11-26 00:00Z UTC): SN65: no setting changed in 33 checked items; emission split unchanged; pool 6291.31 -&gt; 5588.3 TAO.</li>
+<li><strong>web</strong> Chain reads at block 9614239 (2026-11-29 17:55Z): validator uid 0&#x27;s weight row = uid 0 65% and uid 221 35%; uid 221 (hotkey tag 2b8c8c, coldkey tag a69660, same coldkey as uids 8, 47 and 216): incentive 35.0% (rank 2), emission 1,030.3 alpha/day, validator permit True (False on 11-26), never set weights, hotkey alpha 2,789.652; uid 198 (hotkey tag fa0445): incentive 0, permit False, hotkey alpha 0.0 (354.281 on 11-26). Earlier block-pinned reads (11-26): uid 221 incentive 0.0 until 19:00Z, 32.5 at 19:30Z, 35.0 at 23:50Z; uid 198 35.0 until 12:00Z, 30.0 at 19:00Z, 0.0 at 19:30Z; the 35% earlier moved uid 221 -&gt; 150 -&gt; 198 (TPN-007 to TPN-008) and back to 221 (TPN-009).</li>
+<li><strong>web</strong> Chain reads at block 9614239 (2026-11-29 17:55Z): price SN65, 3 samples every 15d from block 9398239 (2026-10-30 17:47Z): price 0.002160 -&gt; 0.002126 TAO per alpha (-1.6%), pool TAO 5632.0 -&gt; 5588.3; over the 2 intervals (identity closed): net user flow -10.6 TAO (+931.5 to 11-14, -942.0 after), protocol -33.1 TAO, gross volume 41420.8 TAO. A 1-day-step read from block 9585439 (2026-11-25 17:55Z): price 0.002936 -&gt; 0.002126 (-27.6%), net user flow -982.1 TAO over 4 intervals (4 out: -450.1, -100.8, -426.0, -5.2), gross 5021.1 TAO. A 6-hour-step read from 11-26 17:55Z: price 0.002551 -&gt; 0.002126 (-17%), low 0.002094 at 11-28 05:55Z. Pool rank 68 of 130 from the shared snapshot at block 9614239 (price 0.002126, pool 5588.3 TAO; SN80 5,654 above, SN20 5,569 below). Earlier: 2026-11-26 (price 0.002561, pool 6132.5, +562 TAO in 30 days, rank 63 of 129) and 11-23 (0.003034, 6675.7, +853 TAO, rank 62).</li>
+<li><strong>msg</strong> #tpn 2026-06-03 to 2026-10-31 (newer messages not read: the chat archive timed out again on 2026-11-29, q.py: no answer in 60 s)</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/64.html"><small>← Previous</small>SN64 Chutes</a><a rel="next" href="/bittensor-docs/subnets/66.html"><small>Next →</small>SN66 Conjectures.io</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-11-29. Site built 2026-12-12. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

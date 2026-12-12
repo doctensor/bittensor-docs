@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIOME (SN55) | Bittensor Subnet Docs</title>
+<meta name="description" content="Genomics subnet: miners tune DeepVariant to find large DNA changes; the round winner takes all miner pay.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h1">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>55</span><div>
+<h1>NIOME <span class="muted">SN55</span></h1>
+<p class="tagline">Genomics subnet: miners tune DeepVariant to find large DNA changes; the round winner takes all miner pay.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>14<small>/day</small></b><span>last 7 d</span></li><li class="pl5"><b>8.0<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>31<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-01</b><span>last chat</span></li><li class="pw"><b>5,549</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>8</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-19</b><span>last commit</span></li><li class="pw"><b>none</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>synthetic genomic data and pharmacogenomic benchmarks</dd>
+<dt>Status</dt><dd>Round four (12-08): a challenger took the crown. Round five entries close about 09:10 UTC on 12-10.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-12-09</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Latest rounds</a></li><li><a href="#sn-x1">Where the emission goes</a></li><li><a href="#sn-x2">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>miners fine-tune DeepVariant to spot large DNA changes; by default the round winner takes all miner pay.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>on 12-09, 5 of 6 validators put all weight on the round-four winner, worth about 4.4 TAO a day.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>round four had 1 challenger; it beat the king by 3.25 points and took the crown.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>since 12-02 each scored entry costs 0.2 TAO and decoy variants are mixed in.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>price -29% in 30 days, outflow 898 TAO. Miner hardware needs are not documented.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Fine-tunes DeepVariant, pays an entry fee, seals the model to validators and commits it.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-unk">GPU unknown</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-unk"><dt>Hardware</dt><dd>Not documented; a full fine-tune at batch 8 ran out of memory at 1 GB</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None; needs a public URL for the sealed file</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>0.2 TAO per scored entry; registration burn 0.0005 TAO (2026-12-09); no stake</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Fine-tune, pack, seal, pay, host and commit each round</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Builds the hidden task, scores entries and sets weights.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-unk">Access unknown</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>CPU only, about 1 GB RAM per heavy step, 3 GB disk per round</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None; needs a public web directory</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Chain weight threshold 1,000 TAO; registration burn 0.0005 TAO (2026-12-09)</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Run niome-validator with pinned minimap2 and DeepVariant; publish a key file for miners</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-12-09. Not financial advice.</span></div><p>Entries have thinned to one and money keeps leaving: bearish, low confidence. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>NIOME is Genomes.io&#x27;s subnet for genomic AI in pharma research. Since 11-28 miners fine-tune DeepVariant, a standard genetic variant caller, to find structural variants (large changes in DNA) in synthetic genomes. Rounds last two or three days and the best model takes all miner pay. Netuid 55 was Precog until January 2026.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Each round a miner fine-tunes DeepVariant 1.10.0 and submits its weights as one file, encrypted to validators&#x27; keys and hosted at a public URL. Its hash is committed on chain with a reference to the fee payment. Only a winner&#x27;s weights are published.</p></div><div><h3>Validators</h3><p>By default validators build the same hidden test from a block hash after submissions close: synthetic genomes with planted variants. Each model, run on CPU, judges candidates that mix the true variants with decoys. Copied weights or identical answers are rejected.</p></div><div><h3>Incentive</h3><p>King of the hill: a challenger must beat the reigning model by a composite margin (0.05 in the code, though a 3.25-point win took the crown) and pass a resampling test. Since 12-02 misses and false calls count against it. The winner takes miner pay; while stock DeepVariant reigns it goes to the owner&#x27;s uid.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-12-09, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-unk">Unknown</span>7 permit holders, 6 with weights; whether others can join and score sealed models is not shown.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">19.2%</span>19.2% of miner and validator emission is on the owner&#x27;s uid, besides the 18% owner cut; chain setting: Burn.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">1 uid</span><span class="v2-sx muted">top 5 hold 100% of incentive.</span> 1 uid has incentive, the reigning winner (crowned in round four); its coldkey holds only that uid.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>5 of 6 weight-setters put 100% on the winner, 1 on the owner&#x27;s uid; copying is not measured.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-caution">Partial</span>Miner and validator code is public; no licence file.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Fine-tunes DeepVariant, pays an entry fee, seals the model to validators and commits it.</p><ul>
+<li>Any training method is allowed if all tensor names and shapes are kept.</li>
+<li>Since late 12-02 only a hotkey&#x27;s first commit in a round counts.</li>
+<li>New registrations are protected for about 36 hours (24 before 12-02).</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Builds the hidden task, scores entries and sets weights.</p><ul>
+<li>The default setup needs root; the docs mark Docker and chain writes as untested.</li>
+<li>A validator the miner did not seal to cannot score that model.</li>
+</ul></section></div>
+<h2 id="sn-x0">Latest rounds</h2>
+<p>From the team dashboard and chain, 2026-12-09.</p>
+<ul class="v2-list">
+<li>Round four closed 12-08: its one challenger, uid 224, scored 88.3% against the king&#x27;s 85.0% and took the crown.</li>
+<li>Entries shrank: 196 in round one, 69 in round two (41 unpaid), 3 in round three, 1 in round four.</li>
+<li>Round two (12-03): uid 181 won at 88.2%. The first winner&#x27;s coldkey now holds 31 uids, down from 42 then.</li>
+</ul>
+<h2 id="sn-x1">Where the emission goes</h2>
+<p>Estimate from the last chain cycle, 2026-12-09.</p>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Who</th><th>Share</th><th>Note</th></tr></thead><tbody><tr><td>Subnet owner</td><td>18%</td><td>Fixed chain cut</td></tr><tr><td>Owner&#x27;s validator uid</td><td>about 16%</td><td>38% of validator dividends</td></tr><tr><td>Other validators</td><td>about 25%</td><td>The rest of the dividends</td></tr><tr><td>Miners</td><td>41%</td><td>All to one uid, the round-four winner</td></tr></tbody></table></div>
+<h2 id="sn-x2">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>The current task</td><td>Website: HBB and CRISPR work marked Active, structural variants Queued</td><td>Code: the main repo is DeepVariant structural-variant tuning</td><td>2026-12-03</td></tr><tr><td>Where candidates come from</td><td>Design and scoring docs: a discovery step finds them in the reads</td><td>Code: the default builds them from the answer key plus decoys</td><td>2026-12-03</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-12-09. Not financial advice.</span></div>
+<p class="v2-thesis">A new winner is paid, but entries fell from 69 to 1 and the pool keeps losing TAO.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.001486 TAO per alpha</dd></div><div><dt>Pool</dt><dd>4,906 TAO, rank 80 of 135</dd></div><div><dt>Price, 30 days</dt><dd>-29%, 2026-11-09 to 2026-12-09</dd></div><div><dt>Net flow, 30 days</dt><dd>-898 TAO, 2026-11-09 to 2026-12-09</dd></div><div><dt>Miner pay</dt><dd>4.4 TAO per day before costs, all to one uid</dd></div><div><dt>Miner pay outside top 5</dt><dd>None: one uid takes all miner pay</dd></div><div><dt>Code activity</dt><dd>last commit 2026-12-02; 14 commits in 30 days; no releases</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-12-09: 0.002446 to 0.001486, -39.2%"><polyline points="5.0,13.8 14.6,13.6 21.0,14.7 24.2,22.4 27.4,22.4 33.8,24.2 36.9,29.9 43.3,15.3 46.5,21.9 49.7,18.0 56.1,19.6 59.3,25.1 62.5,25.3 65.7,27.4 68.9,26.5 72.1,5.0 78.5,14.9 81.7,19.3 84.9,19.5 88.1,14.4 91.2,15.0 94.4,7.6 97.6,10.8 100.8,10.9 104.0,10.6 107.2,17.7 110.4,23.3 113.6,23.6 116.8,21.5 120.0,21.2 123.2,22.1 126.4,23.4 129.6,23.2 132.8,23.0 136.0,25.3 139.2,27.0 142.4,30.8 145.6,34.0 148.8,31.6 151.9,31.8 155.1,32.2 158.3,32.5 161.5,32.7 164.7,30.1 167.9,30.0 171.1,28.9 174.3,28.9 177.5,29.8 180.7,22.7 183.9,24.3 187.1,35.2 190.3,34.3 193.5,38.3 196.7,40.1 199.9,42.4 203.1,42.7 206.2,43.5 209.4,43.2 212.6,44.1 215.8,47.0 219.0,47.0 222.2,50.3 225.4,51.0 228.6,50.1 231.8,50.2 235.0,49.7"/><circle cx="235.0" cy="49.7" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-39.2%</span> <span class="muted">0.002446 to 0.001486 TAO per alpha, 2026-09-28 to 2026-12-09</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-898 TAO</span> <span class="muted">2026-11-09 to 2026-12-09</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-29</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-12-03</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-12-08</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-12-09</span> <span class="st s-bearish">Bearish</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>A challenger beat the 85.0% king with 88.3%; its coldkey holds one uid.</li>
+<li>The team shipped 14 commits since 11-28; the price has held between 0.00147 and 0.00149 since 12-05.</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Round four drew 1 challenger, down from 69 entries in round two.</li>
+<li>Net outflow of 898 TAO in 30 days (236 in the last 7); one uid takes all miner pay.</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Neutral: many paid entries return, or net inflow does. Bullish: several rounds with distinct competing models.</p>
+<p class="muted">Since the last pass: Bearish since 12-08 (neutral on 12-03): round four drew 1 challenger (69 in round two) and outflow continues.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 4 of 5</strong> among the subnets grouped as <em>science</em> (what they mainly sell). Pool and price as of 2026-11-28 to 2026-12-09, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>1</td><td><a href="/bittensor-docs/subnets/68.html">NOVA</a> <span class="muted">SN68</span></td><td>38,050 TAO</td><td>0.01496</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>2</td><td><a href="/bittensor-docs/subnets/107.html">Minos</a> <span class="muted">SN107</span></td><td>17,740 TAO</td><td>0.02048</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>3</td><td><a href="/bittensor-docs/subnets/18.html">Zeus</a> <span class="muted">SN18</span></td><td>8,601 TAO</td><td>0.002826</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr class="me" aria-current="true"><td>4</td><td>NIOME <span class="muted">SN55, this page</span></td><td>4,906 TAO</td><td>0.001486</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>5</td><td><a href="/bittensor-docs/subnets/116.html">Carbon</a> <span class="muted">SN116</span></td><td>1,346 TAO</td><td>0.01121</td><td><span class="v2-barrier b-high">High</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-12-08</span> <span class="muted">(team dashboard)</span> Round four ended: challenger uid 224 beat the king, 88.3% to 85.0%.</li>
+<li><span class="when">2026-12-06</span> <span class="muted">(team dashboard)</span> Round three ended: uid 181 kept the crown against challengers at 83.2% and 82.1%.</li>
+<li><span class="when">2026-12-03</span> <span class="muted">(team dashboard)</span> Round two ended: uid 181 won at 88.2% and took miner pay; the first winner&#x27;s model scored 0.0%.</li>
+<li><span class="when">2026-12-02</span> <span class="muted">(GitHub)</span> New scoring rules merged: thinner reads, decoy variants, errors counted, and a 0.2 TAO fee per scored entry.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Read docs/miner.md in genomesio/subnet-niome; the website still described the earlier task.</li>
+<li>Pull DeepVariant with scripts/deepvariant/pull_image.py and export the base weights.</li>
+<li>Train (scripts/finetune_dv.py is the reference), then pack, validate and test with niome-miner.</li>
+<li>Register a hotkey on netuid 55 and seal the model to validator keys you trust.</li>
+<li>Pay the 0.2 TAO fee, host the sealed file and commit once per round.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Four rounds have results; rounds two to four used the new scoring rules.</li>
+<li>Why 41 entries from one coldkey were unpaid, why first-round entries mostly matched and why entries fell to 1 is not shown.</li>
+<li>The dashboard key list holds one key; how other validators score sealed models is not shown.</li>
+<li>The entry fee goes to a wallet set in the code; its use is not documented.</li>
+<li>Miner hardware is not documented; live validator settings differ from the code defaults at least in the win margin.</li>
+<li>The chat has not been read since 11-02.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://niome.genomes.io" rel="noopener noreferrer">Website</a></li>
+<li><a href="https://github.com/genomesio/subnet-niome" rel="noopener noreferrer">GitHub (current code)</a></li>
+<li><a href="https://github.com/genomesio/subnet-niome-v3" rel="noopener noreferrer">GitHub (earlier CRISPR code)</a></li>
+<li><a href="https://niome-leaderboard.genomes.io/" rel="noopener noreferrer">Team dashboard</a></li>
+<li><a href="https://niome.genomes.io/NIOME_Whitepaper_v1.1.pdf" rel="noopener noreferrer">Whitepaper v1.1 (PDF)</a></li>
+<li><a href="https://niome.genomes.io/NIOME_Release_Plan.pdf" rel="noopener noreferrer">Release plan (PDF)</a></li>
+<li><a href="https://discord.com/invite/7mJkaJZX" rel="noopener noreferrer">Discord (chain identity)</a></li>
+<li><a href="https://x.com/niomeai" rel="noopener noreferrer">X</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 6 sources</summary>
+<ul>
+<li><strong>repo</strong> genomesio/subnet-niome @afa826c (2026-12-02): README, docs miner, validation, benchmark, design, training, validator; niome/config.py, validator/king.py, validator/fees.py, epoch.py, tasks/source.py; head and releases rechecked 2026-12-09 07:46Z (head unchanged, no releases)</li>
+<li><strong>repo</strong> genomesio/subnet-niome-v3 @136a2da (2026-11-19), head checked 2026-12-09 (unchanged)</li>
+<li><strong>web</strong> Team dashboard https://niome-leaderboard.genomes.io/api/overview, /api/history, /api/leaderboard and /api/queue, fetched 2026-12-09 07:44Z (after round four); /api/schedule and /api/validator-key fetched 2026-12-09 07:48Z</li>
+<li><strong>web</strong> Chain reads at block 9683156 (2026-12-09 07:41Z): subnet 55 settings and changes since 2026-12-08, uids, weights, uids 224, 181 and 6, price over 30 and 7 days, pool rank; earlier at block 9673995 (2026-12-08 01:09Z) and 9644405 (2026-12-03 22:30Z), uid 161 also at block 9638642 (03:16Z)</li>
+<li><strong>web</strong> https://niome.genomes.io (text searched 2026-12-03); site, both PDFs, GitHub, leaderboard and X HTTP 200 on 2026-12-09; Discord invite last checked 2026-12-03</li>
+<li><strong>msg</strong> #55-niome, 2026-10-28 to 2026-11-01 (52 messages), read to 2026-11-02 10:05Z; not re-read since (archive unavailable, timed out 2026-12-09)</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/54.html"><small>← Previous</small>SN54 Yanez</a><a rel="next" href="/bittensor-docs/subnets/56.html"><small>Next →</small>SN56 Gradients</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-12-09. Site built 2026-12-12. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

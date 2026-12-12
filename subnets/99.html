@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axonry (SN99) | Bittensor Subnet Docs</title>
+<meta name="description" content="AI agents edit two small models&#x27; weights; the best edit on each takes half the weight.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h21">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>99</span><div>
+<h1>Axonry <span class="muted">SN99</span></h1>
+<p class="tagline">AI agents edit two small models&#x27; weights; the best edit on each takes half the weight.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl3"><b>1.6<small>/day</small></b><span>last 7 d</span></li><li class="pl3"><b>0.83<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>11<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-10-30</b><span>last chat</span></li><li class="pw"><b>1,148</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Quiet</b><span>code activity</span></li><li class="pw"><b>0</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-09-15</b><span>last commit</span></li><li class="pw"><b>none</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>Weight-space programming: AI agents edit a small language model&#x27;s weights</dd>
+<dt>Status</dt><dd>As of 2026-11-28 outside miners hold both titles: 212 entries, 9 champions on two models; uids 127 and 150 are paid about 26 TAO a day gross.</dd>
+<dt>Confidence</dt><dd>low</dd>
+<dt>Researched</dt><dd>2026-11-28</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Rules in force</a></li><li><a href="#sn-x1">Champions so far</a></li><li><a href="#sn-x2">Who decides</a></li><li><a href="#sn-x3">Who holds the stake</a></li><li><a href="#sn-x4">What was here before</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>an AI agent runs a miner&#x27;s method on 4 rented GPUs to edit a 0.8B or 2B model, judged on 6 benchmarks.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>9 champions, 7 on the 0.8B model and 2 on the 2B line opened 11-27; the 2B leader scores MATH-500 90%.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>212 entries, 19 waiting for funds; 40 outside accounts hold $16,388 in deposits.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>uids 127 and 150 (outside champions) hold 50% of incentive each; the owner&#x27;s uid 0 none.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>price 0.0111 TAO per alpha (-40.8% in 7 days, -26.0% in 24 hours), pool 915 TAO.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Writes a method for an AI agent; the subnet rents the GPUs and bills the miner.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-caution">GPU needed</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>A GPU to try ideas; runs use 4 RTX 4090, rented by the subnet</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>$2 per GPU-hour plus agent use up to $80, in alpha; $20 review fee</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Registration burn 0.62 TAO (all 256 slots filled); up to about $148 per entry</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Write the method, fund the coldkey account, commit the digest, open a pull request</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Runs a public script that copies the owner-signed weights.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>None beyond a process manager</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Permit rule not read; no permit at 251 or 743 alpha, permit at 1,927; burn 0.62 TAO</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>pip install axonry; one command with a permitted hotkey</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-11-28. Not financial advice.</span></div><p>Both titles held by outside miners; price -26% in 24 hours on net outflow; pool 915 TAO. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Axonry (netuid 99) is a competition to improve small language models by editing their weights. Since 2026-11-27 it runs two models, Qwen3.5-0.8B and 2B, at half the weight each.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>A miner writes a method for the 0.8B or 2B model, commits its digest on chain and opens a pull request; after review an AI agent runs it on 4 RTX 4090 for up to 6 hours. One hotkey, one entry.</p></div><div><h3>Validators</h3><p>A public script copies the owner-signed weights file about twice an epoch; validators evaluate nothing.</p></div><div><h3>Incentive</h3><p>Each model has its own title: a winning edit is worse on no benchmark and clearly better on two, and its champion takes that model&#x27;s half of the weight. The owner&#x27;s file has burned nothing since 11-21.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-11-28, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-good">Open</span>Anyone with a permit can run the public script, which only copies the owner-signed weights.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">26.8%</span>Owner uid 0 takes 26.8% of emission (53.6% of dividends, no incentive); owner cut 26%.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">2 uids</span><span class="v2-sx muted">top 5 hold 100% of incentive.</span> Two uids have incentive: uids 127 and 150 (outside champions), 50% each.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>All 3 validators split 50/50 between uids 127 and 150, copying one signed file.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-good">Open</span>Subnet and competition repos are public (competition code MIT); the owner runs the scoring orchestrator.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Writes a method for an AI agent; the subnet rents the GPUs and bills the miner.</p><ul>
+<li>The coldkey pays, credited in USD at the block price. 19 of 26 waiting entries wait for funds.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Runs a public script that copies the owner-signed weights.</p><ul>
+<li>5 of 64 permit slots used; 3 set weights, 50% each on uids 127 and 150. uid 127 holds a permit but has set none.</li>
+</ul></section></div>
+<h2 id="sn-x0">Rules in force</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Item</th><th>Rule</th></tr></thead><tbody><tr><td>Models</td><td>Qwen3.5-0.8B and 2B (thinking mode), half the weight each since 11-27</td></tr><tr><td>Benchmarks</td><td>MATH-500, GSM8K-500, MMLU-Pro-500, instruct600, BBH, GPQA (since 11-25)</td></tr><tr><td>Win test</td><td>Worse on none beyond noise, clearly better on 2</td></tr><tr><td>Run</td><td>4 RTX 4090, up to 6 h at $2 per GPU-hour, agent up to $80</td></tr><tr><td>Entry</td><td>$20 review fee, kept; 24 hours to open the pull request</td></tr></tbody></table></div>
+<h2 id="sn-x1">Champions so far</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Since (UTC)</th><th>Model</th><th>Entry (uid)</th><th>MATH-500</th><th>GSM8K-500</th></tr></thead><tbody><tr><td>Base model</td><td>0.8B</td><td>-</td><td>8%</td><td>10%</td></tr><tr><td>11-18 20:38</td><td>0.8B</td><td>loop-removal (uid 0, owner)</td><td>50%</td><td>67%</td></tr><tr><td>11-19 14:12</td><td>0.8B</td><td>self-distill-gains (uid 250)</td><td>60%</td><td>73%</td></tr><tr><td>11-20 19:38</td><td>0.8B</td><td>answer-rl-hint-teacher (uid 248)</td><td>65%</td><td>75%</td></tr><tr><td>11-21 20:00</td><td>0.8B</td><td>reverse-shortcut (uid 56)</td><td>66%</td><td>79%</td></tr><tr><td>11-23 22:24</td><td>0.8B</td><td>procedure-workings (uid 71)</td><td>66%</td><td>79%</td></tr><tr><td>11-25 13:34</td><td>0.8B</td><td>procedure-recall-on-130-ungated (uid 157)</td><td>71%</td><td>80%</td></tr><tr><td>11-26 22:32</td><td>0.8B</td><td>goldpig4 (uid 127)</td><td>70%</td><td>80%</td></tr><tr><td>Base model</td><td>2B</td><td>-</td><td>69%</td><td>73%</td></tr><tr><td>11-27 19:12</td><td>2B</td><td>finish-after-the-loop-edit (uid 133)</td><td>84%</td><td>91%</td></tr><tr><td>11-28 04:36</td><td>2B</td><td>wrap-up-units-on-the-champion (uid 150)</td><td>90%</td><td>91%</td></tr></tbody></table></div>
+<h2 id="sn-x2">Who decides</h2>
+<p>Public files and chain, 2026-11-28.</p>
+<ul class="v2-list">
+<li>The owner&#x27;s orchestrator reviews, runs and scores entries and signs the weights file.</li>
+<li>Champions 2, 3 and 7 (uids 250, 248, 127) share one coldkey (29 uids, $1,845 deposited); uid 71 has 37 uids, uid 56 23, and the 2B champions (uids 133, 150) 3 and 12.</li>
+</ul>
+<h2 id="sn-x3">Who holds the stake</h2>
+<p>Chain, 2026-11-28: 105,383 alpha staked, 80.3% read.</p>
+<ul class="v2-list">
+<li>The owner&#x27;s ck:3a2c51 holds 34.5% of what was read, ck:50121d 19.0% (51 hotkeys, no permit), ck:096239 (uids 127, 248, 250) 6.1%.</li>
+</ul>
+<h2 id="sn-x4">What was here before</h2>
+<ul class="v2-list">
+<li>Netuid 99 held the Thirty Spokes project until its removal on 2026-11-06; ck:3a2c51 registered the slot minutes later.</li>
+</ul>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-11-28. Not financial advice.</span></div>
+<p class="v2-thesis">The competition keeps shipping and added a second model. But the owner signs the weights and price fell 41% in a week, with net outflow.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.01105 TAO per alpha</dd></div><div><dt>Pool</dt><dd>915 TAO, rank 111 of 130</dd></div><div><dt>Price, 30 days</dt><dd>+164%, 2026-11-07 to 2026-11-28 (21 days); -40.8% in 7 days</dd></div><div><dt>Net flow, 30 days</dt><dd>not read (young subnet); -128 TAO in 7 days</dd></div><div><dt>Miner pay</dt><dd>26.2 TAO per day gross, two outside uids</dd></div><div><dt>Code activity</dt><dd>last commit 2026-11-28; 197 commits in 30 days (subnet repo), 81 (competition)</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark up" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-11-07 to 2026-11-30: 0.004188 to 0.009879, +135.9%"><polyline points="5.0,51.0 15.0,51.0 25.0,51.0 35.0,51.0 45.0,7.4 55.0,5.0 65.0,8.5 75.0,8.2 85.0,8.4 95.0,6.5 105.0,11.4 115.0,12.2 125.0,23.6 135.0,22.7 145.0,22.7 155.0,23.5 165.0,22.3 175.0,25.8 185.0,29.6 195.0,30.6 205.0,36.4 215.0,37.9 225.0,38.8 235.0,40.1"/><circle cx="235.0" cy="40.1" r="3"/></svg><figcaption><strong>Price</strong> <span class="up">+135.9%</span> <span class="muted">0.004188 to 0.009879 TAO per alpha, 2026-11-07 to 2026-11-30</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-19</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-22</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-27</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-28</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Nine champions in ten days, a second model added; rules, code and scores are public.</li>
+<li>40 outside accounts deposited $16,388; the 2B champion scores 90% on MATH-500 (base 69%).</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>The owner signs the weights and runs the scoring.</li>
+<li>Price -40.8% in 7 days; net user flow -128 TAO over the week.</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> A weights file that burns again, champion coldkeys tied to the owner, an outside audit of scoring, or several days of net inflow with price recovering.</p>
+<p class="muted">Since the last pass: Unchanged, weaker: price -26% in a day on net outflow, offset by shipping.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 19 of 20</strong> among the subnets grouped as <em>training</em> (what they mainly sell). Pool and price as of 2026-11-28 to 2026-11-30, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>16</td><td><a href="/bittensor-docs/subnets/91.html">Cascade</a> <span class="muted">SN91</span></td><td>2,663 TAO</td><td>0.003047</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>17</td><td><a href="/bittensor-docs/subnets/100.html">Cortex</a> <span class="muted">SN100</span></td><td>1,986 TAO</td><td>0.002433</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>18</td><td><a href="/bittensor-docs/subnets/40.html">Ralph</a> <span class="muted">SN40</span></td><td>1,113 TAO</td><td>0.001454</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr class="me" aria-current="true"><td>19</td><td>Axonry <span class="muted">SN99, this page</span></td><td>908 TAO</td><td>0.009879</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>20</td><td><a href="/bittensor-docs/subnets/78.html">UMI</a> <span class="muted">SN78</span></td><td>87 TAO</td><td>0.004273</td><td><span class="v2-barrier b-medium">Medium</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-11-28</span> <span class="muted">(GitHub)</span> A second 2B champion (uid 150) took the title at 04:36 UTC: MATH-500 90%; the chain pays it half of incentive.</li>
+<li><span class="when">2026-11-27</span> <span class="muted">(GitHub)</span> Rules added a Qwen3.5-2B line beside 0.8B, half the weight each; first 2B champion (uid 133) at 19:12 UTC.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Install the tool (pip install axonry), read the competition repo&#x27;s rules and try an idea with its toolkit.</li>
+<li>Fund the coldkey&#x27;s account (19 entries wait for funds), commit the method&#x27;s digest on chain, open the pull request within 24 hours.</li>
+<li>To validate: run axonry-validator with a permitted hotkey.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Method, rules and results come from the team&#x27;s own repos and files, and the owner runs the scoring; no outside audit. Scores of decided entries were re-graded on 11-20.</li>
+<li>Chain figures are from 12:57 UTC on 11-28; the owner can change the weights file at any time.</li>
+<li>Who owns the subnet, and whether uid 1, uid 219, large holders or the entry coldkeys are linked, is not shown on chain; the contact address is on affine.io (SN120&#x27;s domain), no tie stated.</li>
+<li>Stake was read for 80.3% of 105,383 alpha. The chat archive timed out and was not read.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://axonry.ai/" rel="noopener noreferrer">Axonry site</a></li>
+<li><a href="https://axonry.ai/miner-dashboard/" rel="noopener noreferrer">Miner dashboard (queue, runs, balances)</a></li>
+<li><a href="https://github.com/AxOrganization/axonry" rel="noopener noreferrer">Subnet repo (miner and validator tools, orchestrator)</a></li>
+<li><a href="https://github.com/AxOrganization/WeightSpaceProgramming" rel="noopener noreferrer">Competition repo (toolkit, rules, playbook)</a></li>
+<li><a href="https://storage.axonry.ai/status.json" rel="noopener noreferrer">Public status feed (JSON)</a></li>
+<li><a href="https://storage.axonry.ai/weights.json" rel="noopener noreferrer">Signed weights file (JSON)</a></li>
+<li><a href="https://arbos.life" rel="noopener noreferrer">Arbos (agent product named as partner)</a></li>
+<li><a href="https://x.com/axonry_ai" rel="noopener noreferrer">Axonry on X</a></li>
+<li><a href="https://taostats.io/subnets/99" rel="noopener noreferrer">Taostats SN99</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 14 sources</summary>
+<ul>
+<li><strong>web</strong> Chain read at block 9605549 (2026-11-28 12:57Z UTC): SN99 (Axonry): registered 2026-11-06, tempo 360, 256 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/26/41/33 %, RecycleOrBurn = Burn; uids under the owner hotkey or owner coldkey hold 0 % of incentive and 26.79 % of last-epoch emission (a floor); 3 validators have weight rows, on average 0 % of weight goes to uid 0.</li>
+<li><strong>web</strong> Chain read at block 9605549 (2026-11-28 12:57Z UTC), compared with block 9594461 (2026-11-27 00:00Z UTC): SN99: no setting changed in 33 checked items; Burn differs (moves with demand); emission split unchanged; pool 955.26 -&gt; 914.76 TAO.</li>
+<li><strong>web</strong> Chain read at block 9605549 (2026-11-28 12:57Z): uid 0 dividends 53.58%, emission 26.79%, hotkey alpha 32,736.8; uid 1 emission 15.64%, hotkey alpha 34,867.5; uid 219 emission 7.57%; uid 127 (ck:096239, registered 2026-11-25 09:19Z) incentive 50%, emission 25%, permit, no weights set, hotkey alpha 2,569.7; uid 150 (ck:ba9ae8, registered 2026-11-27 18:54Z) incentive 50%, emission 25%, no permit, hotkey alpha 251.2; uid 133 (ck:02053b) incentive 0; uid 248 permit, hotkey alpha 1,926.6; uid 250 no permit, hotkey alpha 742.5; ValidatorPermit: uids 0, 1, 127, 219, 248; 3 weight rows, top target uid 127 at 50% (2 targets each); settings 1 of 33 changed since 2026-11-27 00:00Z (Burn 0.5 -&gt; 0.62 TAO)</li>
+<li><strong>web</strong> Price of SN99 (hosted price reads): Chain read at block 9605549 (2026-11-28 12:57Z): price SN99, 8 samples every 1d from block 9555149 (2026-11-21 12:53Z): price 0.018654 -&gt; 0.011052 TAO per alpha (-40.8%), pool TAO 592.9 -&gt; 914.8; over the 7 intervals where the pool change equals flow + protocol: net user flow -127.8 TAO (staked minus unstaked), protocol flow +449.7 TAO, gross volume 24738.4 TAO. Chain read at block 9605549 (2026-11-28 12:57Z): price SN99, 9 samples every 3h from block 9598349 (2026-11-27 12:57Z): price 0.014935 -&gt; 0.011052 TAO per alpha (-26.0%), pool TAO 999.6 -&gt; 914.8; over the 8 intervals where the pool change equals flow + protocol: net user flow -136.7 TAO (staked minus unstaked), protocol flow +51.8 TAO, gross volume 1809.6 TAO.</li>
+<li><strong>web</strong> Chain read at block 9605549 (2026-11-28 12:57Z): SN99 stake by coldkey: 131 coldkeys hold 84582.999 alpha on 129 hotkeys (80.262% of the chain&#x27;s staked total); top coldkey 34.465%, top 5 66.527%, top 10 76.723%; owner coldkey 34.465%; 64.996% of the stake sits on validator-permit hotkeys; 2 hotkeys&#x27; stake rows were not fully read (19.738% of the staked total unattributed), shares are of what was read.</li>
+<li><strong>web</strong> https://axonry.ai/, https://axonry.ai/miner-dashboard/, https://storage.axonry.ai/ (status.json updated 13:12Z, weights.json sequence 20 issued block 9603039 with burn 0 and uid 127 / uid 150 at 0.5 each, index.json with 11 rules versions and two lines, models/qwen35-0.8b-think/line.json updated 12:26Z, models/qwen35-2b-think/line.json updated 13:00Z) and the README of AxOrganization/axonry, read 2026-11-28 13:12Z: 212 entries (0.8B 189: 123 published, 36 rejected, 22 waiting, 7 failed, 1 queued; 2B 23: 15 published, 4 waiting, 2 failed, 1 rejected, 1 admitted), 9 champions (7 + 2); 19 entries wait for funds; 2B champion 0009601111-0009 (PR 181, decided 2026-11-28 04:36Z, MATH-500 90.35, GSM8K-500 90.8, base 68.55 / 73.45); first 2B champion 0009598520-0002 (PR 173, 2026-11-27 19:12Z, MATH-500 84.35, GSM8K-500 90.85); 0.8B champion 0009591920-0008 unchanged (MATH-500 70.05); 41 accounts, $16,627.51 deposited ($16,388.29 by 40 outside accounts); coldkey groups: uids 127/248/250 29 uids, $1,844.78; uid 71 37 uids, $1,457.53; uid 56 23 uids, $902.01; uid 133 3 uids, $304.85; uid 150 12 uids, $912.04</li>
+<li><strong>repo</strong> AxOrganization/axonry (checked 2026-11-28): 197 commits in 30 days, last 2026-11-28; commit 7cc7788 (2026-11-27 13:15Z, rules: the Qwen3.5-2B line beside 0.8B, half the weight each); AxOrganization/WeightSpaceProgramming: 81 commits in 30 days, last 2026-11-28 (champion commit 616a17d for PR 181 at 04:36Z; a release tagged for entry 0009605366-0002 at 12:21Z)</li>
+<li><strong>msg</strong> Chat #thirtyspokes-99: q.py 1524171251390742569 --after 2026-11-19 on 2026-11-21 = timeout (rc 124 twice, 60 s and 45 s); --after 2026-11-27 on 2026-11-28 = urlopen timed out</li>
+<li><strong>repo</strong> ThirtySpokes99/thirtyspokes@439a718 (2026-09-15): README.md, docs/MINER.md, VALIDATOR.md, WHITEPAPER.md, .env.example, src/thirtyspokes/v3/ duel.py, config.py, emissions.py, validator.py; git ls-remote 2026-11-26: HEAD still 439a718</li>
+<li><strong>web</strong> https://www.thirtyspokes.ai/ and its docs pages mining, koth, bittensor, economics, anti-cheat and dashboard, read 2026-10-26, 2026-10-30, 2026-11-01, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-08, 2026-11-10, 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-19, 2026-11-21, 2026-11-22 and 2026-11-26 (text unchanged, page checksums identical)</li>
+<li><strong>web</strong> Team public results store store.thirtyspokes.ai/v3/latest.json still {&quot;window&quot;: 84} (last modified 2026-10-01 20:20:27 GMT, read 2026-11-26): former occupant only</li>
+<li><strong>web</strong> Chain read at block 9447193 (2026-11-06 13:00Z): stored SubnetMovingPrice of all 128 subnets: SN99 0.000921, lowest of the 118 aged 60 days or more (next SN26 0.001471); SN35 0.000602 was 55.6 days old; NetworkImmunityPeriod 432000 blocks = 60 days</li>
+<li><strong>web</strong> Chain events of netuid 99, blocks 9447194..9447220 (read 2026-11-07): NetworkRemoved at 9447194 (13:00Z) with one register_network call and NetworkRegistrationQueued in that block; SubnetIdentityRemoved 9447219; NetworkDissolveCleanupCompleted and NetworkAdded at 9447220 (13:05Z)</li>
+<li><strong>web</strong> Chain read at block 9447202 (2026-11-06 13:02Z UTC) vs block 9436092: SN99 NOT registered (refresh); registration bisect: last registered block 9447193, first gone 9447194</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/98.html"><small>← Previous</small>SN98 NeverPlayAlone</a><a rel="next" href="/bittensor-docs/subnets/100.html"><small>Next →</small>SN100 Cortex</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-11-28. Site built 2026-12-12. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>

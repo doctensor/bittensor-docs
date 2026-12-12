@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numinous (SN6) | Bittensor Subnet Docs</title>
+<meta name="description" content="Graph forecasting: miners send daily sealed forecasts of when deals and ties will first appear in the news.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h18">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>6</span><div>
+<h1>Numinous <span class="muted">SN6</span></h1>
+<p class="tagline">Graph forecasting: miners send daily sealed forecasts of when deals and ties will first appear in the news.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>17<small>/day</small></b><span>last 7 d</span></li><li class="pl4"><b>6.0<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>8.6<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>6,820</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>2</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-26</b><span>last commit</span></li><li class="pw"><b>none</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>graph forecasting</dd>
+<dt>Status</dt><dd>The graph competition has run since 2026-10-22. Incentive was burned until 2026-10-27; on 2026-11-29 it is spread over 164 miners. Release 4.2.0 (2026-11-25) changed forecasts and scoring.</dd>
+<dt>Confidence</dt><dd>high</dd>
+<dt>Researched</dt><dd>2026-11-30</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Scoring since release 4.2.0</a></li><li><a href="#sn-x1">Rounds and judging</a></li><li><a href="#sn-x2">Who earns</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>since release 4.2.0 each statement carries 31 numbers: the chance it first appears on each of 30 days, or not at all.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>164 of 256 uids earn incentive (top one 9.6%); the seven top-ranked miners hold validator permits but never set weights.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>validators score each statement against the team&#x27;s own &#x27;house&#x27; numbers; a statement that never appears can lose points, never earn.</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>mining needs Python and a hotkey (0.2 TAO burn); validating needs the team&#x27;s approval.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>about 7% of 67,094 judged statements are correct; 47% of the rest had no new event in the 30-day window.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-low">Low barrier</span></h3><p>Send sealed daily forecasts of company relationships the news will report.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>None (Python 3.11+ on any computer)</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None required</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>0.2 TAO registration burn (2026-11-30); no stake</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Install numi, register a hotkey, send forecasts daily</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Verify forecasts, compute credits daily and set weights; the team&#x27;s backend judges.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-bad">Permissioned</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>2 CPU, 4 GB RAM, 20 GB SSD, Docker</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Team validator list (free); no paid service</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>0.2 TAO burn; docs ask 10,000 TAO; chain permit threshold 1,000 TAO</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Docker Compose; ask the team to list your hotkey first</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-fair">Fairly valued</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-30. Not financial advice.</span></div><p>Weaker: price -13.9% and 511 TAO net outflow in 30 days; half as many miners per round as on 11-22. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Numinous is a graph forecasting subnet. Each day the team publishes about 58 questions on companies, states and armed groups in a knowledge graph built from the news. Miners send statements about relationships the news will report, such as one company acquiring another, with the chance it first appears on each of the next 30 days; the team&#x27;s judge decides when a later news event shows it happened.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Miners use the numi tool: read the open round, check what the graph already holds, and send one sealed forecast (a bundle of statements) per question before midnight UTC; sending again replaces it. Repeating what the graph held counts as wrong.</p></div><div><h3>Validators</h3><p>Validators run no miner code: they pull closed rounds, forecasts and the team&#x27;s verdicts, check hashes and signatures, compute credits daily at 15:00 UTC and set weights from 16:00.</p></div><div><h3>Incentive</h3><p>A statement&#x27;s points are the miner&#x27;s score minus the house&#x27;s (matching it earns 0); one that has not appeared can only lose, and points on one news event are split among the miners paid for it. A bundle earns its points over the square root of its statements for 60 days after its round&#x27;s deadline; credits never go below 0. Older forecasts keep the old rule for 30 days after judging. The top 25 share 98% of weight by credits squared, the rest 2% by rank.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-11-30, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-caution">Whitelisted</span>The team&#x27;s backend serves data only to listed validator hotkeys; 23 permit holders on chain.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">0%</span>Owner uids hold 0% of last-epoch emission; owner cut 18%; RecycleOrBurn is Burn.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">164 uids</span><span class="v2-sx muted">top 5 hold 38.8% of incentive.</span> 164 uids earn incentive; the top five hold 38.8%.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>All 10 validators put uid 237 on top and send the same 164 targets.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-good">Open</span>Miner tool and validator are public (MIT); the judge, house numbers and graph are not.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-low">Low barrier</span></h3><p>Send sealed daily forecasts of company relationships the news will report.</p><ul>
+<li>Top-25 seats were registered 2026-08-01 to 2026-11-02.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Verify forecasts, compute credits daily and set weights; the team&#x27;s backend judges.</p><ul>
+<li>Chain, 2026-11-30: 10 of 23 permit holders set weights; the other 13 never have: the owner uid, the seven top-ranked miners and five others.</li>
+</ul></section></div>
+<h2 id="sn-x0">Scoring since release 4.2.0</h2>
+<ul class="v2-list">
+<li>Every statement is scored against the team&#x27;s 31 &#x27;house&#x27; numbers: matching the house earns 0, and saying when counts, not only whether. House numbers are public only once a statement is judged.</li>
+<li>On the 11-29 board 164 uids earn (173 on 11-27): 11 fell to zero credits as more of their statements were judged wrong; 2 joined.</li>
+</ul>
+<h2 id="sn-x1">Rounds and judging</h2>
+<ul class="v2-list">
+<li>Judged so far (2026-11-30): 4,986 correct, 62,108 not, 2,088 void; 47% of the not-correct verdicts are &#x27;no new event reported&#x27;. Nine rounds (10-22 to 10-30) have closed.</li>
+<li>Forecasts per round fell from 3,289 (165 miners, 11-22) to 664 (86 miners, 11-29). Of 46 judged statements in rounds since 11-27 (new format), none is correct yet.</li>
+</ul>
+<h2 id="sn-x2">Who earns</h2>
+<ul class="v2-list">
+<li>Ranks 25 and 26 differ by 0.14 credits, yet rank 25 gets 2.2% of weight and rank 26 gets 0.014%; ranks 26 and below hold 0.66% together.</li>
+<li>The 25 top seats sit on 17 coldkeys, none linked to the owner: one holds seven (19.8% of weight; five on 11-27), two hold two. 5 of 8 identical-result groups (15 of 22 uids) sit on one coldkey.</li>
+</ul>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-bearish">Bearish</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-fair">Fairly valued</span></span><span class="v2-conf muted">medium confidence, as of 2026-11-30. Not financial advice.</span></div>
+<p class="v2-thesis">Mid-sized pool (rank 59); net flow -627 TAO in 7 days, 565 of it on two days.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.001894 TAO per alpha</dd></div><div><dt>Pool</dt><dd>6,779 TAO, rank 59</dd></div><div><dt>Price, 30 days</dt><dd>-13.9%, 2026-10-31 to 2026-11-30</dd></div><div><dt>Net flow, 30 days</dt><dd>-511 TAO, 2026-10-31 to 2026-11-30</dd></div><div><dt>Miner pay</dt><dd>0.034 TAO per day on average (5.58 TAO per day over 164 uids)</dd></div><div><dt>Miner pay outside top 5</dt><dd>0.021 TAO per day on average (3.41 TAO per day over 159 uids outside the top 5)</dd></div><div><dt>Code activity</dt><dd>last commit 2026-11-26; 4 commits in 30 days; no releases</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-11-30: 0.002273 to 0.001894, -16.7%"><polyline points="5.0,9.0 12.3,9.5 16.0,7.8 23.3,6.3 26.9,7.3 34.2,7.1 37.9,6.3 41.5,5.5 45.2,5.0 48.8,5.2 52.5,5.3 59.8,8.7 67.1,10.1 70.7,19.7 74.4,20.0 78.0,14.2 85.3,14.5 89.0,17.4 92.6,20.3 96.3,19.4 99.9,11.8 103.6,9.8 110.9,11.9 114.5,18.4 118.2,18.1 121.8,17.2 125.5,15.7 129.1,14.7 132.8,15.4 136.4,13.3 140.1,13.5 143.7,15.4 147.4,18.9 151.0,20.5 154.7,21.6 158.3,22.8 162.0,23.9 165.6,26.9 169.3,24.1 172.9,24.9 176.6,25.4 180.2,24.5 183.9,24.4 187.5,21.0 191.2,18.2 194.8,9.4 198.5,8.3 202.1,6.5 205.8,8.7 209.4,8.4 213.1,26.4 216.7,34.5 220.4,38.7 224.0,35.9 227.7,51.0 231.3,46.8 235.0,49.3"/><circle cx="235.0" cy="49.3" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-16.7%</span> <span class="muted">0.002273 to 0.001894 TAO per alpha, 2026-09-28 to 2026-11-30</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-511 TAO</span> <span class="muted">2026-10-31 to 2026-11-30</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-22</span> <span class="st s-neutral">Neutral</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-23</span> <span class="st s-neutral">Neutral</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-28</span> <span class="st s-bearish">Bearish</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-30</span> <span class="st s-bearish">Bearish</span> <span class="st v-fair">Fairly valued</span> <span class="muted">medium confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>164 uids earn; all 10 validators now send the same ranking</li>
+<li>Rounds still pay: 36 of 39 have correct statements</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Net outflow on 5 of the last 7 days; price -13.9% in 30 days</li>
+<li>Miners per round fell from 165 (11-22) to 86 (11-29); none of the 46 judged statements since 11-27 is correct yet</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Bullish: inflows on several days running, more miners per round. Bearish: outflow continuing, fewer earners.</p>
+<p class="muted">Since the last pass: Bearish since 11-28 (neutral on 11-23); outflow and miner counts have not turned.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 7 of 13</strong> among the subnets grouped as <em>trading</em> (what they mainly sell). Pool and price as of 2026-11-29 to 2026-12-07, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>5</td><td><a href="/bittensor-docs/subnets/77.html">Liquidity</a> <span class="muted">SN77</span></td><td>10,864 TAO</td><td>0.004195</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>6</td><td><a href="/bittensor-docs/subnets/30.html">Endure</a> <span class="muted">SN30</span></td><td>8,038 TAO</td><td>0.003037</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr class="me" aria-current="true"><td>7</td><td>Numinous <span class="muted">SN6, this page</span></td><td>6,779 TAO</td><td>0.001894</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>8</td><td><a href="/bittensor-docs/subnets/21.html">AdTAO</a> <span class="muted">SN21</span></td><td>6,759 TAO</td><td>0.00266</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>9</td><td><a href="/bittensor-docs/subnets/79.html">MVTRX</a> <span class="muted">SN79</span></td><td>6,684 TAO</td><td>0.002785</td><td><span class="v2-barrier b-low">Low</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-11-29</span> <span class="muted">(team data)</span> Board of 11-29: 164 earners (173 on 11-27); one coldkey holds 7 of the top 25 seats; all 10 validators send this ranking.</li>
+<li><span class="when">2026-11-26</span> <span class="muted">(repo)</span> Release 4.2.0 (dated 11-25) merged: 31 numbers per statement, scored against the house; a 30-day horizon for every question.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Read the miner setup guide in the repo and install the numi tool (Python 3.11 or newer): pip install -e . (version 4.2.0).</li>
+<li>Register a hotkey on subnet 6 (0.2 TAO burn on 2026-11-30). Testnet is netuid 155 (--env test).</li>
+<li>Set your wallet and hotkey in environment variables, then run numi round for the open round and deadline.</li>
+<li>Check what the graph holds (numi entities, numi graph), write the forecast JSON (31 numbers per statement), run numi validate, send it with numi submit --question &lt;id&gt;, follow with numi forecasts.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Rewards rest on the team&#x27;s judge, baselines and house numbers (not published); 15 verdicts were hand-fixed.</li>
+<li>Release 4.2.0 is days old: its first rounds (from 11-27) are barely judged.</li>
+<li>Questions on states and armed groups began 2026-11-11; Egypt has no correct statement in the 11-11, 11-12 and 11-13 rounds.</li>
+<li>Chat after 2026-10-31 is unread (archive down on 2026-11-30); chat about agents is outdated.</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://github.com/numinouslabs/numinous" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://github.com/numinouslabs/numinous/blob/main/docs/miner-setup.md" rel="noopener noreferrer">Miner setup guide</a></li>
+<li><a href="https://github.com/numinouslabs/numinous/blob/main/docs/scoring-system.md" rel="noopener noreferrer">Scoring system</a></li>
+<li><a href="https://github.com/numinouslabs/numinous/blob/main/CHANGELOG.md" rel="noopener noreferrer">Release notes (4.2.0)</a></li>
+<li><a href="https://github.com/numinouslabs/numinous/blob/main/docs/validator-setup.md" rel="noopener noreferrer">Validator setup guide</a></li>
+<li><a href="https://leaderboard.numinouslabs.io/" rel="noopener noreferrer">Leaderboard (weights, calls, rounds, graph)</a></li>
+<li><a href="https://api.numinouslabs.io/api/v3/dkg/board" rel="noopener noreferrer">Public results: current board</a></li>
+<li><a href="https://eversight.numinouslabs.io/" rel="noopener noreferrer">Eversight (team&#x27;s prediction-market analysis product)</a></li>
+<li><a href="https://numinouslabs.io/" rel="noopener noreferrer">Website</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 10 sources</summary>
+<ul>
+<li><strong>repo</strong> numinouslabs/numinous at 66220f0 (2026-11-26, release 4.2.0 dated 2026-11-25; no commit since: the GitHub commits, pulls and releases API and git ls-remote on 2026-11-30; no GitHub release, no open PR): README, CHANGELOG 4.2.0, docs (miner, scoring, validator), distribution_scoring.py, version.py, LICENSE (MIT), read 2026-10-30 to 2026-11-30</li>
+<li><strong>msg</strong> #numinous 2026-09-24 to 2026-10-31 (archive request failed on 2026-11-30)</li>
+<li><strong>web</strong> Team results data api.numinouslabs.io/api/v3/dkg (/rounds, both pages, and /rounds/{id} for all 40 rounds, /board scored 2026-11-29 15:00Z, spec 4020, posted 15:19Z; read 2026-11-30 00:58 UTC; compared with the board of 2026-11-27); the board&#x27;s weights recomputed with docs/scoring-system.md for all 164 miners (exact match, largest difference 0e+00); leaderboard.numinouslabs.io page header</li>
+<li><strong>web</strong> Chain read at block 9616271 (2026-11-30 00:42Z UTC): SN6 (Numinous): registered 2024-06-20, tempo 360, 256 of 256 uids, commit-reveal on; emission weights burn/recycle/owner/validator/miner = 0/0/18/41/41 % (stored, same values as the chain default), RecycleOrBurn = Burn; uids under the owner hotkey or owner coldkey hold 0 % of incentive and 0 % of last-epoch emission (a floor); 10 validators have weight rows, on average 0 % of weight goes to uid 0.</li>
+<li><strong>web</strong> Chain read at block 9616271 (2026-11-30 00:42Z UTC), compared with block 9601661 (2026-11-28 00:00Z UTC): SN6: no setting changed in 33 checked items; emission split unchanged; pool 6746.92 -&gt; 6778.71 TAO.</li>
+<li><strong>web</strong> Chain read of weights at block 9616271 (2026-11-30 00:42Z UTC): all 10 validators with weight rows give their top weight to uid 237 and send 164 targets</li>
+<li><strong>web</strong> Chain read at block 9616271 (2026-11-30 00:42Z): price SN6, 3 samples every 15d from block 9400271 (2026-10-31 00:34Z): price 0.002199 -&gt; 0.001894 TAO per alpha (-13.9%), pool TAO 7293.3 -&gt; 6778.7; over the 2 intervals where the pool change equals flow + protocol: net user flow -511.2 TAO (staked minus unstaked), protocol flow -3.4 TAO, gross volume 9628.8 TAO.; pool rank 59 among the 128 emission-enabled subnets of the shared snapshot at block 9616271</li>
+<li><strong>web</strong> Chain read at block 9616271 (2026-11-30 00:42Z): price SN6, 8 samples every 1d from block 9565871 (2026-11-23 00:42Z): price 0.002262 -&gt; 0.001894 TAO per alpha (-16.3%), pool TAO 7402.8 -&gt; 6778.7; over the 7 intervals where the pool change equals flow + protocol: net user flow -627.0 TAO (staked minus unstaked), protocol flow +2.9 TAO, gross volume 3901.6 TAO.</li>
+<li><strong>web</strong> Chain reads of uid 6 U: 9 uids at block 9616346 (2026-11-30 about 00:57 UTC) and 64 uids at blocks 9604574 and 9604650 (2026-11-28 09:42 and about 09:57 UTC); registration blocks of uids 0-49 at block 9616271: coldkey tags (the 25 top board uids sit on 17 coldkeys, none linked to the owner), other uids on the same coldkey, registration dates (2026-08-01 to 2026-11-02), and whether the silent permit holders ever set weights (none)</li>
+<li><strong>web</strong> Chain read of validator permits (hosted storage ValidatorPermit, read 2026-11-30 00:59 UTC): 23 permit rows, 13 without any weight row among the 10 setters</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/5.html"><small>← Previous</small>SN5 Hone</a><a rel="next" href="/bittensor-docs/subnets/7.html"><small>Next →</small>SN7 Tensorader</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-11-30. Site built 2026-12-12. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>
