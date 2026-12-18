@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrajRL (SN11) | Bittensor Subnet Docs</title>
+<meta name="description" content="Miners are paid for verified confidential (Intel TDX) sandbox capacity; the agent competition has ended.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h5">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>11</span><div>
+<h1>TrajRL <span class="muted">SN11</span></h1>
+<p class="tagline">Miners are paid for verified confidential (Intel TDX) sandbox capacity; the agent competition has ended.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>15<small>/day</small></b><span>last 7 d</span></li><li class="pl5"><b>8.3<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>23<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>11,217</b><span>chat msgs in all</span></li></ul>
+
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>confidential compute (Intel TDX sandbox capacity)</dd>
+<dt>Status</dt><dd>Since 2026-11-30 payouts follow verified sandbox capacity; miner emission is no longer burned.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-12-16</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">Where emission goes</a></li><li><a href="#sn-x1">What changed</a></li><li><a href="#sn-x2">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>miners bring Intel TDX servers, which are cut into sandbox VMs and paid per verified vCPU-hour.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>miner pay is back and nothing is burned; 19 miner uids earn emission (2026-12-16).</span></li><li class="tg"><span class="v2-tag t-code" title="Seen in the public repository">Code</span><span>the team&#x27;s site computes and signs each payout; validators re-check the maths, not the service records.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>a unit-hour last paid $0.033 in emission; users pay $0.003 per vCPU-hour. No rental figures found.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>joining takes TDX bare metal (4th-gen Xeon or later), a registered hotkey and no collateral.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Supplies a whole TDX server and is paid per verified vCPU-hour.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>Intel TDX bare metal (4th-gen Xeon or later); at least 3 vCPU, 10 GB, plus 16 GB disk per slot</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None beyond the server and its connection</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Burn 0.02 TAO (2026-12-16); no collateral at launch</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Linux 6.17+ with KVM TDX, Intel quote service, one onboarding script</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Re-computes the signed payout statement and sets weights.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>A host for Docker or Python; no GPU (size not stated)</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Burn 0.02 TAO (2026-12-16); permit threshold 1,000 TAO stake weight</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Docker Compose or pip; pin the two published hotkeys</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div><div class="v2-role"><h3>Staker <span class="v2-barrier b-none">No barrier</span></h3><p>Stakes alpha on a validator to share its dividends; no hardware or code.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>None</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>Any amount above the chain&#x27;s dust minimum</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>A single staking command</dd></div></dl><a class="v2-more" href="#sn-role-2">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-12-16. Not financial advice.</span></div><p>Miner pay resumed for rented-out capacity; price +26% in 30 days, but paid demand is not shown. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>TrajRL rents out sealed virtual machines. Miners supply whole Intel TDX servers, which the platform cuts into sandboxes. Each tempo (about 72 minutes) the miner emission is split by verified vCPU-hours. The earlier contest for agent routing policies is over.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>A miner registers a hotkey and runs the onboarding script on a whole TDX machine. The platform takes the machine over, cuts it into slots of 1, 2 or 4 vCPU (2 GB per vCPU) and places user sandboxes in them.</p></div><div><h3>Validators</h3><p>The team&#x27;s site publishes a signed statement each tempo. A validator checks the signature, recomputes every number from the line items, checks fixed rails and then sets weights. If a check fails it keeps its last weights, or gives all weight to the owner.</p></div><div><h3>Incentive</h3><p>Rule pool-v1: the miner emission is split evenly per verified unit-hour (1 unit = 1 vCPU). Ready slots earn whether or not a user rents them. A fault during use costs twice the lost value, doubling for repeats within 24 hours, up to 8 times.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-12-16, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-good">Open</span>Any permit holder can verify the signed statement and set weights; the team&#x27;s site computes it.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">21.3%</span>21.3% of epoch emission goes to the owner&#x27;s UID 74 as dividends; the 18% owner cut is separate.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">19 uids</span><span class="v2-sx muted">top 5 hold 52.3% of incentive.</span> 19 uids have miner incentive; the top five take 52%.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-info">Converged</span>6 of 6 weight rows share targets and top pick: each is derived from the same statement.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-caution">Partial</span>Validator and statement spec are public (no licence file); the settlement service is not.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Supplies a whole TDX server and is paid per verified vCPU-hour.</p><ul>
+<li>At most 31 slots per machine; more units on the subnet mean a smaller share each.</li>
+<li>New units are on probation for 7 days; penalty debt follows the coldkey.</li>
+<li>The host agent runs as root and updates itself unless you pass --no-auto-update.</li>
+<li>Confidential-computing GPU machines can be onboarded but earn nothing yet.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Re-computes the signed payout statement and sets weights.</p><ul>
+<li>7 permit holders; the site showed 3 reporting and 4 silent on 2026-12-16.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-2"><h3>Staker <span class="v2-barrier b-none">No barrier</span></h3><p>Stakes alpha on a validator to share its dividends; no hardware or code.</p><p class="muted">No further detail found in the sources.</p></section></div>
+<h2 id="sn-x0">Where emission goes</h2>
+<p>5,888 alpha a day after the 18% owner cut (2026-12-16).</p>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Recipient</th><th>Share</th><th>Alpha a day</th></tr></thead><tbody><tr><td>Miners, by verified unit-hours</td><td>about 50%</td><td>about 2,940</td></tr><tr><td>Owner&#x27;s validator (UID 74)</td><td>about 21%</td><td>about 1,260</td></tr><tr><td>Other validators</td><td>about 29%</td><td>about 1,690</td></tr></tbody></table></div>
+<h2 id="sn-x1">What changed</h2>
+<ul class="v2-list">
+<li>2026-11-08: the old contest stopped paying; all miner emission was burned.</li>
+<li>2026-11-30: the code moved to hanlinai/trajrl and validator 1.0 began following signed statements.</li>
+<li>Now: trajrl.com sells prepaid sandboxes instead of showing a leaderboard.</li>
+<li>Planned: GPU machines take 80% of miner emission, paid only for rented hours (not live).</li>
+</ul>
+<h2 id="sn-x2">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>GPU pay</td><td>Design: an 80% GPU slice is decided</td><td>Code: live statements use pool-v1; GPUs earn 0</td><td>2026-12-16</td></tr><tr><td>Project home</td><td>Chain identity links the old repo</td><td>Code: that repo says the project moved</td><td>2026-12-16</td></tr><tr><td>Validation</td><td>Site: validators re-derive every number</td><td>Code: service records are not checked by validators</td><td>2026-12-16</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-12-16. Not financial advice.</span></div>
+<p class="v2-thesis">Emission now buys a concrete, attested resource and reaches outside miners. But no rental figures were found, and the 30-day inflow of 2,009 TAO partly reversed: 1,463 TAO left in the last six days.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.008584 TAO per alpha</dd></div><div><dt>Pool</dt><dd>21,788 TAO, rank 19</dd></div><div><dt>Price, 30 days</dt><dd>+26%, 2026-11-16 to 2026-12-16</dd></div><div><dt>Net flow, 30 days</dt><dd>+2,009 TAO, 2026-11-16 to 2026-12-16</dd></div><div><dt>Miner pay</dt><dd>1.33 TAO per day on average (25.3 TAO per day over 19 uids)</dd></div><div><dt>Miner pay outside top 5</dt><dd>0.861 TAO per day on average (12.1 TAO per day over 14 uids outside the top 5)</dd></div><div><dt>Code activity</dt><dd>last commit 2026-12-10; 16 commits in 30 days; no tagged release</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark up" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-27 to 2026-12-16: 0.007832 to 0.008584, +9.6%"><polyline points="5.0,29.6 7.9,31.5 13.6,31.0 16.5,32.2 19.4,31.9 22.2,32.4 28.0,32.7 30.9,31.9 33.8,32.8 36.6,32.6 39.5,32.6 45.2,32.6 48.1,32.7 51.0,32.8 53.9,40.3 56.8,42.1 59.6,44.2 65.4,44.8 68.2,45.1 71.1,43.5 74.0,45.1 76.9,45.0 79.8,46.8 82.6,38.1 85.5,40.0 88.4,38.8 91.2,38.1 94.1,35.6 97.0,35.2 99.9,37.5 102.8,46.7 105.6,44.8 108.5,48.9 111.4,49.4 114.2,51.0 117.1,45.8 120.0,44.1 122.9,45.2 125.8,44.1 128.6,42.4 131.5,42.6 134.4,42.2 137.2,40.1 140.1,40.0 143.0,41.7 145.9,42.8 148.8,43.0 151.6,43.0 154.5,43.6 157.4,43.6 160.2,43.9 163.1,44.1 166.0,44.1 168.9,43.8 171.8,43.0 177.5,46.9 180.4,47.0 183.2,47.1 186.1,46.5 189.0,36.3 191.9,34.5 194.8,33.3 197.6,32.9 200.5,34.9 203.4,6.7 206.2,9.7 209.1,9.4 212.0,10.7 214.9,11.6 217.8,5.0 220.6,5.4 223.5,14.1 226.4,18.6 229.2,19.8 232.1,18.8 235.0,19.6"/><circle cx="235.0" cy="19.6" r="3"/></svg><figcaption><strong>Price</strong> <span class="up">+9.6%</span> <span class="muted">0.007832 to 0.008584 TAO per alpha, 2026-09-27 to 2026-12-16</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="up">+2,009 TAO</span> <span class="muted">2026-11-16 to 2026-12-16</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-22</span> <span class="st s-bearish">Bearish</span> <span class="st v-overvalued">Overvalued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-24</span> <span class="st s-bearish">Bearish</span> <span class="st v-overvalued">Overvalued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-11-28</span> <span class="st s-bearish">Bearish</span> <span class="st v-overvalued">Overvalued</span> <span class="muted">medium confidence</span></li><li><span class="muted">2026-12-16</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>The site lists about 1,850 admitted units of attested compute.</li>
+<li>Net inflow of 2,009 TAO over 30 days.</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Emission per unit-hour is about 11 times the user price.</li>
+<li>The team&#x27;s platform holds the service records and signs every payout.</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Bullish: published paid rentals near the emission value. Bearish: outflow continuing, or supply growing with no rentals.</p>
+<p class="muted">Since the last pass: Was bearish on 2026-11-28 (all miner pay burned); the burn has ended.</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 4 of 14</strong> among the subnets grouped as <em>compute</em> (what they mainly sell). Pool and price as of 2026-11-30 to 2026-12-16, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr><td>2</td><td><a href="/bittensor-docs/subnets/4.html">Targon</a> <span class="muted">SN4</span></td><td>136,403 TAO</td><td>0.05183</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>3</td><td><a href="/bittensor-docs/subnets/75.html">Hippius</a> <span class="muted">SN75</span></td><td>34,653 TAO</td><td>0.01741</td><td><span class="v2-barrier b-high">High</span></td></tr><tr class="me" aria-current="true"><td>4</td><td>TrajRL <span class="muted">SN11, this page</span></td><td>21,788 TAO</td><td>0.008584</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>5</td><td><a href="/bittensor-docs/subnets/48.html">Quantum Compute</a> <span class="muted">SN48</span></td><td>15,495 TAO</td><td>0.008285</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>6</td><td><a href="/bittensor-docs/subnets/12.html">ComputeHorde</a> <span class="muted">SN12</span></td><td>12,948 TAO</td><td>0.005</td><td><span class="v2-barrier b-high">High</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-12-10</span> <span class="muted">(GitHub)</span> Team updates the incentive design: GPU machines and price bidding (pool-v2), not live.</li>
+<li><span class="when">2026-12-05</span> <span class="muted">(chain)</span> Pool gains 2,677 TAO in a day (price +28%); cause not identified.</li>
+<li><span class="when">2026-11-30</span> <span class="muted">(GitHub)</span> Repo moves to hanlinai/trajrl; pay follows verified sandbox capacity (pool-v1).</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Check the server: TDX enabled in the BIOS, 4th-gen Xeon or later, Linux 6.17+.</li>
+<li>Register a hotkey on netuid 11 under the coldkey that will own the capacity.</li>
+<li>Read the onboarding guide, download trajrl_provider.py and run its preflight.</li>
+<li>Run join with the hotkey and public address; keep the coldkey off the machine.</li>
+<li>Watch units and penalties in the provider portal.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Outages, verified time and prices come from the team&#x27;s platform; validators cannot check them.</li>
+<li>The new repo has no licence file, and the settlement service repo is not public.</li>
+<li>No count of rented sandboxes or user revenue was found.</li>
+<li>The GPU design is a draft and may change.</li>
+<li>Team chat after 2026-11-01 is unread (archive down).</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://github.com/hanlinai/trajrl" rel="noopener noreferrer">GitHub (current repo)</a></li>
+<li><a href="https://provider.trajrl.com" rel="noopener noreferrer">Provider site</a></li>
+<li><a href="https://provider.trajrl.com/become-a-provider" rel="noopener noreferrer">Become a provider</a></li>
+<li><a href="https://provider.trajrl.com/onboard.md" rel="noopener noreferrer">Onboarding guide</a></li>
+<li><a href="https://provider.trajrl.com/rules" rel="noopener noreferrer">Payout rules</a></li>
+<li><a href="https://provider.trajrl.com/tempos" rel="noopener noreferrer">Signed statements</a></li>
+<li><a href="https://github.com/hanlinai/trajrl/blob/main/docs/validator.md" rel="noopener noreferrer">Validator guide</a></li>
+<li><a href="https://github.com/hanlinai/trajrl/blob/main/docs/incentive-mechanism.md" rel="noopener noreferrer">Incentive design</a></li>
+<li><a href="https://trajrl.com/" rel="noopener noreferrer">Sandbox product</a></li>
+<li><a href="https://trajrl.com/docs/quickstart" rel="noopener noreferrer">Sandbox quickstart</a></li>
+<li><a href="https://github.com/trajectoryRL/trajectoryRL" rel="noopener noreferrer">Old repo (move notice)</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 6 sources</summary>
+<ul>
+<li><strong>repo</strong> hanlinai/trajrl (checked 2026-12-16, head 84d9eca; no licence file, no tags): README.md, docs/incentive-mechanism.md (2026-12-09), docs/v1-implementation.md, docs/validator.md</li>
+<li><strong>repo</strong> trajectoryRL/trajectoryRL (checked 2026-12-16, head ce7313c): README move notice; pull requests 348 to 350 (validator 1.0, 2026-11-30)</li>
+<li><strong>web</strong> provider.trajrl.com fetched 2026-12-16 07:1xZ: statement tempo 26961 (rule pool-v1, digest 588a65d6ee7a; emission value $191.07, $0.033076 per unit-hour), API params and validators, home (1,851 admitted resources, 107,520.7 verified unit-hours in 24 h), become-a-provider, rules, orders, onboard.md ($0.003 per vCPU-hour user price)</li>
+<li><strong>web</strong> trajrl.com home and /docs/quickstart fetched 2026-12-16 (CPU sandbox product); the old /api endpoints and /rules answer 404</li>
+<li><strong>web</strong> Chain read at block 9733347 (2026-12-16 07:01Z): SN11: emission split burn/recycle/owner/validator/miner 0/0/18/41/41, miner side withheld 0 %; 19 uids with incentive (top 1 14.5 %, top 5 52.3 %); 7 permit holders, 6 with weight rows; owner UID 74 takes 42.66 % of dividends (21.33 % of epoch emission); registration burn 0.02 TAO; pool 21,787.8 TAO, rank 19 of 139 subnets by pool; no setting changed in 33 checked items since 2026-11-28.</li>
+<li><strong>web</strong> Chain read at block 9733347 (2026-12-16 07:01Z): price SN11, 30 days from block 9517347: 0.006841 -&gt; 0.008584 TAO per alpha, net user flow +2009.2 TAO. Daily grid from 2026-11-28: +2677.3 TAO on the day to 2026-12-05 06:59Z (price +28.5 %); -1463.4 TAO over the six days to 2026-12-16 07:01Z.</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/10.html"><small>← Previous</small>SN10 Pareton</a><a rel="next" href="/bittensor-docs/subnets/12.html"><small>Next →</small>SN12 ComputeHorde</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-12-16. Site built 2026-12-18. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>
