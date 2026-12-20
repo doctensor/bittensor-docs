@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affine (SN120) | Bittensor Subnet Docs</title>
+<meta name="description" content="Two jobs: upload training files that improve a shared math model, or find problems that model solves only sometimes.">
+<link rel="preload" href="/bittensor-docs/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bittensor-docs/style.css">
+</head>
+<body>
+<main class="sn-page">
+<article class="subnet h0">
+<nav class="top"><a href="/bittensor-docs/">All subnets</a></nav>
+<header class="sn-head"><span class="sn-num" aria-hidden="true"><small>SN</small>120</span><div>
+<h1>Affine <span class="muted">SN120</span></h1>
+<p class="tagline">Two jobs: upload training files that improve a shared math model, or find problems that model solves only sometimes.</p>
+<span class="st s-active">active</span></div></header>
+<ul class="sn-pace" aria-label="Chat pace, messages per day"><li class="pl5"><b>46<small>/day</small></b><span>last 7 d</span></li><li class="pl5"><b>39<small>/day</small></b><span>days 8-30</span></li><li class="pl5"><b>78<small>/day</small></b><span>days 31-90</span></li><li class="pw"><b>2026-11-02</b><span>last chat</span></li><li class="pw"><b>36,502</b><span>chat msgs in all</span></li></ul>
+<ul class="sn-pace sn-code" aria-label="Code activity"><li class="pw"><b>Shipping</b><span>code activity</span></li><li class="pw"><b>599</b><span>code commits in 30 d</span></li><li class="pw"><b>2026-11-27</b><span>last commit</span></li><li class="pw"><b>2026-11-19</b><span>last release</span></li></ul>
+<div class="sn-grid">
+<aside class="sn-rail">
+<dl class="meta">
+<dt>Category</dt><dd>Collaborative model training (reasoning)</dd>
+<dt>Status</dt><dd>Live: epoch scoring since 12-14; ten uids split training pay; the Generator pays 233.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Researched</dt><dd>2026-12-15</dd>
+</dl>
+<nav class="sn-toc" aria-label="On this page"><ol><li><a href="#sn-glance">At a glance</a></li><li><a href="#sn-what">What it is</a></li><li><a href="#sn-how">How it works</a></li><li><a href="#sn-scorecard">Scorecard</a></li><li><a href="#sn-roles">Roles and requirements</a></li><li><a href="#sn-x0">How the rules changed</a></li><li><a href="#sn-x1">Docs vs code vs chain</a></li><li><a href="#sn-market">Market view</a></li><li><a href="#sn-similar">Similar subnets</a></li><li><a href="#sn-activity">Recent activity</a></li><li><a href="#sn-start">Getting started</a></li><li><a href="#sn-caveats">Caveats</a></li><li><a href="#sn-links">Links</a></li><li><a href="#sn-sources">Sources</a></li></ol></nav>
+</aside>
+<div class="sn-body">
+<h2 id="sn-glance">At a glance</h2>
+<div class="v2-glance"><ul class="v2-points"><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>since 12-14 scoring runs in epochs; the best eligible file wins, with no bar over the current model.</span></li><li class="tg"><span class="v2-tag t-team" title="Stated by the team only; chain and code do not confirm it">Team says</span><span>each training file costs 30 gamma (1 gamma = 1 USD) for every epoch it is scored in, win or lose.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>training pay is split equally over 10 uids; the team says two of them were added by owner decision.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>the Generator, 10% of emission, pays 233 uids; the largest gets 1.3% of it.</span></li><li class="tg"><span class="v2-tag t-chain" title="Seen on chain, as of the market date">Chain</span><span>4,092 TAO net outflow in 30 days, 1,401 TAO back in over the last 2; pool rank 5 of 138.</span></li></ul><div class="v2-roles"><div class="v2-role"><h3>Miner (training file) <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Uploads a training file; paid if it tops an epoch, then while among the last 10 winners.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-unk">GPU unknown</li><li class="fl fl-unk">Paid service unknown</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-unk"><dt>Hardware</dt><dd>Not documented; the guide samples answers from the 9B model, which suits a GPU</dd></div><div class="v2-need n-unk"><dt>API tokens / subscriptions</dt><dd>Not documented beyond the eval fee</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>About 0.32 TAO registration burn (2026-12-15), plus 30 gamma per file per epoch</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Activate a hotkey, build a file, check it, upload, pay the fee</dd></div></dl><a class="v2-more" href="#sn-role-0">Full requirements</a></div><div class="v2-role"><h3>Miner (Generator) <span class="v2-barrier b-low">Low barrier</span></h3><p>Signs problem IDs each 4-hour epoch; each accepted problem earns an equal share for 24 hours.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-good">No GPU</li><li class="fl fl-good">No paid service</li><li class="fl fl-good">Open to anyone</li></ul><dl class="v2-needs"><div class="v2-need n-no"><dt>Hardware</dt><dd>None to submit (Python 3.11); optional GPU search</dd></div><div class="v2-need n-no"><dt>API tokens / subscriptions</dt><dd>None named</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>About 0.32 TAO registration burn (2026-12-15) plus a one-time activation</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Download the pool, sign a batch, upload before the deadline</dd></div></dl><a class="v2-more" href="#sn-role-1">Full requirements</a></div><div class="v2-role"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Sets the weights; only the owner&#x27;s validator does.</p><ul class="v2-flags" aria-label="Quick answers"><li class="fl fl-caution">GPU needed</li><li class="fl fl-caution">Paid service needed</li><li class="fl fl-bad">Permissioned</li></ul><dl class="v2-needs"><div class="v2-need n-yes"><dt>Hardware</dt><dd>Team GPUs train and score every file; closed</dd></div><div class="v2-need n-yes"><dt>API tokens / subscriptions</dt><dd>Rented GPU nodes (repo); closed</dd></div><div class="v2-need n-yes"><dt>Stake / fees</dt><dd>1 permit slot, held by the owner; stake threshold 1,000 TAO</dd></div><div class="v2-need n-info"><dt>Setup effort</dt><dd>Closed: weights come only from UID 0</dd></div></dl><a class="v2-more" href="#sn-role-2">Full requirements</a></div></div><div class="v2-mkline"><div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-12-15. Not financial advice.</span></div><p>Neutral: rebuilt scoring and a free model API, against a 30-day net outflow and a fee for every try. <a class="v2-more" href="#sn-market">Market view</a></p></div></div>
+<h2 id="sn-what">What it is</h2>
+<p>Affine pays miners for improving one shared math model. Mechanism 0 (90%): training files; each epoch the best score takes the crown, and the last 10 winners share the pay. Mechanism 1, the Generator (10%): problems the model solves only sometimes. The team also serves the current model free in beta.</p>
+<h2 id="sn-how">How it works</h2>
+<div class="sn-how"><div><h3>Miners</h3><p>Training: one JSON file of prompts, sampled answers and rewards, plus a fee for every epoch it runs. Generator: upload up to 3 problem IDs before each 4-hour UTC deadline.</p></div><div><h3>Validators</h3><p>Only the owner sets weights (UID 0), hourly. An epoch opens when a paid file is queued. Each file trains the current model a little and runs the same 4,000 tasks; the highest eligible score wins, even below the current model&#x27;s.</p></div><div><h3>Incentive</h3><p>Training (90%): the last 10 winning uids split it equally while still registered; the owner added uids 724 and 747 by decision. Generator (10%): an equal share per accepted problem over 24 hours.</p></div></div>
+<h2 id="sn-scorecard">Scorecard</h2>
+<div class="v2-score"><p class="muted">Chain figures as of 2026-12-15, main mechanism only. Owner share is a floor: it counts only emission to uids under the owner&#x27;s keys.</p><dl class="v2-sc"><div class="v2-scrow"><dt>Who can validate</dt><dd><span class="v2-sv sv-bad">Owner only</span>One permit, held by the owner&#x27;s UID 0; the chain allows 1 validator.</dd></div><div class="v2-scrow"><dt>Owner-controlled emission</dt><dd><span class="v2-sv sv-num">46.1%</span>46.1% of last-epoch emission sits on UID 0; owner cut now 0%, with 13% burned instead.</dd></div><div class="v2-scrow"><dt>Earners</dt><dd><span class="v2-sv sv-num">10 uids</span><span class="v2-sx muted">top 5 hold 50% of incentive.</span> Training pays 10 uids 10% each; the Generator spreads its 10% over 233 uids.</dd></div><div class="v2-scrow"><dt>Validator agreement</dt><dd><span class="v2-sv sv-caution">Single validator</span>One validator sets weights, so there is nothing to compare.</dd></div><div class="v2-scrow"><dt>Code</dt><dd><span class="v2-sv sv-caution">Partial</span>Scoring, payout and weight code published 12-14; no licence; operator data withheld.</dd></div></dl></div>
+<h2 id="sn-roles">Roles and requirements</h2>
+<div class="v2-rdetails"><section class="v2-rdetail" id="sn-role-0"><h3>Miner (training file) <span class="v2-barrier b-medium">Medium barrier</span></h3><p>Uploads a training file; paid if it tops an epoch, then while among the last 10 winners.</p><ul>
+<li>Gamma is minted from SN51 alpha or TAO and sent from the coldkey that owns the hotkey.</li>
+<li>A file holds up to 20,000 answers; a byte-identical copy of an earlier one cannot win.</li>
+<li>A file that runs past 200 minutes, or stalls for 30, is failed.</li>
+<li>Fee ledger on 12-15: 8,880 gamma charged for 296 entries since 12-10.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-1"><h3>Miner (Generator) <span class="v2-barrier b-low">Low barrier</span></h3><p>Signs problem IDs each 4-hour epoch; each accepted problem earns an equal share for 24 hours.</p><ul>
+<li>Aim for problems the current model passes 25% to 75% of the time; a problem pays once.</li>
+<li>One problem judged broken zeroes that miner&#x27;s whole epoch score.</li>
+<li>00:00 UTC epoch on 12-15: 74 of 968 scored problems accepted.</li>
+</ul></section><section class="v2-rdetail" id="sn-role-2"><h3>Validator <span class="v2-barrier b-high">High barrier</span></h3><p>Sets the weights; only the owner&#x27;s validator does.</p><ul>
+<li>Scoring, payout and weight code is public on the live branch; keys, seeds and submitted files are withheld.</li>
+</ul></section></div>
+<h2 id="sn-x0">How the rules changed</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>2026-11-28</td><td>A crown is paid only after a re-test in the next round.</td></tr><tr><td>2026-12-10</td><td>First eval fees charged: 30 gamma per file.</td></tr><tr><td>2026-12-11</td><td>A running head-to-head test with no confirmation round.</td></tr><tr><td>2026-12-13</td><td>Owner sets the paid list; commit-reveal is switched off on chain.</td></tr><tr><td>2026-12-14</td><td>Epochs: every file runs 4,000 tasks; the highest score wins, with no bar.</td></tr></tbody></table></div>
+<h2 id="sn-x1">Docs vs code vs chain</h2>
+<div class="scroll"><table class="v2-table"><thead><tr><th>Claim</th><th>Docs or team say</th><th>Code or chain shows</th><th>As of</th></tr></thead><tbody><tr><td>Generator pay</td><td>Guide: paid per accepted task; all to UID 0 only if none is payable or the data is stale</td><td>Chain: UID 0 gets 0.3%, one share of 305; neither public code path (rescale, or burn all) gives that</td><td>2026-12-15</td></tr></tbody></table></div>
+<h2 id="sn-market">Market view</h2>
+<div class="v2-market">
+<div class="v2-verdict"><span class="v2-pill"><small>Sentiment</small><span class="st s-neutral">Neutral</span></span><span class="v2-pill"><small>Valuation</small><span class="st v-unclear">Unclear</span></span><span class="v2-conf muted">low confidence, as of 2026-12-15. Not financial advice.</span></div>
+<p class="v2-thesis">The team rebuilt scoring and now serves its model free in beta. Money is mixed: 4,092 TAO left the pool in 30 days, 1,401 came back in the last 2. With no bar to clear, a weaker model can take the crown. Usage cannot be verified.</p>
+<dl class="v2-stats"><div><dt>Price</dt><dd>0.0401 TAO per alpha</dd></div><div><dt>Pool</dt><dd>75,353 TAO, rank 5</dd></div><div><dt>Price, 30 days</dt><dd>-1%, 2026-11-15 to 2026-12-15</dd></div><div><dt>Net flow, 30 days</dt><dd>-4,092 TAO, 2026-11-15 to 2026-12-15</dd></div><div><dt>Miner pay</dt><dd>Training: 10 uids at 10% each; Generator: 233 uids</dd></div><div><dt>Code activity</dt><dd>main: last commit 2026-12-15; 53 commits since 11-28</dd></div></dl>
+<div class="v2-trend"><h3>Trend</h3><div class="v2-tbody"><figure class="v2-tfig"><svg class="v2-spark down" viewBox="0 0 240 56" role="img" aria-label="Price in TAO per alpha, 2026-09-28 to 2026-12-15: 0.04967 to 0.0401, -19.3%"><polyline points="5.0,5.0 13.8,16.3 16.8,17.8 22.7,19.0 25.6,18.2 28.6,16.8 31.5,21.3 34.5,22.6 37.4,22.8 43.3,24.0 46.3,26.2 49.2,28.6 52.2,31.1 55.1,34.1 58.1,31.0 61.0,31.2 64.0,31.4 66.9,31.1 69.9,33.3 72.8,32.8 75.8,38.9 78.7,38.7 81.7,34.5 84.6,35.3 87.6,36.8 90.5,31.2 93.5,35.7 96.4,36.0 99.4,36.7 102.3,36.8 105.3,36.5 108.2,36.2 111.2,35.7 114.1,32.7 117.1,30.9 120.0,32.9 122.9,33.3 125.9,33.4 128.8,33.3 131.8,32.2 134.7,34.9 137.7,34.9 140.6,36.6 143.6,38.9 146.5,40.4 149.5,40.0 152.4,44.3 155.4,45.9 158.3,46.2 161.3,45.6 164.2,46.6 167.2,44.3 170.1,44.7 173.1,48.8 176.0,49.4 181.9,49.7 184.9,49.9 187.8,49.8 208.5,46.5 211.4,47.4 214.4,47.7 217.3,49.7 220.3,51.0 223.2,49.0 226.2,48.8 229.1,49.2 232.1,49.2 235.0,42.6"/><circle cx="235.0" cy="42.6" r="3"/></svg><figcaption><strong>Price</strong> <span class="down">-19.3%</span> <span class="muted">0.04967 to 0.0401 TAO per alpha, 2026-09-28 to 2026-12-15</span></figcaption></figure><dl class="v2-tfacts"><div><dt>Net flow, 30 days</dt><dd><span class="down">-4,092 TAO</span> <span class="muted">2026-11-15 to 2026-12-15</span></dd></div><div><dt>Verdict history</dt><dd><ol class="v2-vh"><li><span class="muted">2026-11-23</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-25</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-11-28</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li><li><span class="muted">2026-12-15</span> <span class="st s-neutral">Neutral</span> <span class="st v-unclear">Unclear</span> <span class="muted">low confidence</span></li></ol></dd></div></dl></div></div>
+<div class="v2-cases"><div class="v2-bull"><h3>Bull case</h3><ul>
+<li>Epoch 1: 14 of 28 files beat the current model; the winner by 1.2 points</li>
+<li>Free beta API for the model; new site; live code published</li>
+</ul></div><div class="v2-bear"><h3>Bear case</h3><ul>
+<li>Net outflow in 4 of 5 steps over 30 days</li>
+<li>The owner can add paid winners by hand; each try costs a fee</li>
+</ul></div></div>
+<p><strong>What would change this view:</strong> Sustained net inflow and new crowns that keep beating the current model point to bullish; a weaker model crowned or renewed outflow, to bearish.</p>
+<p class="muted">Since the last pass: Unchanged from 2026-11-28 (neutral): scoring was rebuilt; 30-day outflow is smaller (was 7,650 TAO).</p>
+<p class="v2-disc muted">Informational analysis written from public data. It is not financial advice or a recommendation to buy or sell. Prices are in TAO per alpha; chain data shows what happened, not why.</p>
+</div>
+<h2 id="sn-similar">Similar subnets</h2>
+<div class="v2-sim"><p>By pool size this is <strong>rank 1 of 20</strong> among the subnets grouped as <em>training</em> (what they mainly sell). Pool and price as of 2026-11-29 to 2026-12-15, price in TAO per alpha; the barrier is the easiest miner role.</p><div class="scroll"><table class="v2-table"><thead><tr><th>#</th><th>Subnet</th><th>Pool</th><th>Price</th><th>Miner barrier</th></tr></thead><tbody><tr class="me" aria-current="true"><td>1</td><td>Affine <span class="muted">SN120, this page</span></td><td>75,353 TAO</td><td>0.0401</td><td><span class="v2-barrier b-low">Low</span></td></tr><tr><td>2</td><td><a href="/bittensor-docs/subnets/3.html">Teutonic</a> <span class="muted">SN3</span></td><td>63,849 TAO</td><td>0.01748</td><td><span class="v2-barrier b-high">High</span></td></tr><tr><td>3</td><td><a href="/bittensor-docs/subnets/9.html">IOTA</a> <span class="muted">SN9</span></td><td>54,298 TAO</td><td>0.02417</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>4</td><td><a href="/bittensor-docs/subnets/56.html">Gradients</a> <span class="muted">SN56</span></td><td>47,910 TAO</td><td>0.01354</td><td><span class="v2-barrier b-medium">Medium</span></td></tr><tr><td>5</td><td><a href="/bittensor-docs/subnets/1.html">Apex</a> <span class="muted">SN1</span></td><td>20,896 TAO</td><td>0.005392</td><td><span class="v2-barrier b-medium">Medium</span></td></tr></tbody></table></div></div>
+<h2 id="sn-activity">Recent activity</h2>
+<ul class="log">
+<li><span class="when">2026-12-15</span> <span class="muted">(team site)</span> Epoch 2 opened at 01:21 UTC with 39 files, on the model from uid 424.</li>
+<li><span class="when">2026-12-14</span> <span class="muted">(team site)</span> Epochs went live; 28 files were scored in epoch 1 and uid 424 won, 1.2 points above the current model.</li>
+<li><span class="when">2026-12-13</span> <span class="muted">(repo and chain)</span> New affine.io site; the chain switched off commit-reveal, so weights are set directly.</li>
+</ul>
+<h2 id="sn-start">Getting started</h2>
+<ol>
+<li>Read the live rules at the end of affine.io/llms.txt and the live code branch.</li>
+<li>Register a hotkey (burn about 0.32 TAO on 2026-12-15), then do the one-time activation.</li>
+<li>Training file: sample from the current model, check the file, upload it, then pay the 30 gamma fee.</li>
+<li>Generator: sign up to 3 problem IDs and upload before the 4-hour deadline.</li>
+</ol>
+<h2 id="sn-caveats">Caveats</h2>
+<ul>
+<li>Scoring changed several times in December; older guides and figures may not hold.</li>
+<li>Round scores, winners, fees and Generator results come from the team site only.</li>
+<li>Team chat after 2026-11-01 was not read (archive down).</li>
+</ul>
+<h2 id="sn-links">Links</h2>
+<ul>
+<li><a href="https://github.com/AffineFoundation/affine" rel="noopener noreferrer">GitHub (main repo)</a></li>
+<li><a href="https://affine.io/" rel="noopener noreferrer">Dashboard</a></li>
+<li><a href="https://affine.io/llms.txt" rel="noopener noreferrer">Miner rules (live section at the end)</a></li>
+<li><a href="https://affine.io/mining.json" rel="noopener noreferrer">Live contract and queue (JSON)</a></li>
+<li><a href="https://affine.io/public/epoch-status.json" rel="noopener noreferrer">Epoch status (JSON)</a></li>
+<li><a href="https://affine.io/public/evals.json" rel="noopener noreferrer">Evaluations and paid list (JSON)</a></li>
+<li><a href="https://affine.io/public/fees/credits.json" rel="noopener noreferrer">Eval fee ledger (JSON)</a></li>
+<li><a href="https://affine.io/head.json" rel="noopener noreferrer">Current model (JSON)</a></li>
+<li><a href="https://affine.io/developers.html" rel="noopener noreferrer">Developer page</a></li>
+<li><a href="https://github.com/AffineFoundation/affine/tree/live/code-epoch-20261214" rel="noopener noreferrer">Live production code (branch)</a></li>
+<li><a href="https://github.com/AffineFoundation/affine/blob/8b512a35/v2/ops/epoch/sn120_epoch/score.py" rel="noopener noreferrer">Scoring code</a></li>
+<li><a href="https://affine.io/generator" rel="noopener noreferrer">Generator page (mechanism 1)</a></li>
+<li><a href="https://affine.io/generator/generator-guide.md" rel="noopener noreferrer">Generator miner guide</a></li>
+<li><a href="https://github.com/AffineFoundation/affine/blob/v2/v2/miner/generator_miner.py" rel="noopener noreferrer">Generator miner kit</a></li>
+<li><a href="https://affine.io/generator/state.json" rel="noopener noreferrer">Generator epoch state (JSON)</a></li>
+<li><a href="https://affine.io/generator/payout.json" rel="noopener noreferrer">Generator payout (JSON)</a></li>
+<li><a href="https://github.com/AffineFoundation/affine/releases/tag/sn120-math-prior-v1" rel="noopener noreferrer">Problem pool release</a></li>
+</ul>
+<h2 id="sn-sources">Sources</h2>
+<details class="sn-src"><summary>Show 7 sources</summary>
+<ul>
+<li><strong>msg</strong> #affine 2026-10-29 to 2026-11-01 (179 messages: team gate posts and notices, miner reports, owner statements; newest 2026-11-01 22:00 UTC; the archive was unreachable again on 2026-12-15, so later posts are unread)</li>
+<li><strong>repo</strong> AffineFoundation/affine, 2026-12-15: main at d77732e (01:19 UTC), v2 at 8f89dbf, live/code-epoch-20261214 at b17bdf1 (only the rules text differs from 8b512a35); 53 commits on main since 04e15ad; read LIVE.md, score.py in full, close_epoch.py and payout.py in part, live-ops weights_writer.py roster notes, live-ops generator/weights.py (same logic as v2; burns mechanism 1 on a changed earning hotkey); no LICENSE file.</li>
+<li><strong>web</strong> affine.io/llms.txt (generated 2026-12-15 01:33:44 UTC) and mining.json: epoch rules since 2026-12-14 17:40 UTC, eval fee, file limits, rule changelog, model API; public/evals.json and epoch-status.json (read about 01:51 UTC: epoch 1 had 28 files, uid 424 pass rate 0.7009 against 0.6893; epoch 2 running, 39 files); public/fees/credits.json (413 charges, 296 paid of 30 gamma, first 2026-12-10).</li>
+<li><strong>web</strong> affine.io/generator: generator-guide.md (acceptance rule, payout), state.json (last epoch 20261215T0000Z: 968 scored, 74 accepted), payout.json (305 claims, 233 weighted uids, UID 0 one share).</li>
+<li><strong>web</strong> Chain reads at block 9724552 (2026-12-15 01:42 UTC): dossier (owner uid 0 holds 46.1% of last-epoch emission, emission split burn/recycle/owner/validator/miner 13/0/0/36/41, registration burn 0.315 TAO, commit-reveal off), refresh since 2026-11-28 00:00 UTC (MinBurn to 0 on 12-02, commit-reveal off on 12-13 19:25 UTC), weights mechanism 0 (10 uids at 10%) and mechanism 1 (233 uids, top 1.3%, UID 0 0.3%).</li>
+<li><strong>web</strong> Chain read at block 9724552 (2026-12-15 01:42Z): price SN120, 6 samples every 7d from block 9508552 (2026-11-15 01:32Z): price 0.040605 -&gt; 0.040097 TAO per alpha (-1.3%), pool TAO 74351.5 -&gt; 75352.8; net user flow -4092.0 TAO over 5 intervals, protocol +5093.2, gross volume 46686.8 TAO.</li>
+<li><strong>web</strong> Chain read at block 9724552 (2026-12-15 01:42Z): price SN120, 9 samples every 6h from block 9710152 (2026-12-13 01:41Z): price 0.038416 -&gt; 0.040097 TAO per alpha (+4.4%), net user flow +1401.4 TAO; snapshot at the same block: 5th of 138 non-root pools by pool TAO.</li>
+</ul>
+</details>
+</div>
+</div>
+<footer><nav class="sn-pn" aria-label="Other subnets"><a rel="prev" href="/bittensor-docs/subnets/119.html"><small>← Previous</small>SN119 CapabilityForge Next</a><a rel="next" href="/bittensor-docs/subnets/121.html"><small>Next →</small>SN121 sundae_bar</a></nav><p>Written from public repositories, project docs and community chat. Chat is cited by channel and date only. Treat it as a starting point and check the sources before relying on it.</p><p>Researched 2026-12-15. Site built 2026-12-20. <a href="/bittensor-docs/">All subnets</a></p></footer>
+</article>
+</main>
+</body>
+</html>
